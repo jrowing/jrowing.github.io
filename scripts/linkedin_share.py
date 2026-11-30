@@ -49,6 +49,20 @@ API = "https://api.linkedin.com"
 
 # ── helpers ──────────────────────────────────────────────────────────────────
 
+def say(msg):
+    """Print, and also show on the Action run's summary page."""
+    print(msg)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(msg + "\n\n")
+
+
+def fail(msg):
+    say("**Failed:** " + msg)
+    sys.exit(1)
+
+
 def request(method, url, data=None, headers=None, raw=False):
     """Returns (status, headers, parsed body)."""
     h = {"Authorization": f"Bearer {TOKEN}",
@@ -70,10 +84,10 @@ def request(method, url, data=None, headers=None, raw=False):
     except urllib.error.HTTPError as e:
         detail = e.read().decode(errors="replace")[:500]
         if e.code == 401:
-            sys.exit("LinkedIn rejected the access token (expired or revoked).\n"
-                     "Run `python3 scripts/linkedin_auth.py` on your Mac to get a new one.\n"
-                     + detail)
-        sys.exit(f"LinkedIn API error {e.code} for {url}:\n{detail}")
+            fail("LinkedIn rejected the access token (expired or revoked). "
+                 "Run `python3 scripts/linkedin_auth.py` on your Mac to get a new one.\n\n"
+                 + detail)
+        fail(f"LinkedIn API error {e.code} for {url}:\n\n{detail}")
 
 
 def load_json(path):
@@ -180,7 +194,7 @@ class LinkedIn:
         _, headers, _ = request("POST", f"{API}/rest/posts", data=post)
         urn = headers.get("x-restli-id", "")
         web = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
-        print(f"posted {path}: {web or '(no id returned)'}")
+        say(f"Posted **{title}** to LinkedIn: {web or '(no link returned)'}")
         return {"urn": urn, "url": web, "date": iso(now())}
 
 
@@ -188,9 +202,10 @@ class LinkedIn:
 
 def need_token():
     if not TOKEN:
-        print("LINKEDIN_ACCESS_TOKEN isn't set yet, so nothing goes to LinkedIn. "
-              "Run scripts/linkedin_auth.py to set it up.")
-        sys.exit(0)
+        fail("GitHub has no `LINKEDIN_ACCESS_TOKEN` secret, so nothing went to LinkedIn. "
+             "Run `python3 scripts/linkedin_auth.py` on your Mac, or check the secret is under "
+             "Settings → Secrets and variables → Actions → **Repository secrets** "
+             "with exactly that name.")
 
 
 def cmd_share(files):
@@ -200,12 +215,13 @@ def cmd_share(files):
     for f in files:
         c = candidate(f, intros)
         if not c:
+            say(f"Skipped {f}: not a shareable article, or marked `linkedin: false`.")
             continue
         path = page_path(f)
         if path in data:
-            print(f"skip {path}: already on LinkedIn"); continue
+            say(f"Skipped {path}: already on LinkedIn."); continue
         if not wait_until_live(SITE + path):
-            print(f"skip {path}: never went live"); continue
+            say(f"Skipped {path}: the page never went live."); continue
         li = li or LinkedIn()
         data[path] = li.post(f, *c)
         save_data(data)
@@ -219,7 +235,7 @@ def cmd_drip():
         c = candidate(f, intros)
         if c and page_path(f) not in data:
             todo.append((f, c))
-    print(f"{len(todo)} articles still to share on LinkedIn.")
+    say(f"{len(todo)} articles still to share on LinkedIn.")
     if not todo:
         return
 
@@ -228,10 +244,12 @@ def cmd_drip():
         last = max(datetime.datetime.fromisoformat(d.replace("Z", "+00:00")) for d in dates)
         gap = (now() - last).total_seconds() / 86400
         if gap < DRIP_MIN_DAYS:
-            print(f"Last LinkedIn share was {gap:.1f} days ago; waiting for at least {DRIP_MIN_DAYS}.")
+            say(f"Nothing posted: the last LinkedIn share was {gap:.1f} days ago, "
+                f"and the minimum gap is {DRIP_MIN_DAYS:g} days.")
             return
     if os.environ.get("DRIP_FORCE") != "true" and random.random() > DRIP_CHANCE:
-        print("Not this time (random).")
+        say("Nothing posted this time (it only posts on about 1 run in "
+            f"{round(1 / DRIP_CHANCE)}). To post one now, run it by hand with **post now** ticked.")
         return
 
     f, c = random.choice(todo)
