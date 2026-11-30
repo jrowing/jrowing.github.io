@@ -63,9 +63,11 @@ table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mu
 .embed h1{font-size:22px}
 .embed .obj{font-size:13px;margin-bottom:12px}
 @media(min-width:620px){.embed .grid{grid-template-columns:minmax(0,1fr) 290px}}
+.ctl .more,button.more{display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--acc);font-size:12px;cursor:pointer;text-decoration:underline}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>window.QUESTIONS=[{"id": "June_2018_P4_41_Q13", "label": "June 2018 · 9702/41 · Q13", "snip": "The variation with time t of the number N of technetium-101 nuclei in a sample of radioactive material is shown.", "pdf": "questions/June_2018_P4_41_Q13.pdf"}, {"id": "June_2018_P4_42_Q12", "label": "June 2018 · 9702/42 · Q12", "snip": "The decay chain is illustrated.", "pdf": "questions/June_2018_P4_42_Q12.pdf"}, {"id": "June_2018_P4_43_Q13", "label": "June 2018 · 9702/43 · Q13", "snip": "The variation with time t of the number N of technetium-101 nuclei in a sample of radioactive material is shown.", "pdf": "questions/June_2018_P4_43_Q13.pdf"}, {"id": "November_2018_P4_41_Q12", "label": "November 2018 · 9702/41 · Q12", "snip": "The variation with time t of the number N of undecayed nuclei in a sample of a radioactive isotope is shown.", "pdf": "questions/November_2018_P4_41_Q12.pdf"}, {"id": "November_2018_P4_43_Q12", "label": "November 2018 · 9702/43 · Q12", "snip": "The variation with time t of the number N of undecayed nuclei in a sample of a radioactive isotope is shown.", "pdf": "questions/November_2018_P4_43_Q12.pdf"}, {"id": "June_2020_P4_41_Q12", "label": "June 2020 · 9702/41 · Q12", "snip": "The variation with time t of the actual activity A of the sample in (b) is shown.", "pdf": "questions/June_2020_P4_41_Q12.pdf"}, {"id": "June_2020_P4_43_Q12", "label": "June 2020 · 9702/43 · Q12", "snip": "The variation with time t of the actual activity A of the sample in (b) is shown.", "pdf": "questions/June_2020_P4_43_Q12.pdf"}, {"id": "November_2021_P4_42_Q12", "label": "November 2021 · 9702/42 · Q12", "snip": "The variation with time t of ln A is shown.", "pdf": "questions/November_2021_P4_42_Q12.pdf"}, {"id": "March_2022_P4_42_Q9", "label": "March 2022 · 9702/42 · Q9", "snip": "Complete the equation for this decay. 211Po ........ ........ 84 Pb + α ........ ........  (b) The variation with time t of the number of unstable nuclei N in a sample of…", "pdf": "questions/March_2022_P4_42_Q9.pdf"}, {"id": "June_2022_P4_42_Q10", "label": "June 2022 · 9702/42 · Q10", "snip": "On.", "pdf": "questions/June_2022_P4_42_Q10.pdf"}];</script>
+<script>window.SHOW={"0": ["thalf", "N0"], "1": ["thalf", "N0", "thd", "chain"], "2": ["thalf", "N0"], "3": ["thalf", "N0"], "4": ["thalf", "N0"], "5": ["thalf", "N0", "thd", "chain"], "6": ["thalf", "N0"], "7": ["thalf", "N0"], "8": ["thalf", "N0"]};</script>
 <script>/* 9702 model bank — shared simulation kit */
 const K={e:1.602e-19,me:9.109e-31,mp:1.673e-27,u:1.661e-27,h:6.626e-34,c:2.998e8,G:6.674e-11,k:8.988e9,eps0:8.854e-12,mu0:4*Math.PI*1e-7,g:9.81,NA:6.022e23,kB:1.381e-23,R:8.31};
 const C={ink:'#f1e8db',mute:'#b3a693',dim:'#7f7464',line:'#3a332a',grid:'#2c2720',acc:'#f0a640',blue:'#6db3f2',green:'#7ccf8a',red:'#ef6f5e',purple:'#c79bf2',teal:'#5fd0c4',pink:'#f28bb6',bg:'#1c1914',panel:'#221e18'};
@@ -156,18 +158,20 @@ function SIM(cfg){
   const ctl=el('div',{class:'card'},el('h2',{},'Controls'));side.append(ctl);
   const btns=el('div',{class:'btns'});const pb=el('button',{class:'pri',onclick:()=>{S.running=!S.running;pb.textContent=S.running?'Pause':'Play';}},S.running?'Pause':'Play');
   if(cfg.animate!==false){btns.append(pb,el('button',{onclick:()=>{restart();}},'Restart'));}
-  btns.append(el('button',{onclick:()=>{Object.assign(S,defaults);sync();changed();restart();}},'Reset'));ctl.append(btns);
+  btns.append(el('button',{onclick:()=>{Object.assign(S,defaults);sync();applyShow(null);if(cfg._sel)cfg._sel.value='';changed();restart();}},'Reset'));ctl.append(btns);
   if(cfg.presets?.length){const s=el('select',{onchange:e=>{if(e.target.value!=='')loadPreset(+e.target.value);}},el('option',{value:''},'Load a question set-up…'),...cfg.presets.map((pr,i)=>el('option',{value:i},pr.label)));ctl.append(el('div',{class:'ctl'},s));cfg._sel=s;}
-  const inputs={};
+  const inputs={},rows={};const SHOWS=(window.SHOW||{});
   (cfg.params||[]).forEach(pp=>{
-    if(pp.options){const s=el('select',{onchange:e=>{S[pp.k]=isNaN(+e.target.value)?e.target.value:+e.target.value;changed();}},...pp.options.map(o=>el('option',{value:Array.isArray(o)?o[0]:o},Array.isArray(o)?o[1]:o)));inputs[pp.k]={set:v=>s.value=v};ctl.append(el('div',{class:'ctl'},el('div',{class:'lab'},el('span',{},pp.label)),s));return;}
+    if(pp.options){const s=el('select',{onchange:e=>{S[pp.k]=isNaN(+e.target.value)?e.target.value:+e.target.value;changed();}},...pp.options.map(o=>el('option',{value:Array.isArray(o)?o[0]:o},Array.isArray(o)?o[1]:o)));inputs[pp.k]={set:v=>s.value=v};const row=el('div',{class:'ctl'},el('div',{class:'lab'},el('span',{},pp.label)),s);rows[pp.k]=row;ctl.append(row);return;}
     const toPos=v=>pp.log?Math.log10(v):v,fromPos=x=>pp.log?Math.pow(10,x):x;
     const r=el('input',{type:'range',min:toPos(pp.min),max:toPos(pp.max),step:pp.log?'any':pp.step||'any'});const n=el('input',{type:'number',step:pp.step||'any'});
     const set=v=>{r.value=toPos(v);n.value=pp.log?Number(v.toPrecision(3)):+(+v).toFixed(6);};
     r.oninput=()=>{let v=fromPos(+r.value);if(pp.log)v=Number(v.toPrecision(3));S[pp.k]=v;n.value=pp.log?v:+(+v).toFixed(6);changed();};
     n.onchange=()=>{let v=+n.value;if(!isFinite(v))return;S[pp.k]=v;r.value=toPos(clamp(v,pp.min,pp.max));changed();};
-    inputs[pp.k]={set};ctl.append(el('div',{class:'ctl'},el('div',{class:'lab'},el('span',{},pp.label),el('span',{},n,el('span',{class:'unit'},pp.unit||''))),r));});
-  (cfg.toggles||[]).forEach(tt=>{const c=el('input',{type:'checkbox'});c.onchange=()=>{S[tt.k]=c.checked;changed();};inputs[tt.k]={set:v=>c.checked=!!v};ctl.append(el('label',{class:'tog'},c,tt.label));});
+    inputs[pp.k]={set};const row=el('div',{class:'ctl'},el('div',{class:'lab'},el('span',{},pp.label),el('span',{},n,el('span',{class:'unit'},pp.unit||''))),r);rows[pp.k]=row;ctl.append(row);});
+  (cfg.toggles||[]).forEach(tt=>{const c=el('input',{type:'checkbox'});c.onchange=()=>{S[tt.k]=c.checked;changed();};inputs[tt.k]={set:v=>c.checked=!!v};const row=el('label',{class:'tog'},c,tt.label);rows[tt.k]=row;ctl.append(row);});
+  const more=el('button',{class:'more',onclick:()=>applyShow(null)});ctl.append(more);
+  function applyShow(list){let h=0;for(const k in rows){const on=!list||list.includes(k);rows[k].style.display=on?'':'none';if(!on)h++;}more.style.display=h?'':'none';more.textContent=`Show all controls (${h} more)`;}
   if(cfg.animate!==false&&cfg.speed!==false){const sp=el('select',{onchange:e=>S.speed=+e.target.value},...[[.25,'¼× speed'],[.5,'½× speed'],[1,'1× speed'],[2,'2× speed'],[4,'4× speed']].map(o=>el('option',{value:o[0]},o[1])));sp.value=1;ctl.append(el('div',{class:'ctl'},sp));}
   function sync(){for(const k in inputs)inputs[k].set(S[k]);}
   // readouts, equations
@@ -178,7 +182,7 @@ function SIM(cfg){
   const ql=el('div',{class:'qlist'});root.append(el('div',{class:'card qcard'},el('h2',{},`Exam questions using this set-up (${Q.length})`),ql));
   Q.forEach(q=>{const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(q.id));const a=el('div',{class:'qa'},q.pdf?el('a',{href:q.pdf,target:'_blank'},'Question PDF'):null);if(pi>=0)a.append(el('button',{onclick:()=>{loadPreset(pi);window.scrollTo({top:0,behavior:'smooth'});}},'Load in model'));ql.append(el('div',{class:'q'},el('div',{class:'ql'},q.label),el('div',{class:'qs'},q.snip),a));});
   root.append(el('div',{class:'foot',html:'Model built for the CAIE 9702 question bank. Question PDFs from Cambridge International AS &amp; A Level Physics (9702) past papers, © Cambridge University Press &amp; Assessment, reproduced for educational use.'}));
-  function loadPreset(i){const pr=cfg.presets[i];Object.assign(S,defaults,pr.set);sync();if(cfg._sel)cfg._sel.value=i;changed();restart();grid.classList.remove('flash');void grid.offsetWidth;grid.classList.add('flash');}
+  function loadPreset(i){const pr=cfg.presets[i];Object.assign(S,defaults,pr.set);sync();applyShow(pr.show||SHOWS[i]||null);if(cfg._sel)cfg._sel.value=i;changed();restart();grid.classList.remove('flash');void grid.offsetWidth;grid.classList.add('flash');}
   let nt=0;
   function changed(){cfg.setup&&cfg.setup(S);notes.innerHTML=cfg.notes?cfg.notes(S):'';draw();}
   function restart(){S.t=0;cfg.reset&&cfg.reset(S);draw();}
@@ -186,8 +190,9 @@ function SIM(cfg){
   let last=performance.now();
   function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S.running&&cfg.animate!==false){S.t+=dt*S.speed;cfg.step&&cfg.step(S,dt*S.speed);draw();if(cfg.liveNotes&&now-nt>300){nt=now;notes.innerHTML=cfg.notes(S);}}requestAnimationFrame(loop);}
   sync();changed();restart();requestAnimationFrame(loop);
-  const qp=URLP.get('q');if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0)loadPreset(pi);}
-  window.S=S;window.__redraw=draw;
+  const qp=URLP.get('q');if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0){loadPreset(pi);if(EMBED&&cfg._sel)cfg._sel.parentNode.style.display='none';}}
+  applyShow(null);if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0)applyShow(cfg.presets[pi].show||SHOWS[pi]||null);}
+  window.S=S;window.__sim={cfg,loadPreset,changed,restart,draw,sync,defaults,applyShow};window.__redraw=draw;
 }
 </script>
 <script>// Radioactive decay, half-life and decay chains
