@@ -194,29 +194,35 @@ function SIM(cfg){
 SIM({title:'Ideal gases, p–V changes and the first law',topic:'Ideal gases & thermodynamics',
  intro:'A fixed mass of ideal gas obeys <i>pV</i> = <i>nRT</i>. Take it round a cycle of changes on a p–V diagram and track the first law, Δ<i>U</i> = <i>q</i> + <i>w</i>, where <i>w</i> is the work done <b>on</b> the gas (−<i>p</i>Δ<i>V</i> for an expansion). The area enclosed by a cycle is the net work.',
  params:[{k:'n',label:'Amount of gas n',min:.01,max:5,step:.01,val:.5,unit:'mol'},{k:'p1',label:'Pressure at A',min:1e4,max:2e6,step:1e3,val:3e5,unit:'Pa'},{k:'V1',label:'Volume at A',min:1e-5,max:1e-2,step:1e-6,val:2.1e-4,unit:'m³'},
-  {k:'cyc',label:'Change / cycle',options:[['isobaric','A → B at constant pressure'],['isochoric','A → B at constant volume'],['isothermal','A → B at constant temperature'],['tri','Cycle A→B (const p) → C (const V) → A'],['rect','Rectangular cycle (two const p, two const V)']],val:'isobaric'},
+  {k:'cyc',label:'Change / cycle',options:[['isobaric','A → B at constant pressure'],['isochoric','A → B at constant volume'],['isothermal','A → B at constant temperature'],['tri','Cycle A→B (const p) → C (const V) → A'],['triiso','Cycle A→B (const p) → C (const V) → A (const T)'],['adia','Cycle A→B (adiabatic) → C (const V) → A (const p)'],['rect','Rectangular cycle (two const p, two const V)']],val:'isobaric'},
   {k:'V2',label:'Volume at B',min:1e-5,max:1e-2,step:1e-6,val:1.4e-4,unit:'m³'},{k:'p2',label:'Pressure at C / second pressure',min:1e4,max:2e6,step:1e3,val:6.6e5,unit:'Pa'},{k:'mono',label:'Gas type',options:[['1.5','Monatomic (U = 3/2 nRT)'],['2.5','Diatomic (U = 5/2 nRT)']],val:'1.5'}],
  toggles:[{k:'mol',label:'Show molecules'}],
  presets:[
   {label:'Volume reduced at constant pressure to 140 cm³ (J19/41 Q2)',q:['June_2019_P4_41_Q2','June_2019_P4_43_Q2'],set:{cyc:'isobaric',p1:3e5,V1:2.1e-4,V2:1.4e-4,n:.026}},
-  {label:'Cycle with 8.7 × 10⁻⁴ m³, 6.6 × 10⁵ Pa, 450 K (J19/42 Q2)',q:'June_2019_P4_42_Q2',set:{cyc:'tri',p1:2.2e5,V1:8.7e-4,V2:2.9e-4,p2:6.6e5,n:.051}},
+  {label:'Gas cycle: adiabatic compression A→B, cooling B→C, back to A (J19/42 Q2)',q:'June_2019_P4_42_Q2',set:{cyc:'adia',p1:160000.0,V1:0.0024,V2:0.00087,p2:6.6e5,n:0.154,mono:'2.5'}},
   {label:'Gas heated at constant volume to 310 K (N19/42 Q2)',q:'November_2019_P4_42_Q2',set:{cyc:'isochoric',p1:3.0e5,V1:2.4e-3,p2:3.75e5,n:.348}},
   {label:'3.1 × 10⁻³ m³ at 8.5 × 10⁵ Pa expands to 2.7 × 10⁵ Pa (J21/42 Q2)',q:'June_2021_P4_42_Q2',set:{cyc:'isothermal',p1:8.5e5,V1:3.1e-3,V2:9.76e-3,n:1.09}},
   {label:'Piston: gas expands to 2.4 × 10⁻³ m³ (J21/43 Q2)',q:'June_2021_P4_43_Q2',set:{cyc:'isobaric',p1:2.3e5,V1:1.6e-3,V2:2.4e-3,n:.23}},
-  {label:'Gas cycle A, B, C (J22/43 Q3)',q:'June_2022_P4_43_Q3',set:{cyc:'tri',p1:1e5,V1:.04,V2:.16,p2:4e5,n:1.6}},
+  {label:'0.24 m³ at 1.2 × 10⁵ Pa, 17 °C: cool at const p, heat at const V, isothermal back (J22/43 Q3)',q:'June_2022_P4_43_Q3',set:{cyc:'triiso',p1:120000.0,V1:0.24,V2:0.08,p2:4e5,n:11.95,mono:'1.5'}},
   {label:'Cycle X → Y → Z → X with Table 2.1 (M22/42 Q2)',q:'March_2022_P4_42_Q2',set:{cyc:'rect',p1:1e5,V1:1e-3,V2:3e-3,p2:3e5,n:.04}},
-  {label:'Cycle with 97.0 J, 280 K and 372 K (N18/41 Q2)',q:['November_2018_P4_41_Q2','November_2018_P4_43_Q2'],set:{cyc:'tri',p1:2.2e5,V1:1e-3,V2:1.33e-3,p2:2.93e5,n:.0945}},
+  {label:'Cycle P → Q → R: 950 cm³, 2.10 × 10⁵ Pa, 280 K (N18/41 Q2) — A = R, B = P, C = Q',q:['November_2018_P4_41_Q2','November_2018_P4_43_Q2'],set:{cyc:'tri',p1:210000.0,V1:0.001126,V2:0.00095,p2:280000.0,n:0.0857,mono:'1.5'}},
   {label:'2900 J into gas of 4.7 × 10⁴ cm³ (J18/42 Q2)',q:'June_2018_P4_42_Q2',set:{cyc:'isochoric',p1:2.6e5,V1:.047,p2:2.84e5,n:5}},
   {label:'Ideal gas: equation 1 to equation 2 (J20/42 Q2)',q:'June_2020_P4_42_Q2',set:{cyc:'isobaric',p1:1e5,V1:1e-3,V2:2e-3,n:.04,mol:true}},
   {label:'Molecule moving in a cubic box (N21/42 Q3)',q:'November_2021_P4_42_Q3',set:{cyc:'isochoric',p1:1e5,V1:1e-3,p2:1.5e5,n:.04,mol:true}},
   {label:'Gas temperature changes during melting (M21/42 Q3)',q:'March_2021_P4_42_Q3',set:{cyc:'isobaric',p1:1e5,V1:1e-3,V2:1.3e-3,n:.04}}],
- setup(S){const cv=+S.mono;const pts=[];const A=[S.p1,S.V1];let path=[];
-  if(S.cyc==='isobaric')path=[A,[S.p1,S.V2]];else if(S.cyc==='isochoric')path=[A,[S.p2,S.V1]];else if(S.cyc==='isothermal'){for(let i=0;i<=40;i++){const V=S.V1+(S.V2-S.V1)*i/40;path.push([S.p1*S.V1/V,V]);}}
-  else if(S.cyc==='tri')path=[A,[S.p1,S.V2],[S.p2,S.V2],'iso_back'];else path=[A,[S.p1,S.V2],[S.p2,S.V2],[S.p2,S.V1],A];
-  if(path[path.length-1]==='iso_back'){path.pop();/* C back to A along straight line */path.push(A);}
-  S.path=path;const T=(p,V)=>p*V/(S.n*K.R);S.T=T;S.Tpath=path.map(q=>T(q[0],q[1]));
-  // legs table: w on gas, dU, q
-  S.legs=[];for(let i=0;i<path.length-1;i++){const [pa,Va]=path[i],[pb,Vb]=path[i+1];let w;if(S.cyc==='isothermal'){w=-S.n*K.R*T(pa,Va)*Math.log(S.V2/S.V1);S.legs=[['A→B',w,0,-w]];break;}w=-(pa+pb)/2*(Vb-Va);const dU=cv*S.n*K.R*(T(pb,Vb)-T(pa,Va));const cl=S.cyc==='tri'||S.cyc==='rect';S.legs.push([String.fromCharCode(65+i)+'→'+(cl&&i===path.length-2?'A':String.fromCharCode(66+i)),w,dU,dU-w]);}
+ setup(S){const cv=+S.mono,gam=1+1/cv;const A=[S.p1,S.V1];const N=40;const line=(a,b)=>[a,b];const iso=(a,V2)=>{const k=a[0]*a[1];return[...Array(N+1)].map((_,i)=>{const V=a[1]+(V2-a[1])*i/N;return[k/V,V];});};const adi=(a,V2)=>{const k=a[0]*Math.pow(a[1],gam);return[...Array(N+1)].map((_,i)=>{const V=a[1]+(V2-a[1])*i/N;return[k/Math.pow(V,gam),V];});};
+  let st=[];
+  if(S.cyc==='isobaric')st=[line(A,[S.p1,S.V2])];else if(S.cyc==='isochoric')st=[line(A,[S.p2,S.V1])];else if(S.cyc==='isothermal')st=[iso(A,S.V2)];
+  else if(S.cyc==='tri'){const B=[S.p1,S.V2],Cc=[S.p2,S.V2];st=[line(A,B),line(B,Cc),line(Cc,A)];}
+  else if(S.cyc==='triiso'){const B=[S.p1,S.V2],Cc=[S.p1*S.V1/S.V2,S.V2];st=[line(A,B),line(B,Cc),iso(Cc,S.V1)];}
+  else if(S.cyc==='adia'){const ab=adi(A,S.V2),B=ab[ab.length-1],Cc=[S.p1,S.V2];st=[ab,line(B,Cc),line(Cc,A)];}
+  else{const B=[S.p1,S.V2],Cc=[S.p2,S.V2],D=[S.p2,S.V1];st=[line(A,B),line(B,Cc),line(Cc,D),line(D,A)];}
+  const closed=st.length>1&&Math.abs(st[st.length-1].slice(-1)[0][1]-S.V1)<1e-12&&Math.abs(st[st.length-1].slice(-1)[0][0]-S.p1)<1e-6*S.p1;
+  const T=(p,V)=>p*V/(S.n*K.R);S.T=T;
+  S.path=st.reduce((acc,x,i)=>acc.concat(i?x.slice(1):x),[]);S.Tpath=S.path.map(q=>T(q[0],q[1]));
+  S.corners=st.map(x=>x[0]);if(!closed)S.corners.push(st[st.length-1].slice(-1)[0]);S.cTemps=S.corners.map(q=>T(q[0],q[1]));
+  S.legs=st.map((x,i)=>{let w=0;for(let j=1;j<x.length;j++)w-=(x[j][0]+x[j-1][0])/2*(x[j][1]-x[j-1][1]);if(x.length>2&&Math.abs(x[0][0]*x[0][1]-x[x.length-1][0]*x[x.length-1][1])<1e-9*x[0][0]*x[0][1]&&S.cyc!=='adia'){w=-x[0][0]*x[0][1]*Math.log(x[x.length-1][1]/x[0][1]);}
+   const a=x[0],b=x[x.length-1];const dU=cv*S.n*K.R*(T(b[0],b[1])-T(a[0],a[1]));const to=closed&&i===st.length-1?'A':String.fromCharCode(66+i);return[String.fromCharCode(65+i)+'→'+to,w,dU,dU-w];});
   },
  step(S){if(S.t>8)S.t=0;},
  draw(g,S){g.clear();const W=g.W,H=g.H;const f=(S.t%4)/4;const N=S.path.length-1;const seg=Math.min(N-1,Math.floor(f*N)),u=f*N-seg;const a=S.path[seg],b=S.path[seg+1];const p=lerp(a[0],b[0],u),V=lerp(a[1],b[1],u),T=S.T(p,V);
@@ -232,10 +238,10 @@ SIM({title:'Ideal gases, p–V changes and the first law',topic:'Ideal gases & t
   if(S.legs.length>1){const y=66+S.legs.length*24;const sum=k=>S.legs.reduce((s,l)=>s+l[k],0);g.text('cycle',tx,y,{bold:1,col:C.acc});g.text(fmt(sum(1),3),tx+80,y,{mono:1,col:C.acc});g.text(fmt(sum(2),3),tx+190,y,{mono:1,col:C.acc});g.text(fmt(sum(3),3),tx+260,y,{mono:1,col:C.acc});}
   g.text('ΔU = q + w',tx,H-30,{col:C.mute});},
  graphs:[{name:'p – V',draw(p,S){const Vm=Math.max(...S.path.map(q=>q[1]))*1.2,pm=Math.max(...S.path.map(q=>q[0]))*1.2;p.axes({x:[0,Vm],y:[0,pm],xl:'volume V / m³',yl:'pressure p / Pa'});
-   for(const Tk of [...new Set(S.Tpath.map(t=>Math.round(t)))])p.fn(V=>S.n*K.R*Tk/V,'rgba(179,166,147,.35)',1,Vm*.05,Vm,[3,4]);
-   if(S.path.length>3){const sh=S.path.map(q=>[p.X(q[1]),p.Y(q[0])]);p.path(sh,null,0,null,true,'rgba(240,166,64,.18)');}
-   p.pts(S.path.map(q=>[q[1],q[0]]),C.acc,3);S.path.slice(0,S.path.length-(S.path.length>3?1:0)).forEach((q,i)=>p.pt(q[1],q[0],C.acc,5,String.fromCharCode(65+i)+` (${fmt(S.Tpath[i],3)} K)`));p.text('dashed curves: isothermals',p.W-170,30,{size:11,col:C.dim});}}],
- readouts(S){const A=S.path[0];return[['Temperature at A',S.Tpath[0],'K'],['Temperature at B',S.Tpath[1],'K'],['Number of molecules N = nNₐ',S.n*K.NA,''],['Mean KE of a molecule (3/2)kT at A',1.5*K.kB*S.Tpath[0],'J'],['r.m.s. speed (helium) at A √(3kT/m)',Math.sqrt(3*K.kB*S.Tpath[0]/6.64e-27),'m s⁻¹'],['Internal energy at A',+S.mono*S.n*K.R*S.Tpath[0],'J']];},
+   for(const Tk of [...new Set(S.cTemps.map(t=>Math.round(t)))])p.fn(V=>S.n*K.R*Tk/V,'rgba(179,166,147,.35)',1,Vm*.05,Vm,[3,4]);
+   if(S.corners.length>2&&S.legs.length>2){const sh=S.path.map(q=>[p.X(q[1]),p.Y(q[0])]);p.path(sh,null,0,null,true,'rgba(240,166,64,.18)');}
+   p.pts(S.path.map(q=>[q[1],q[0]]),C.acc,3);S.corners.forEach((q,i)=>p.pt(q[1],q[0],C.acc,5,String.fromCharCode(65+i)+` (${fmt(S.cTemps[i],3)} K)`));p.text('dashed curves: isothermals',p.W-170,30,{size:11,col:C.dim});}}],
+ readouts(S){const A=S.path[0];return[['Temperature at A',S.Tpath[0],'K'],['Temperature at B',S.cTemps[1]??S.Tpath[S.Tpath.length-1],'K'],['Number of molecules N = nNₐ',S.n*K.NA,''],['Mean KE of a molecule (3/2)kT at A',1.5*K.kB*S.Tpath[0],'J'],['r.m.s. speed (helium) at A √(3kT/m)',Math.sqrt(3*K.kB*S.Tpath[0]/6.64e-27),'m s⁻¹'],['Internal energy at A',+S.mono*S.n*K.R*S.Tpath[0],'J']];},
  eqs:['pV = nRT = NkT','ΔU = q + w','w = −pΔV (work done on gas)','pV = ⅓Nm⟨c²⟩','½m⟨c²⟩ = 3/2 kT'],
  notes(S){return `<p>${S.cyc==='isochoric'?'At constant volume no work is done, so all the heat supplied raises the internal energy.':S.cyc==='isothermal'?'At constant temperature the internal energy of an ideal gas does not change, so q = −w.':S.cyc==='isobaric'?'At constant pressure the work done on the gas is −pΔV: positive when it is compressed, negative when it expands.':'Round a complete cycle the gas returns to its starting temperature, so the <b>total ΔU is zero</b> and the net heat in equals the net work done by the gas — the enclosed area.'}</p>`;}
 });

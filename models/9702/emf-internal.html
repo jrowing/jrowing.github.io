@@ -195,9 +195,9 @@ SIM({title:'e.m.f., internal resistance and terminal p.d.',topic:'D.C. circuits'
  intro:'A real battery has internal resistance <i>r</i>, so some of its e.m.f. is “lost” inside it when current flows. The terminal p.d. is <i>V</i> = <i>E</i> − <i>Ir</i>; the V–I graph is a straight line with intercept E and gradient −r. The external power is greatest when R = r.',
  params:[{k:'E',label:'e.m.f. E',min:.5,max:24,step:.1,val:7.8,unit:'V'},{k:'r',label:'Internal resistance r',min:0,max:20,step:.05,val:2,unit:'Ω'},{k:'R',label:'External (variable) resistance R',min:.05,max:200,val:8,unit:'Ω',log:true},{k:'R2',label:'Second resistor in series (0 = none)',min:0,max:100,step:.1,val:0,unit:'Ω'}],
  presets:[
-  {label:'Battery, r and variable resistor; V against I (J19/21 Q6)',q:'June_2019_P2_21_Q6',set:{E:6,r:1.5,R:6,R2:0}},
-  {label:'Meters read for different variable-resistor settings (J21/23 Q5)',q:'June_2021_P2_23_Q5',set:{E:3,r:.8,R:5}},
-  {label:'Extending wire with resistance ∝ L² (J21/22 Q5)',q:'June_2021_P2_22_Q5',set:{E:4.5,r:.6,R:3}},
+  {label:'V–I line: E = 2.8 V, r = 1.4 Ω (J19/21 Q6)',q:'June_2019_P2_21_Q6',set:{E:2.8,r:1.4,R:1,R2:0}},
+  {label:'V–I line: E = 7.3 V, r = 7.9 Ω (J21/23 Q5)',q:'June_2021_P2_23_Q5',set:{E:7.3,r:7.9,R:10}},
+  {label:'V–I line: E = 2.4 V, r = 0.22 Ω; 5.0 A in R (J21/22 Q5)',q:'June_2021_P2_22_Q5',set:{E:2.4,r:0.22,R:0.26}},
   {label:'Battery 8.0 V, r = 2.0 Ω with X and Y (J18/22 Q6)',q:'June_2018_P2_22_Q6',set:{E:8,r:2,R:6,R2:4}},
   {label:'Battery 5.6 V with two resistors (J19/22 Q5)',q:'June_2019_P2_22_Q5',set:{E:5.6,r:.5,R:2.5,R2:3.5}},
   {label:'Battery with r = 1.5 Ω and resistor network (J19/23 Q6)',q:'June_2019_P2_23_Q6',set:{E:12,r:1.5,R:5.2}},

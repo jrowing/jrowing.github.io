@@ -192,17 +192,17 @@ function SIM(cfg){
 </script>
 <script>// Specific heat capacity, latent heat and heating curves
 const SUB={water:{c:4180,cs:2100,cl:4180,cg:2000,L1:3.34e5,L2:2.26e6,mp:0,bp:100,n:'water'},cust:{c:900,cs:900,cl:1500,cg:1000,L1:1e5,L2:5e5,mp:-40,bp:60,n:'substance X'}};
-SIM({title:'Heating, specific heat capacity and latent heat',topic:'Thermal properties',
+SIM({extra:{mpX:-40,bpX:60,L2X:5e5},title:'Heating, specific heat capacity and latent heat',topic:'Thermal properties',
  intro:'A heater of constant power warms a substance. The temperature rises while the substance is all one phase (<i>Q</i> = <i>mc</i>Δθ) and stays constant while it melts or boils (<i>Q</i> = <i>mL</i>). The heating curve shows both.',
  params:[{k:'sub',label:'Substance',options:[['water','Water / ice'],['cust','Substance X (adjustable)']],val:'water'},{k:'m',label:'Mass',min:.01,max:5,step:.001,val:.33,unit:'kg'},{k:'P',label:'Heater power',min:10,max:5000,step:1,val:500,unit:'W'},{k:'T0',label:'Starting temperature',min:-100,max:50,step:1,val:-20,unit:'°C'},
   {k:'cs',label:'X: c (solid)',min:100,max:5000,step:10,val:900,unit:'J kg⁻¹ K⁻¹'},{k:'cl',label:'X: c (liquid)',min:100,max:5000,step:10,val:1500,unit:'J kg⁻¹ K⁻¹'},{k:'L1',label:'X: latent heat of fusion',min:1e4,max:1e6,step:1e3,val:1e5,unit:'J kg⁻¹'},
-  {k:'mc',label:'Container mass (aluminium)',min:0,max:1,step:.001,val:0,unit:'kg'},{k:'loss',label:'Heat loss to surroundings',min:0,max:200,step:1,val:0,unit:'W'}],
+  {k:'mc',label:'Container mass (aluminium)',min:0,max:1,step:.001,val:0,unit:'kg'},{k:'loss',label:'Heat lost to surroundings (negative = gained)',min:-100,max:200,step:.5,val:0,unit:'W'}],
  presets:[{label:'Aluminium can of 160 g with 330 g of water (J18/42 Q3)',q:'June_2018_P4_42_Q3',set:{sub:'water',m:.33,mc:.16,T0:38,P:300}},
-  {label:'Melting ice with a heater (N18/42 Q3)',q:'November_2018_P4_42_Q3',set:{sub:'water',m:.2,T0:-10,P:100,loss:5}},
-  {label:'Specific latent heat of fusion of ice, balance (N19/42 Q3)',q:'November_2019_P4_42_Q3',set:{sub:'water',m:.15,T0:0,P:60,loss:3}},
-  {label:'Latent heat of vaporisation, ammeter and voltmeter (N19/41 Q3)',q:['November_2019_P4_41_Q3','November_2019_P4_43_Q3'],set:{sub:'water',m:.12,T0:95,P:120,loss:8}},
-  {label:'Insulated substance: temperature–time graph (M21/42 Q3)',q:'March_2021_P4_42_Q3',set:{sub:'cust',m:.05,T0:-120,P:20,cs:900,cl:1500,L1:1e5}}],
- setup(S){const s=SUB[S.sub];const cs=S.sub==='cust'?S.cs:s.cs,cl=S.sub==='cust'?S.cl:s.cl,L1=S.sub==='cust'?S.L1:s.L1,L2=s.L2*(S.sub==='cust'?.5:1),cg=s.cg;const can=S.mc*900;
+  {label:'Melting ice: 12.8 V, 4.60 A, 63.5 g melted in 5.00 min (N18/42 Q3)',q:'November_2018_P4_42_Q3',set:{sub:'water',m:0.0635,T0:0,P:58.9,loss:-11.4}},
+  {label:'Fusion of ice: 1.8 A × 7.3 V, then 3.6 A × 15.1 V; gains heat from the room (N19/42 Q3)',q:'November_2019_P4_42_Q3',set:{sub:'water',m:0.3,T0:0,P:13.1,loss:-22}},
+  {label:'Vaporisation: 1.2 A × 230 V, then 1.0 A × 190 V; balance readings (N19/41 Q3)',q:['November_2019_P4_41_Q3','November_2019_P4_43_Q3'],set:{sub:'water',m:0.09,T0:99,P:276,loss:72}},
+  {label:'0.045 kg heated at constant rate: melts at −100 °C, boils at 65 °C (M21/42 Q3)',q:'March_2021_P4_42_Q3',set:{sub:'cust',m:0.045,T0:-120,P:20,cs:667,cl:323,L1:13300,mpX:-100,bpX:65,L2X:147000}}],
+ setup(S){const s=S.sub==='cust'?Object.assign({},SUB.cust,{mp:S.mpX,bp:S.bpX,L2:S.L2X}):SUB[S.sub];const cs=S.sub==='cust'?S.cs:s.cs,cl=S.sub==='cust'?S.cl:s.cl,L1=S.sub==='cust'?S.L1:s.L1,L2=s.L2,cg=s.cg;const can=S.mc*900;
   // build T(Q) piecewise
   const segs=[];let T=S.T0,Q=0;const add=(dQ,T2,name)=>{segs.push([Q,T,Q+dQ,T2,name]);Q+=dQ;T=T2;};
   if(T<s.mp)add((S.m*cs+can)*(s.mp-T),s.mp,'solid warming');if(T<=s.mp)add(S.m*L1,s.mp,'melting');if(T<s.bp)add((S.m*cl+can)*(s.bp-T),s.bp,'liquid warming');add(S.m*L2,s.bp,'boiling');add((S.m*cg+can)*20,s.bp+20,'gas warming');

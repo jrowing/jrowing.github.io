@@ -193,23 +193,24 @@ function SIM(cfg){
 <script>// Moments: beams, supports, hinged sign with a wire
 SIM({title:'Moments and equilibrium of a beam',topic:'Forces, density & pressure',animate:false,
  intro:'A uniform beam in equilibrium: either resting on two supports with a load on it, or hinged to a wall and held up by a wire. Move the load and watch the support forces change. Take moments about a point where an unknown force acts to eliminate it.',
- params:[{k:'mode',label:'Arrangement',options:[['two','Beam resting on two supports'],['wire','Beam hinged at a wall, held by a wire'],['hang','Rod hanging from two cords']],val:'two'},
+ params:[{k:'mode',label:'Arrangement',options:[['two','Beam resting on two supports'],['wire','Beam hinged at a wall, held by a wire'],['hang','Rod hanging from two cords'],['sign','Square sign fixed at A and B, held by a wire from C']],val:'two'},
   {k:'L',label:'Beam length L',min:1,max:12,step:.01,val:9,unit:'m'},{k:'Wb',label:'Weight of beam',min:0,max:1000,step:1,val:380,unit:'N'},
   {k:'P',label:'Load weight P',min:0,max:1500,step:1,val:750,unit:'N'},{k:'xP',label:'Load position from left end',min:0,max:12,step:.01,val:5.4,unit:'m'},
   {k:'xA',label:'Left support / cord position',min:0,max:12,step:.01,val:2,unit:'m'},{k:'xB',label:'Right support / wire attachment',min:0,max:12,step:.01,val:7,unit:'m'},
-  {k:'th',label:'Wire angle to beam',min:5,max:85,step:.5,val:35,unit:'°'}],
+  {k:'th',label:'Wire angle to beam',min:5,max:85,step:.5,val:35,unit:'°'},{k:'Tw',label:'Tension in wire (sign)',min:1,max:500,step:.5,val:54,unit:'N'}],
  toggles:[{k:'mom',label:'Show moment arms'}],
  presets:[
   {label:'Man on a beam on two supports (N19/22 Q4)',q:'November_2019_P2_22_Q4',set:{mode:'two',L:9,Wb:380,P:750,xP:5.4,xA:2,xB:7}},
-  {label:'Sign hinged to a wall, wire at 35° (J19/22 Q3)',q:'June_2019_P2_22_Q3',set:{mode:'wire',L:1.36,Wb:54,P:0,xP:.68,xB:1.36,th:35}},
+  {label:'Square sign of side 0.68 m, wire at 35°, tension 54 N (J19/22 Q3)',q:'June_2019_P2_22_Q3',set:{mode:'sign',L:.68,th:35,Tw:54}},
   {label:'Rod with two wheels hung from cords (J20/23 Q3)',q:'June_2020_P2_23_Q3',set:{mode:'hang',L:2.6,Wb:20,P:150,xP:.45,xA:.45,xB:2.15}},
   {label:'Uniform beam tilted on a surface (N18/22 Q2)',q:'November_2018_P2_22_Q2',set:{mode:'two',L:6,Wb:200,P:0,xA:0,xB:6}},
   {label:'Card held in a vertical plane (N19/23 Q1)',q:'November_2019_P2_23_Q1',set:{mode:'wire',L:.17,Wb:.15,P:0,xB:.17,th:45}},
   {label:'Spring balance with pivot and pan (J21/23 Q3)',q:'June_2021_P2_23_Q3',set:{mode:'two',L:.526,Wb:0,P:2,xP:.5,xA:0,xB:.018}}],
  setup(S){S.xP=Math.min(S.xP,S.L);S.xA=Math.min(S.xA,S.L);S.xB=Math.min(S.xB,S.L);const xg=S.L/2;
+   if(S.mode==='sign'){const t=S.th*deg;S.Tx=S.Tw*Math.cos(t);S.Ty=S.Tw*Math.sin(t);S.Wsg=2*(S.Ty+S.Tx);S.Ax=S.Tx;S.Vwall=S.Wsg-S.Ty;return;}
    if(S.mode==='wire'){/* hinge at x=0; wire tension T at xB at angle th. Moments about hinge */const M=S.Wb*xg+S.P*S.xP;S.T=M/(S.xB*Math.sin(S.th*deg));S.Hx=S.T*Math.cos(S.th*deg);S.Hy=S.Wb+S.P-S.T*Math.sin(S.th*deg);}
    else{const d=S.xB-S.xA||1e-9;S.RB=(S.Wb*(xg-S.xA)+S.P*(S.xP-S.xA))/d;S.RA=S.Wb+S.P-S.RB;}},
- draw(g,S){g.clear();const W=g.W,H=g.H,x0=80,len=W-170,sc=len/S.L,y=S.mode==='hang'?200:170;const X=x=>x0+x*sc;const fmax=Math.max(S.Wb,S.P,Math.abs(S.RA||0),Math.abs(S.RB||0),S.T||0,1),fs=100/fmax;
+ draw(g,S){g.clear();if(S.mode==='sign'){this.drawSign(g,S);return;}const W=g.W,H=g.H,x0=80,len=W-170,sc=len/S.L,y=S.mode==='hang'?200:170;const X=x=>x0+x*sc;const fmax=Math.max(S.Wb,S.P,Math.abs(S.RA||0),Math.abs(S.RB||0),S.T||0,1),fs=100/fmax;
   g.rect(X(0),y-8,len,16,'#4a3e30',C.ink,2,3);
   if(S.mode==='two'){for(const [x,R,n] of [[S.xA,S.RA,'A'],[S.xB,S.RB,'B']]){g.path([[X(x),y+8],[X(x)-14,y+40],[X(x)+14,y+40]],C.mute,2,null,true,'#3b3329');g.arrow(X(x),y+8,X(x),y+8-R*fs,R<0?C.red:C.green,3,`R${n} = ${fmt(R,3)} N`,{dy:-14,align:'center',dx:0});}
     g.rect(0,y+40,W,4,'#3b3329');}
@@ -221,10 +222,23 @@ SIM({title:'Moments and equilibrium of a beam',topic:'Forces, density & pressure
   if(S.P>0){g.rect(X(S.xP)-12,y-44,24,36,'#3a3128',C.acc,2,4);g.arrow(X(S.xP),y-8,X(S.xP),y-8+S.P*fs,C.acc,3);g.text(`P = ${fmt(S.P,3)} N`,X(S.xP),y-52,{align:'center',col:C.acc,bold:1});}
   if(S.mom){const piv=S.mode==='wire'?0:S.xA;g.text('moments about '+(S.mode==='wire'?'hinge':'A'),X(piv),H-18,{col:C.teal,size:12,align:'center'});g.dim(X(piv),H-40,X(S.L/2),H-40,fmt(S.L/2-piv,3)+' m',0,C.teal);}
   for(let i=0;i<=S.L+1e-9;i+=niceStep(S.L,6)){g.line(X(i),y+52,X(i),y+58,C.dim,1);g.text(fmt(i,2),X(i),y+70,{align:'center',size:10,col:C.dim});}},
- readouts(S){if(S.mode==='wire'){const M=S.Wb*S.L/2+S.P*S.xP;return[['Clockwise moment about hinge',M,'N m'],['Tension T = moment ÷ (d sin θ)',S.T,'N'],['Hinge force: horizontal',S.Hx,'N'],['Hinge force: vertical',S.Hy,'N'],['Hinge force: magnitude',Math.hypot(S.Hx,S.Hy),'N']];}
+ drawSign(g,S){const W=g.W,H=g.H,wx=150,t=S.th*deg,s=Math.min(190,(H-90)/(1+Math.tan(t))),y0=H-48,yB=y0-s,xC=wx+s;
+  g.rect(wx-24,30,24,H-50,'#3b3329');for(let y=36;y<H-20;y+=14)g.line(wx-24,y+10,wx-12,y,C.dim,1);
+  g.rect(wx,yB,s,s,'#4a3e30',C.ink,2);g.text('sign',wx+s/2,yB+s/2-30,{align:'center',col:C.mute});
+  const yD=yB-s*Math.tan(t);g.line(xC,yB,wx,yD,C.mute,2);g.text('D',wx-30,yD+4,{bold:1});g.text('wire',(wx+xC)/2,(yD+yB)/2-12,{align:'center',size:12,col:C.mute});
+  [['A',wx,y0],['B',wx,yB],['C',xC,yB]].forEach(([n,x,y])=>{g.dot(x,y,C.ink,4);g.text(n,x+(n==='C'?10:8),y+(n==='A'?-6:16),{bold:1});});
+  const E=[wx+s/2,y0-s/2];g.dot(...E,C.red,4);g.text('E',E[0]+8,E[1]-6,{bold:1,col:C.red});
+  const fs=90/Math.max(S.Wsg,S.Tw);g.arrow(...E,E[0],E[1]+Math.min(S.Wsg*fs,y0-E[1]-6),C.red,3);g.text(`W = ${fmt(S.Wsg,3)} N`,E[0]+10,E[1]+30,{bold:1,col:C.red});
+  g.arrow(xC,yB,xC-S.Tw*fs*Math.cos(t),yB-S.Tw*fs*Math.sin(t),C.blue,3);g.text(`T = ${fmt(S.Tw,3)} N`,xC-S.Tw*fs*Math.cos(t)-6,yB-S.Tw*fs*Math.sin(t)-8,{align:'right',bold:1,col:C.blue});
+  g.arrow(xC,yB,xC,yB-S.Ty*fs,C.blue,1.5,`T sin θ = ${fmt(S.Ty,3)} N`,{dx:8});g.arrow(xC,yB,xC-S.Tx*fs,yB,C.blue,1.5,`T cos θ`,{dy:18});
+  g.arrow(wx,y0,wx+S.Ax*fs,y0,C.purple,2.5);g.text('horizontal force at A',wx+S.Ax*fs+6,y0-8,{size:12,bold:1,col:C.purple});g.arrow(wx,yB,wx,yB-S.Vwall*fs*.5,C.green,2.5);g.text('vertical force',wx-30,yB-34,{align:'right',size:12,bold:1,col:C.green});g.text('at B',wx-30,yB-18,{align:'right',size:12,bold:1,col:C.green});
+  g.dim(wx,y0+26,xC,y0+26,'',0,C.mute);g.text(fmt(S.L,3)+' m',(wx+xC)/2,y0+42,{align:'center',size:12,col:C.mute});g.text(`θ = ${S.th}°`,xC-60,yB-8,{size:12,col:C.mute});
+  g.text('moments about A:',W-14,H/2-10,{align:'right',size:12,col:C.teal});g.text('T cos θ × '+fmt(S.L,2)+' + T sin θ × '+fmt(S.L,2),W-14,H/2+10,{align:'right',size:12,mono:1,col:C.teal});g.text('= W × '+fmt(S.L/2,2),W-14,H/2+30,{align:'right',size:12,mono:1,col:C.teal});},
+ readouts(S){if(S.mode==='sign')return[['Vertical component of tension T sin θ',S.Ty,'N'],['Horizontal component T cos θ',S.Tx,'N'],['Moment of T about A (both components × side)',S.Tw*(Math.sin(S.th*deg)+Math.cos(S.th*deg))*S.L,'N m'],['Weight W from moments about A',S.Wsg,'N'],['Total vertical force from wall at A and B',S.Vwall,'N'],['Horizontal force from wall at A',S.Ax,'N'],['Moment of the force at B about A','0 (it acts through A)','']];
+  if(S.mode==='wire'){const M=S.Wb*S.L/2+S.P*S.xP;return[['Clockwise moment about hinge',M,'N m'],['Tension T = moment ÷ (d sin θ)',S.T,'N'],['Hinge force: horizontal',S.Hx,'N'],['Hinge force: vertical',S.Hy,'N'],['Hinge force: magnitude',Math.hypot(S.Hx,S.Hy),'N']];}
    return[[`Support / cord force at A`,S.RA,'N'],['Support / cord force at B',S.RB,'N'],['Sum of upward forces',S.RA+S.RB,'N'],['Total weight',S.Wb+S.P,'N'],['Moment of W about A',S.Wb*(S.L/2-S.xA),'N m'],['Moment of P about A',S.P*(S.xP-S.xA),'N m']];},
  eqs:['moment = force × perpendicular distance from pivot','equilibrium: Σ clockwise moments = Σ anticlockwise moments','and resultant force = 0','torque of a couple = one force × separation'],
- notes(S){const neg=S.mode!=='wire'&&(S.RA<0||S.RB<0);return `<p>${neg?'<b>A support force has become negative</b> — in reality the beam would tip about the other support. Move the load back between the supports.':'For equilibrium the resultant force is zero <b>and</b> the resultant moment about any point is zero.'}</p><p>Take moments about the point where the force you do not know acts; that force then has zero moment and drops out of the equation.</p>`;}
+ notes(S){if(S.mode==='sign')return '<p>The force at B is vertical and B is directly above A, so its line of action passes through A: it has <b>no moment about A</b>. Taking moments about A therefore needs only T and W. Both components of T have a moment about A, because C is 0.68 m across from A and 0.68 m above it.</p>';const neg=S.mode!=='wire'&&(S.RA<0||S.RB<0);return `<p>${neg?'<b>A support force has become negative</b> — in reality the beam would tip about the other support. Move the load back between the supports.':'For equilibrium the resultant force is zero <b>and</b> the resultant moment about any point is zero.'}</p><p>Take moments about the point where the force you do not know acts; that force then has zero moment and drops out of the equation.</p>`;}
 });
 </script>
 </body></html>

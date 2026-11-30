@@ -195,7 +195,7 @@ SIM({title:'Op-amp circuits: comparator, inverting and non-inverting amplifiers'
  intro:'An ideal op-amp has infinite open-loop gain and infinite input resistance. With negative feedback it becomes a stable amplifier whose gain is set only by the resistors. Without feedback it acts as a comparator whose output switches between the supply rails.',
  params:[{k:'type',label:'Circuit',options:[['inv','Inverting amplifier'],['non','Non-inverting amplifier'],['comp','Comparator with thermistor / LDR input'],['comp2','Comparator: V⁻ fixed, V⁺ = input']],val:'inv'},
   {k:'Rf',label:'Feedback resistor R_f',min:100,max:1e6,val:5200,unit:'Ω',log:true},{k:'Ri',label:'Input resistor R_in (or R₁ to earth)',min:100,max:1e6,val:800,unit:'Ω',log:true},{k:'Vs',label:'Supply rails ±',min:1,max:15,step:.5,val:9,unit:'V'},
-  {k:'Vin',label:'Input p.d. V_in',min:-10,max:10,step:.01,val:.6,unit:'V'},{k:'Vref',label:'Reference p.d. (comparator)',min:-10,max:10,step:.01,val:3,unit:'V'},{k:'T',label:'Thermistor temperature (comparator)',min:-10,max:90,step:.5,val:25,unit:'°C'},{k:'Rfix',label:'Fixed resistor with sensor',min:100,max:1e5,val:1800,unit:'Ω',log:true}],
+  {k:'Vin',label:'Input p.d. V_in',min:-10,max:10,step:.01,val:.6,unit:'V'},{k:'Vref',label:'Reference p.d. (comparator)',min:-10,max:10,step:.01,val:3,unit:'V'},{k:'T',label:'Thermistor temperature (comparator)',min:-10,max:90,step:.5,val:25,unit:'°C'},{k:'Rfix',label:'Fixed resistor with sensor',min:100,max:1e5,val:1800,unit:'Ω',log:true},{k:'R25',label:'Thermistor: resistance at 25 °C',min:100,max:100000,val:3000,unit:'Ω',log:true},{k:'Bth',label:'Thermistor: B constant',min:1000,max:6000,step:10,val:3500,unit:'K'},{k:'Vd',label:'Sensor divider supply (0 = same as rail)',min:0,max:15,step:.1,val:0,unit:'V'}],
  toggles:[{k:'led',label:'Show LEDs on the output (comparator)'},{k:'relay',label:'Drive a relay through a diode (comparator)'}],
  presets:[
   {label:'Inverting amplifier 5.2 kΩ and 0.80 kΩ (J19/41 Q7)',q:['June_2019_P4_41_Q7','June_2019_P4_43_Q7'],set:{type:'inv',Rf:5200,Ri:800,Vs:9,Vin:.6}},
@@ -208,16 +208,16 @@ SIM({title:'Op-amp circuits: comparator, inverting and non-inverting amplifiers'
   {label:'Incomplete non-inverting amplifier (N18/41 Q7)',q:['November_2018_P4_41_Q7','November_2018_P4_43_Q7'],set:{type:'non',Rf:9000,Ri:1000,Vs:5,Vin:.3}},
   {label:'Op-amp with virtual earth X (N21/42 Q7)',q:'November_2021_P4_42_Q7',set:{type:'inv',Rf:10000,Ri:2000,Vs:9,Vin:.5}},
   {label:'Thermistor comparator, 1.8 kΩ and +4 V (M18/42 Q8)',q:'March_2018_P4_42_Q8',set:{type:'comp',Rfix:1800,Vref:4,Vs:9,T:25}},
-  {label:'Comparator with two LEDs, R_T and 1.8 kΩ (N18/42 Q7)',q:'November_2018_P4_42_Q7',set:{type:'comp',Rfix:1800,Vref:0,Vs:5,led:true}},
+  {label:'Comparator: R_T 3.37 kΩ at 2.5 °C to 3.04 kΩ at 6.2 °C, 1.8 kΩ / 2.4 kΩ (N18/42 Q7)',q:'November_2018_P4_42_Q7',set:{type:'comp',Rfix:3200,Vref:2.857,Vs:5,led:true,R25:1873,Bth:2143,T:4}},
   {label:'Comparator with relay (J19/42 Q9)',q:'June_2019_P4_42_Q9',set:{type:'comp',Rfix:2000,Vref:4.5,Vs:5,relay:true}},
-  {label:'Comparator, 1.50 kΩ and R_T (N19/42 Q10)',q:'November_2019_P4_42_Q10',set:{type:'comp',Rfix:1500,Vref:3,Vs:5}},
+  {label:'Comparator on 3.0 V: 1.50 kΩ / 1.20 kΩ and R_T with 1.76 kΩ (N19/42 Q10)',q:'November_2019_P4_42_Q10',set:{type:'comp',Rfix:1760,Vref:1.333,Vs:5,R25:1590,Bth:2738,Vd:3,T:10}},
   {label:'Op-amp circuit to indicate temperature, 100 kΩ (J20/42 Q8)',q:'June_2020_P4_42_Q8',set:{type:'comp',Rfix:3000,Vref:2.5,Vs:5,T:25,led:true}},
-  {label:'NTC thermistor and op-amp indicate temperature (J21/42 Q7, J21/43 Q8)',q:['June_2021_P4_42_Q7','June_2021_P4_43_Q8'],set:{type:'comp',Rfix:2000,Vref:3,Vs:6,T:20,led:true}},
+  {label:'Thermistor (3.8 kΩ at 0 °C, 1.4 kΩ at 30 °C) with op-amp on 3.0 V (J21/42 Q7, J21/43 Q8)',q:['June_2021_P4_42_Q7','June_2021_P4_43_Q8'],set:{type:'comp',Rfix:5000,Vref:1.636,Vs:3,T:10,led:true,R25:1630,Bth:2753}},
   {label:'Only two possible output states (N21/41 Q7)',q:['November_2021_P4_41_Q7','November_2021_P4_43_Q7'],set:{type:'comp2',Vref:2,Vs:6,Vin:1}}],
- setup(S){const sat=v=>clamp(v,-S.Vs,S.Vs);S.RT=3000*Math.exp(3500*(1/(S.T+273)-1/298));
+ setup(S){const sat=v=>clamp(v,-S.Vs,S.Vs);S.RT=S.R25*Math.exp(S.Bth*(1/(S.T+273)-1/298));const Vd=S.Vd>0?S.Vd:S.Vs;
   if(S.type==='inv'){S.G=-S.Rf/S.Ri;S.Vo=sat(S.G*S.Vin);S.Vp=0;S.Vm=0;}
   else if(S.type==='non'){S.G=1+S.Rf/S.Ri;S.Vo=sat(S.G*S.Vin);S.Vp=S.Vin;S.Vm=S.Vo*S.Ri/(S.Ri+S.Rf);}
-  else if(S.type==='comp'){S.Vp=S.Vs*S.Rfix/(S.Rfix+S.RT);S.Vm=S.Vref;S.Vo=S.Vp>S.Vm?S.Vs:-S.Vs;S.G=Infinity;}
+  else if(S.type==='comp'){S.Vp=Vd*S.Rfix/(S.Rfix+S.RT);S.Vm=S.Vref;S.Vo=S.Vp>S.Vm?S.Vs:-S.Vs;S.G=Infinity;}
   else{S.Vp=S.Vin;S.Vm=S.Vref;S.Vo=S.Vp>S.Vm?S.Vs:-S.Vs;S.G=Infinity;}
   S.sat=Math.abs(S.Vo)>=S.Vs-1e-9;},
  draw(g,S){g.clear();const W=g.W,H=g.H;const ox=W*.52,oy=H/2;g.path([[ox-50,oy-60],[ox-50,oy+60],[ox+60,oy],[ox-50,oy-60]],C.ink,2.5,null,true,'#2b261f');g.text('−',ox-40,oy-25,{bold:1,size:18});g.text('+',ox-40,oy+33,{bold:1,size:16});
@@ -233,7 +233,7 @@ SIM({title:'Op-amp circuits: comparator, inverting and non-inverting amplifiers'
  graphs:[{name:'V_OUT – V_IN',draw(p,S){p.axes({x:[-10,10],y:[-S.Vs*1.3,S.Vs*1.3],xl:S.type==='comp'?'V⁺ − V⁻ / V':'V_IN / V',yl:'V_OUT / V'});p.hl(S.Vs,C.red,'+ saturation');p.hl(-S.Vs,C.blue,'− saturation');
    if(S.type==='inv')p.fn(v=>clamp(-S.Rf/S.Ri*v,-S.Vs,S.Vs));else if(S.type==='non')p.fn(v=>clamp((1+S.Rf/S.Ri)*v,-S.Vs,S.Vs));else p.fn(v=>v>0?S.Vs:-S.Vs,C.acc,2.5,-10,10,null,2001);
    p.pt(S.type==='comp'||S.type==='comp2'?clamp(S.Vp-S.Vm,-10,10):S.Vin,S.Vo);}},
-  {name:'V_OUT against temperature (comparator)',draw(p,S){p.axes({x:[-10,90],y:[-S.Vs*1.3,S.Vs*1.3],xl:'temperature / °C',yl:'V_OUT / V'});p.fn(T=>{const RT=3000*Math.exp(3500*(1/(T+273)-1/298));return S.Vs*S.Rfix/(S.Rfix+RT)>S.Vref?S.Vs:-S.Vs;},C.acc,2.5,-10,90,null,1000);p.vl(S.T);}}],
+  {name:'V_OUT against temperature (comparator)',draw(p,S){p.axes({x:[-10,90],y:[-S.Vs*1.3,S.Vs*1.3],xl:'temperature / °C',yl:'V_OUT / V'});p.fn(T=>{const RT=S.R25*Math.exp(S.Bth*(1/(T+273)-1/298));return (S.Vd>0?S.Vd:S.Vs)*S.Rfix/(S.Rfix+RT)>S.Vref?S.Vs:-S.Vs;},C.acc,2.5,-10,90,null,1000);p.vl(S.T);}}],
  readouts(S){return[['Closed-loop gain',isFinite(S.G)?S.G:'∞ (no feedback)',''],['V⁺',S.Vp,'V'],['V⁻',S.Vm,'V'],['V_OUT',S.Vo,'V'],['Saturated?',S.sat?'yes — output at a supply rail':'no',''],['Largest |V_IN| before saturation',isFinite(S.G)?S.Vs/Math.abs(S.G):'—','V'],['Thermistor resistance',S.type==='comp'?S.RT:'—','Ω']];},
  eqs:['inverting: G = −R<sub>f</sub>/R<sub>in</sub>','non-inverting: G = 1 + R<sub>f</sub>/R₁','comparator: V<sub>OUT</sub> = +V<sub>s</sub> if V⁺ &gt; V⁻, else −V<sub>s</sub>','ideal op-amp: infinite gain, infinite input resistance, zero output resistance'],
  notes(S){return S.type==='inv'?'<p>Negative feedback keeps V⁻ almost exactly equal to V⁺ = 0 V: point X is a <b>virtual earth</b>. No current enters the op-amp, so the current through R<sub>in</sub> equals the current through R<sub>f</sub>, giving V<sub>OUT</sub> = −(R<sub>f</sub>/R<sub>in</sub>)V<sub>IN</sub>. The output inverts the input and cannot exceed the supply rails.</p>':S.type==='non'?'<p>The output is in phase with the input. A fraction R₁/(R₁ + R<sub>f</sub>) of V<sub>OUT</sub> is fed back to V⁻, and V⁻ ≈ V⁺ = V<sub>IN</sub>.</p>':'<p>With no feedback the enormous open-loop gain means even a tiny difference V⁺ − V⁻ drives the output to a rail: there are <b>only two output states</b>. Changing temperature changes the thermistor resistance and so V⁺, flipping the output at a set temperature. A diode across a relay protects the op-amp, and LEDs show which state it is in.</p>';}

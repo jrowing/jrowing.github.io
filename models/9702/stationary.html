@@ -198,10 +198,10 @@ SIM({title:'Stationary waves: strings, tubes and microwaves',topic:'Superpositio
  toggles:[{k:'env',label:'Show envelope (max displacement)',val:true}],
  presets:[
   {label:'Loudspeaker above a pipe with piston (J18/22 Q4)',q:'June_2018_P2_22_Q4',set:{sys:'closed',L:.6,v:330,f:412}},
-  {label:'Vertical tube 0.60 m open at both ends (J19/23 Q5)',q:'June_2019_P2_23_Q5',set:{sys:'open',L:.6,v:330,f:550}},
+  {label:'Tube 0.60 m open at both ends: fundamental, A–N–A (J19/23 Q5)',q:'June_2019_P2_23_Q5',set:{sys:'open',L:.6,v:330,f:275}},
   {label:'Tube raised slowly out of water (N21/22 Q5)',q:'November_2021_P2_22_Q5',set:{sys:'closed',L:.2,v:340,f:425}},
   {label:'String between fixed points X and Y (N18/23 Q4)',q:'November_2018_P2_23_Q4',set:{sys:'string',L:1.2,v:48,f:60}},
-  {label:'Stationary sound wave: A² against distance (N18/22 Q4)',q:'November_2018_P2_22_Q4',set:{sys:'open',L:.6,v:340,f:850}},
+  {label:'Stationary sound wave: nodes 25 cm apart, v = 330 m s⁻¹ (N18/22 Q4)',q:'November_2018_P2_22_Q4',set:{sys:'open',L:0.5,v:330,f:660}},
   {label:'Microwaves of wavelength 0.040 m reflected from a plate (M21/22 Q4)',q:'March_2021_P2_22_Q4',set:{sys:'micro',L:0.1,v:3e8,f:7500000000.0}}],
  setup(S){S.lam=S.v/S.f;const L=S.L,l=S.lam;let n;if(S.sys==='string'||S.sys==='open'){n=2*L/l;}else if(S.sys==='closed'){n=4*L/l;}else n=2*L/l;S.n=n;S.res=S.sys==='micro'?true:Math.abs(n-Math.round(n))<.04&&(S.sys!=='closed'||Math.round(n)%2===1);
   S.harm=S.sys==='closed'?[1,3,5,7].map(k=>k*S.v/(4*L)):[1,2,3,4].map(k=>k*S.v/(2*L));},

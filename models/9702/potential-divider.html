@@ -191,17 +191,17 @@ function SIM(cfg){
 }
 </script>
 <script>// Potential dividers, sensors and potentiometers
-const thermR=T=>3000*Math.exp(3500*(1/(T+273)-1/298));const ldrR=lx=>500*Math.pow(Math.max(lx,1),-.75)*100;
+let TH={R25:3000,B:3500};const thermR=T=>TH.R25*Math.exp(TH.B*(1/(T+273)-1/298));const ldrR=lx=>500*Math.pow(Math.max(lx,1),-.75)*100;
 SIM({title:'Potential dividers, sensors and potentiometers',topic:'D.C. circuits',animate:false,
  intro:'Two resistances in series share the supply p.d. in the ratio of their resistances. Replace one with a thermistor or LDR and the output p.d. changes with temperature or light. A potentiometer is a long uniform wire acting as a continuously variable divider.',
  params:[{k:'mode',label:'Circuit',options:[['therm','Fixed resistor + NTC thermistor'],['ldr','Fixed resistor + LDR'],['var','Two resistors (one variable)'],['pot','Potentiometer wire comparing a test cell']],val:'therm'},
   {k:'E',label:'Supply p.d.',min:1,max:24,step:.1,val:9,unit:'V'},{k:'R1',label:'Fixed resistor R₁',min:10,max:100000,val:3000,unit:'Ω',log:true},{k:'T',label:'Temperature',min:-10,max:100,step:.5,val:25,unit:'°C'},{k:'lx',label:'Light intensity',min:1,max:1000,val:100,unit:'lux',log:true},{k:'R2',label:'Variable resistor R₂',min:10,max:100000,val:2000,unit:'Ω',log:true},
-  {k:'out',label:'Output taken across',options:[['sensor','the sensor / R₂'],['fixed','the fixed resistor R₁']],val:'sensor'},{k:'E2',label:'Test cell e.m.f. (potentiometer)',min:0,max:9.6,step:.01,val:1.5,unit:'V'},{k:'x',label:'Slider position on 1.00 m wire',min:0,max:1,step:.001,val:.4,unit:'m'}],
- presets:[{label:'Thermistor resistance–temperature graph (J19/42 Q7)',q:'June_2019_P4_42_Q7',set:{mode:'therm',E:5,R1:1500}},
+  {k:'R25',label:'Thermistor: resistance at 25 °C',min:100,max:100000,val:3000,unit:'Ω',log:true},{k:'Bth',label:'Thermistor: B constant',min:1000,max:6000,step:10,val:3500,unit:'K'},{k:'out',label:'Output taken across',options:[['sensor','the sensor / R₂'],['fixed','the fixed resistor R₁']],val:'sensor'},{k:'E2',label:'Test cell e.m.f. (potentiometer)',min:0,max:9.6,step:.01,val:1.5,unit:'V'},{k:'x',label:'Slider position on 1.00 m wire',min:0,max:1,step:.001,val:.4,unit:'m'}],
+ presets:[{label:'Thermistor: 2.6 kΩ at 10 °C, 1.25 kΩ at 30 °C (J19/42 Q7)',q:'June_2019_P4_42_Q7',set:{mode:'therm',E:5,R1:1500,R25:1490,Bth:3140}},
   {label:'NTC thermistor and resistor (M20/42 Q7)',q:'March_2020_P4_42_Q7',set:{mode:'therm',E:6,R1:2000}},
   {label:'Potentiometer, 9.6 V battery (N18/23 Q7)',q:'November_2018_P2_23_Q7',set:{mode:'pot',E:9.6,E2:1.5,x:.2}},
   {label:'Potentiometer wire with a cell of 1.50 V (N21/23 Q6)',q:'November_2021_P2_23_Q6',set:{mode:'pot',E:3,E2:1.5,x:.45}}],
- setup(S){S.Rs=S.mode==='therm'?thermR(S.T):S.mode==='ldr'?ldrR(S.lx):S.R2;S.I=S.E/(S.R1+S.Rs);S.Vs=S.I*S.Rs;S.Vf=S.I*S.R1;S.Vout=S.out==='sensor'?S.Vs:S.Vf;S.Vx=S.E*S.x;S.bal=S.E2/S.E;},
+ setup(S){TH.R25=S.R25;TH.B=S.Bth;S.Rs=S.mode==='therm'?thermR(S.T):S.mode==='ldr'?ldrR(S.lx):S.R2;S.I=S.E/(S.R1+S.Rs);S.Vs=S.I*S.Rs;S.Vf=S.I*S.R1;S.Vout=S.out==='sensor'?S.Vs:S.Vf;S.Vx=S.E*S.x;S.bal=S.E2/S.E;},
  draw(g,S){g.clear();const W=g.W,H=g.H;
   if(S.mode==='pot'){const x0=90,x1=W-90,y=H/2-10;g.wire([[x0,y],[x0,60],[W/2-12,60]],C.mute);g.wire([[W/2+12,60],[x1,60],[x1,y]],C.mute);g.cell(W/2,60,false,`${fmt(S.E,3)} V driver`);g.rect(x0,y-4,x1-x0,8,'#b07a3a');g.text('A',x0-12,y+5,{align:'right',bold:1});g.text('B',x1+12,y+5,{bold:1});
    const sx=x0+(x1-x0)*S.x;g.wire([[x0,y],[x0,H-60],[W*.35-12,H-60]],C.mute);g.cell(W*.35,H-60,false,`test cell ${fmt(S.E2,3)} V`);const gal=S.Vx-S.E2;g.wire([[W*.35+12,H-60],[W*.55,H-60]],C.mute);g.meter(W*.55+13,H-60,'G');g.wire([[W*.55+26,H-60],[sx,H-60],[sx,y+6]],C.mute);g.arrow(sx,y+30,sx,y+6,C.acc,2);
