@@ -191,16 +191,25 @@ function SIM(cfg){
 }
 </script>
 <script>// Projectile motion
-function traj(S){const dt=0.002,m=S.m,b=S.drag?S.b:0;let x=0,y=S.h,vx=S.u*Math.cos(S.th*deg),vy=S.u*Math.sin(S.th*deg),t=0;const P=[[t,x,y,vx,vy]];
-  while(t<60){const v=Math.hypot(vx,vy),ax=-b/m*v*vx,ay=-K.g-b/m*v*vy;vx+=ax*dt;vy+=ay*dt;x+=vx*dt;y+=vy*dt;t+=dt;
+function traj(S){const dt=0.002,m=S.m,b=S.drag?S.b:0;const P=[];let t=0;
+  // 1. run-up along the horizontal launch surface at constant speed
+  const run=S.run||0,ur=S.u;if(run>0&&ur>0){for(let x=-run;x<0;x+=ur*dt){P.push([t,x,S.h,ur,0]);t+=dt;}}
+  S.t0=t;let x=0,y=S.h,vx=S.u*Math.cos(S.th*deg),vy=S.u*Math.sin(S.th*deg);P.push([t,x,y,vx,vy]);
+  // 2. flight
+  while(t<S.t0+60){const v=Math.hypot(vx,vy),ax=-b/m*v*vx,ay=-K.g-b/m*v*vy;vx+=ax*dt;vy+=ay*dt;x+=vx*dt;y+=vy*dt;t+=dt;
     if(S.wall&&x>=S.xw){P.push([t,S.xw,y,vx,vy]);S.hitWall=true;break;}
-    if(y<0){const f=P[P.length-1];const k=f[2]/(f[2]-y);P.push([f[0]+k*dt,f[1]+k*(x-f[1]),0,vx,vy]);break;}P.push([t,x,y,vx,vy]);}return P;}
-function at(S,t){const P=S.P;if(t>=S.T)return P[P.length-1];const i=Math.min(P.length-1,Math.floor(t/0.002));return P[i];}
+    if(y<0){const f=P[P.length-1];const k=f[2]/(f[2]-y);P.push([f[0]+k*dt,f[1]+k*(x-f[1]),0,vx,vy]);break;}P.push([t,x,y,vx,vy]);}
+  S.tl=P[P.length-1][0];S.land=P[P.length-1].slice();
+  // 3. slide along the ground after landing (vertical velocity lost on impact, friction μmg)
+  if(S.slide&&!S.hitWall){let [tt,xx,,vv]=P[P.length-1];const a=S.mu*K.g;while(vv>0&&tt<S.tl+60){tt+=dt;vv=Math.max(0,vv-a*dt);xx+=vv*dt;P.push([tt,xx,0,vv,0]);}}
+  return P;}
+function at(S,t){const P=S.P;if(t>=S.T)return P[P.length-1];let lo=0,hi=P.length-1;while(hi-lo>1){const md=(lo+hi)>>1;if(P[md][0]<=t)lo=md;else hi=md;}return P[lo];}
 SIM({title:'Projectile motion',topic:'Kinematics',
- intro:'A body launched with speed <i>u</i> at angle θ moves with constant horizontal velocity and constant downward acceleration <i>g</i> (when air resistance is negligible). Switch on air resistance to see how both components change.',
- params:[{k:'u',label:'Launch speed u',min:0,max:70,step:.1,val:12,unit:'m s⁻¹'},{k:'th',label:'Launch angle θ',min:-60,max:90,step:.5,val:40,unit:'°'},{k:'h',label:'Launch height h',min:0,max:30,step:.1,val:0,unit:'m'},{k:'m',label:'Mass m',min:.01,max:5,step:.005,val:.4,unit:'kg'},{k:'xw',label:'Wall / target distance',min:.5,max:120,step:.1,val:10,unit:'m'},{k:'b',label:'Drag constant b (F = bv²)',min:0,max:.05,step:.0005,val:.004,unit:'kg m⁻¹'}],
- toggles:[{k:'wall',label:'Vertical wall / target in the way'},{k:'drag',label:'Include air resistance'},{k:'comp',label:'Show velocity components',val:true}],
+ intro:'A body launched with speed <i>u</i> at angle θ moves with constant horizontal velocity and constant downward acceleration <i>g</i> (when air resistance is negligible). Give it a horizontal run-up along the launch surface, let it slide along the ground after landing, or switch on air resistance to see how both components change.',
+ params:[{k:'u',label:'Launch speed u',min:0,max:70,step:.1,val:12,unit:'m s⁻¹'},{k:'th',label:'Launch angle θ',min:-60,max:90,step:.5,val:40,unit:'°'},{k:'h',label:'Launch height h',min:0,max:30,step:.1,val:0,unit:'m'},{k:'m',label:'Mass m',min:.01,max:5,step:.005,val:.4,unit:'kg'},{k:'xw',label:'Wall / target distance',min:.5,max:120,step:.1,val:10,unit:'m'},{k:'b',label:'Drag constant b (F = bv²)',min:0,max:.05,step:.0005,val:.004,unit:'kg m⁻¹'},{k:'run',label:'Horizontal run-up before the edge',min:0,max:30,step:.1,val:0,unit:'m'},{k:'mu',label:'Friction on the ground after landing μ',min:.02,max:1,step:.01,val:.3,unit:''}],
+ toggles:[{k:'wall',label:'Vertical wall / target in the way'},{k:'drag',label:'Include air resistance'},{k:'slide',label:'Slides along the ground after landing'},{k:'comp',label:'Show velocity components',val:true}],
  presets:[
+  {label:'Ball rolls along a table and off the edge',set:{u:2.5,th:0,h:.9,m:.1,run:1.2,slide:true,mu:.4}},
   {label:'Golf ball, 6.0 m s⁻¹ (N18/22 Q1)',q:'November_2018_P2_22_Q1',set:{u:6,th:30,h:0,m:.046}},
   {label:'Parcel dropped at 5.4 m s⁻¹ (J20/21 Q2)',q:'June_2020_P2_21_Q2',set:{u:5.4,th:0,h:8,m:1}},
   {label:'Ball kicked at 28° towards a wall (Specimen 02 Q2)',q:'Paper_2ː_PL_02_Q2',set:{u:14,th:28,h:0,wall:true,xw:8,m:.45}},
@@ -210,34 +219,36 @@ SIM({title:'Projectile motion',topic:'Kinematics',
   {label:'Child leaving a slide into a pool (J21/22 Q3)',q:'June_2021_P2_22_Q3',set:{u:7.8,th:-15,h:1.2,m:33.6}},
   {label:'Ball strikes wall at top of path (J20/22 Q2)',q:'June_2020_P2_22_Q2',set:{u:12,th:45,h:0,wall:true,xw:7.34,m:.2}},
   {label:'Toy car jumps a gap (N18/21 Q1)',q:'November_2018_P2_21_Q1',set:{u:4,th:30,h:0,m:.3}}],
- setup(S){S.hitWall=false;S.P=traj(S);S.T=S.P[S.P.length-1][0];const xs=S.P.map(p=>p[1]),ys=S.P.map(p=>p[2]);S.xmax=Math.max(...xs,S.wall?S.xw:0,1);S.ymax=Math.max(...ys,1);
+ setup(S){S.hitWall=false;S.P=traj(S);S.T=S.P[S.P.length-1][0];const xs=S.P.map(p=>p[1]),ys=S.P.map(p=>p[2]);S.xmin=Math.min(0,...xs);S.xmax=Math.max(...xs,S.wall?S.xw:0,1);S.ymax=Math.max(...ys,1);
    S.ux=S.u*Math.cos(S.th*deg);S.uy=S.u*Math.sin(S.th*deg);},
  reset(S){},
  step(S){if(S.t>S.T+1.2)S.t=0;},
- draw(g,S){g.clear();const W=g.W,H=g.H,L=50,Bm=40,sc=Math.min((W-L-40)/S.xmax,(H-Bm-30)/S.ymax);const X=x=>L+x*sc,Y=y=>H-Bm-y*sc;
+ draw(g,S){g.clear();const W=g.W,H=g.H,L=50,Bm=40,sc=Math.min((W-L-40)/(S.xmax-S.xmin),(H-Bm-30)/S.ymax);const X=x=>L+(x-S.xmin)*sc,Y=y=>H-Bm-y*sc;
    g.rect(0,Y(0),W,Bm,'#2a241c');g.line(0,Y(0),W,Y(0),C.mute,2);
-   if(S.h>0){g.rect(L-30,Y(S.h),30,S.h*sc,'#2f2920',C.line,1);}
+   if(S.h>0||S.run>0){const x0=Math.min(X(S.xmin),X(0)-30);g.rect(x0-10,Y(S.h),X(0)-x0+10,S.h*sc,'#2f2920',C.line,1);g.line(x0-10,Y(S.h),X(0),Y(S.h),C.mute,2);}
    if(S.wall)g.rect(X(S.xw),20,8,Y(0)-20,'#3b3329',C.mute,1);
    const tt=Math.min(S.t,S.T);g.path(S.P.filter(p=>p[0]<=tt).filter((p,i)=>i%5==0).map(p=>[X(p[1]),Y(p[2])]),C.acc,2.5);
    if(!S.drag){}else{const S2=Object.assign({},S,{drag:false});const P2=traj(S2);g.path(P2.filter((p,i)=>i%5==0).map(p=>[X(p[1]),Y(p[2])]),C.dim,1.5,[5,5]);}
    const p=at(S,tt);const bx=X(p[1]),by=Y(p[2]);g.circle(bx,by,7,C.ink);
    const vs=70/Math.max(S.u,1);if(S.comp){g.arrow(bx,by,bx+p[3]*vs,by,C.blue,2.5,'vₓ');g.arrow(bx,by,bx,by-p[4]*vs,C.green,2.5,'vy');}
    g.arrow(bx,by,bx+p[3]*vs,by-p[4]*vs,C.acc,2.5,'v');
-   g.arrow(bx+18,by+8,bx+18,by+38,C.red,2,'g',{dy:44,dx:-4});
+   const fly=tt>=S.t0&&tt<S.tl;if(fly)g.arrow(bx+18,by+8,bx+18,by+38,C.red,2,'g',{dy:44,dx:-4});
+   g.text(tt<S.t0?'run-up: horizontal motion at constant speed':fly?'in flight':S.slide&&p[3]>0?'sliding: friction decelerates it':'',L,22,{col:C.acc,size:12});
    g.text(`t = ${fmt(tt,3)} s`,W-14,22,{align:'right',mono:1,col:C.mute});
    g.text(`scale: ${fmt(100/sc,2)} m per 100 px`,W-14,40,{align:'right',size:11,col:C.dim});},
  graphs:[
   {name:'vy – t',draw(p,S){const vy=S.P.map(q=>q[4]);p.axes({x:[0,Math.max(S.T,.1)*1.05],y:[Math.min(0,...vy)*1.1-.1,Math.max(0,...vy)*1.1+.1],xl:'time t / s',yl:'vertical velocity vy / m s⁻¹'});p.pts(S.P.filter((q,i)=>i%4==0).map(q=>[q[0],q[4]]),C.green);const c=at(S,Math.min(S.t,S.T));p.pt(c[0],c[4],C.green);}},
   {name:'vₓ – t',draw(p,S){const vx=S.P.map(q=>q[3]);p.axes({x:[0,Math.max(S.T,.1)*1.05],y:[Math.min(0,...vx)*1.1,Math.max(.1,...vx)*1.15],xl:'time t / s',yl:'horizontal velocity vₓ / m s⁻¹'});p.pts(S.P.filter((q,i)=>i%4==0).map(q=>[q[0],q[3]]),C.blue);const c=at(S,Math.min(S.t,S.T));p.pt(c[0],c[3],C.blue);}},
+  {name:'x – t',draw(p,S){const xs=S.P.map(q=>q[1]);p.axes({x:[0,Math.max(S.T,.1)*1.05],y:[Math.min(0,...xs)*1.1,Math.max(.1,...xs)*1.1],xl:'time t / s',yl:'horizontal position x / m'});p.pts(S.P.filter((q,i)=>i%4==0).map(q=>[q[0],q[1]]),C.blue);if(S.t0>0)p.vl(S.t0,C.dim,'leaves edge');p.vl(S.tl,C.dim,'lands');const c=at(S,Math.min(S.t,S.T));p.pt(c[0],c[1],C.blue);}},
   {name:'height – t',draw(p,S){p.axes({x:[0,Math.max(S.T,.1)*1.05],y:[0,S.ymax*1.15],xl:'time t / s',yl:'height y / m'});p.pts(S.P.filter((q,i)=>i%4==0).map(q=>[q[0],q[2]]),C.acc);const c=at(S,Math.min(S.t,S.T));p.pt(c[0],c[2]);}},
   {name:'energy – t',draw(p,S){const E=S.P.map(q=>[q[0],.5*S.m*(q[3]**2+q[4]**2),S.m*K.g*q[2]]);const mx=Math.max(...E.map(e=>e[1]+e[2]));p.axes({x:[0,Math.max(S.T,.1)*1.05],y:[0,mx*1.15],xl:'time t / s',yl:'energy / J'});p.pts(E.filter((q,i)=>i%4==0).map(e=>[e[0],e[1]]),C.red);p.pts(E.filter((q,i)=>i%4==0).map(e=>[e[0],e[2]]),C.blue);p.pts(E.filter((q,i)=>i%4==0).map(e=>[e[0],e[1]+e[2]]),C.ink,1.5,[5,4]);p.text('KE',p.W-50,30,{col:C.red,bold:1});p.text('GPE',p.W-50,48,{col:C.blue,bold:1});p.text('total',p.W-50,66,{col:C.ink});}}],
- readouts(S){const f=S.P[S.P.length-1];const vf=Math.hypot(f[3],f[4]);const tmax=S.uy>0&&!S.drag?S.uy/K.g:NaN;return[
+ readouts(S){const f=S.land,e=S.P[S.P.length-1];const vf=Math.hypot(f[3],f[4]);const tmax=S.uy>0&&!S.drag?S.uy/K.g:NaN;return[
   ['Horizontal component uₓ = u cos θ',S.ux,'m s⁻¹'],['Vertical component u_y = u sin θ',S.uy,'m s⁻¹'],
   ['Time to maximum height',S.drag?'(numerical)':tmax>0?tmax:0,'s'],['Maximum height above ground',Math.max(...S.P.map(p=>p[2])),'m'],
-  [S.hitWall?'Time to reach wall':'Time of flight',S.T,'s'],[S.hitWall?'Height on hitting wall':'Horizontal range',S.hitWall?f[2]:f[1],'m'],
-  ['Speed at end',vf,'m s⁻¹'],['Angle below horizontal at end',Math.atan2(-f[4],f[3])/deg,'°'],['KE at launch ½mu²',.5*S.m*S.u**2,'J']];},
+  [S.hitWall?'Time to reach wall':'Time of flight',S.tl-S.t0,'s'],[S.hitWall?'Height on hitting wall':'Horizontal range',S.hitWall?f[2]:f[1],'m'],
+  ['Speed at end',vf,'m s⁻¹'],['Angle below horizontal at end',Math.atan2(-f[4],f[3])/deg,'°'],['KE at launch ½mu²',.5*S.m*S.u**2,'J'],['Time for run-up',S.run>0&&S.u>0?S.run/S.u:'—','s'],['Sliding distance after landing',S.slide&&!S.hitWall?e[1]-f[1]:'—','m'],['Total horizontal distance from start',e[1]-S.xmin,'m']];},
  eqs:['v = u + at','s = ut + ½at²','v² = u² + 2as','uₓ = u cos θ &nbsp; u<sub>y</sub> = u sin θ','horizontal: aₓ = 0 &nbsp; vertical: a<sub>y</sub> = −g'],
- notes(S){return `<p>The horizontal velocity is <b>${S.drag?'decreasing, because drag opposes motion':'constant at '+fmt(S.ux)+' m s⁻¹'}</b>; the vertical velocity changes at ${S.drag?'a rate that is <b>greater than g on the way up and less than g on the way down</b>':'a constant <b>9.81 m s⁻² downwards</b>, so the v<sub>y</sub>–t graph is a straight line of gradient −g'}.</p><p>At the top of the path v<sub>y</sub> = 0 and the speed is a minimum (equal to v<sub>x</sub>). ${S.hitWall?'The wall stops the flight early — compare where the ball hits with the top of the path.':''}</p>`;},
+ notes(S){return `${S.run>0||S.slide?'<p>On the horizontal surfaces there is no vertical motion: during the run-up the velocity is constant, and after landing friction gives a constant <b>horizontal deceleration μg</b> until it stops. Only while it is in the air does gravity change the vertical velocity.</p>':''}<p>The horizontal velocity is <b>${S.drag?'decreasing, because drag opposes motion':'constant at '+fmt(S.ux)+' m s⁻¹'}</b>; the vertical velocity changes at ${S.drag?'a rate that is <b>greater than g on the way up and less than g on the way down</b>':'a constant <b>9.81 m s⁻² downwards</b>, so the v<sub>y</sub>–t graph is a straight line of gradient −g'}.</p><p>At the top of the path v<sub>y</sub> = 0 and the speed is a minimum (equal to v<sub>x</sub>). ${S.hitWall?'The wall stops the flight early — compare where the ball hits with the top of the path.':''}</p>`;},
  tryThis:['Find the angle that gives the greatest range from ground level. Then raise the launch height — does the best angle change?','Turn on air resistance. Why is the path no longer symmetrical?','For the wall preset, adjust the wall distance so the ball hits it exactly at the top of its path.']
 });
 </script>
