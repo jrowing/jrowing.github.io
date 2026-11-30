@@ -26,6 +26,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -34,6 +35,35 @@ PORT = 8765
 REDIRECT = f"http://localhost:{PORT}/callback"
 SCOPES = "openid profile w_member_social"
 REPO = "jrowing/jrowing.github.io"
+
+
+def fetch_json(url, form=None, token=None):
+    """GET (or form POST) returning JSON. Uses Python first; if Python can't
+    check certificates (common with python.org installs on a Mac), uses the
+    Mac's own curl, which uses the system's certificates."""
+    headers = {}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    data = urllib.parse.urlencode(form).encode() if form else None
+    if form:
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    try:
+        req = urllib.request.Request(url, data=data, headers=headers)
+        return json.load(urllib.request.urlopen(req, timeout=30))
+    except urllib.error.HTTPError as e:
+        sys.exit(f"LinkedIn said {e.code}: {e.read().decode(errors='replace')[:400]}")
+    except urllib.error.URLError as e:
+        if "CERTIFICATE" not in str(e).upper() or not shutil.which("curl"):
+            raise
+    cmd = ["curl", "-sS", "--fail-with-body", url]
+    for k, v in headers.items():
+        cmd += ["-H", f"{k}: {v}"]
+    if data is not None:
+        cmd += ["--data-binary", "@-"]
+    r = subprocess.run(cmd, input=data, capture_output=True)
+    if r.returncode != 0:
+        sys.exit(f"LinkedIn request failed: {(r.stdout or r.stderr).decode(errors='replace')[:400]}")
+    return json.loads(r.stdout)
 
 
 def main():
@@ -75,23 +105,13 @@ def main():
     if got.get("state") != state:
         sys.exit("State didn't match, so I've stopped. Try again.")
 
-    body = urllib.parse.urlencode({
+    tok = fetch_json("https://www.linkedin.com/oauth/v2/accessToken", form={
         "grant_type": "authorization_code", "code": got["code"], "redirect_uri": REDIRECT,
-        "client_id": cid, "client_secret": csec}).encode()
-    req = urllib.request.Request("https://www.linkedin.com/oauth/v2/accessToken", data=body,
-                                 headers={"Content-Type": "application/x-www-form-urlencoded"})
-    try:
-        tok = json.load(urllib.request.urlopen(req, timeout=30))
-    except urllib.error.URLError as e:
-        if "CERTIFICATE" in str(e).upper():
-            sys.exit("Python can't check certificates. Run 'Install Certificates.command' "
-                     "from your Python folder in Applications, then try again.")
-        raise
+        "client_id": cid, "client_secret": csec})
     token = tok["access_token"]
     expires = (datetime.date.today() + datetime.timedelta(seconds=int(tok.get("expires_in", 5184000)))).isoformat()
 
-    me = json.load(urllib.request.urlopen(urllib.request.Request(
-        "https://api.linkedin.com/v2/userinfo", headers={"Authorization": f"Bearer {token}"}), timeout=30))
+    me = fetch_json("https://api.linkedin.com/v2/userinfo", token=token)
     print(f"Signed in as {me.get('name', '?')}. Token valid until {expires}.")
 
     if shutil.which("gh"):

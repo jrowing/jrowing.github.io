@@ -63,7 +63,11 @@ def fail(msg):
     sys.exit(1)
 
 
-def request(method, url, data=None, headers=None, raw=False):
+class LinkedInError(Exception):
+    pass
+
+
+def request(method, url, data=None, headers=None, raw=False, fatal=True):
     """Returns (status, headers, parsed body)."""
     h = {"Authorization": f"Bearer {TOKEN}",
          "LinkedIn-Version": VERSION,
@@ -83,6 +87,8 @@ def request(method, url, data=None, headers=None, raw=False):
             return r.status, r.headers, body
     except urllib.error.HTTPError as e:
         detail = e.read().decode(errors="replace")[:500]
+        if not fatal:
+            raise LinkedInError(f"HTTP {e.code}: {detail}")
         if e.code == 401:
             fail("LinkedIn rejected the access token (expired or revoked). "
                  "Run `python3 scripts/linkedin_auth.py` on your Mac to get a new one.\n\n"
@@ -163,13 +169,20 @@ class LinkedIn:
         except Exception as e:
             print(f"  thumbnail skipped: {e}")
             return None
-        _, _, res = request("POST", f"{API}/rest/images?action=initializeUpload",
-                            data={"initializeUploadRequest": {"owner": self.author}})
-        up = res["value"]
-        put = urllib.request.Request(up["uploadUrl"], data=buf.getvalue(), method="PUT",
-                                     headers={"Authorization": f"Bearer {TOKEN}"})
-        urllib.request.urlopen(put, timeout=60).read()
-        return up["image"]
+        try:
+            _, _, res = request("POST", f"{API}/rest/images?action=initializeUpload",
+                                data={"initializeUploadRequest": {"owner": self.author}},
+                                fatal=False)
+            up = res["value"]
+            put = urllib.request.Request(up["uploadUrl"], data=buf.getvalue(), method="PUT",
+                                         headers={"Authorization": f"Bearer {TOKEN}",
+                                                  "Content-Type": "application/octet-stream"})
+            urllib.request.urlopen(put, timeout=60).read()
+            return up["image"]
+        except Exception as e:
+            detail = e.read().decode(errors="replace")[:300] if hasattr(e, "read") else ""
+            say(f"Thumbnail upload failed ({e}), so this one posts without a picture. {detail}")
+            return None
 
     def post(self, file, fm, body, intro):
         path = page_path(file)
