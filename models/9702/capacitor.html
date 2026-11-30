@@ -57,6 +57,12 @@ table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mu
 .foot{color:var(--dim);font-size:12px;margin-top:20px}
 .flash{animation:fl .8s}
 @keyframes fl{from{box-shadow:0 0 0 3px var(--acc)}to{box-shadow:0 0 0 0 transparent}}
+
+.embed .crumbs,.embed .foot,.embed .qcard{display:none}
+.embed .wrap{padding:14px 14px 30px}
+.embed h1{font-size:22px}
+.embed .obj{font-size:13px;margin-bottom:12px}
+@media(min-width:620px){.embed .grid{grid-template-columns:minmax(0,1fr) 290px}}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>window.QUESTIONS=[{"id": "June_2018_P4_41_Q7", "label": "June 2018 · 9702/41 · Q7", "snip": "A parallel plate capacitor C is connected into the circuit shown.", "pdf": "questions/June_2018_P4_41_Q7.pdf"}, {"id": "June_2018_P4_42_Q6", "label": "June 2018 · 9702/42 · Q6", "snip": "Draw circuit diagrams, one in each case, to show how the capacitors may be connected together to give a combined capacitance of (i) 9.0 μF,  (ii) 4.0 μF.  (c) Two capacit…", "pdf": "questions/June_2018_P4_42_Q6.pdf"}, {"id": "June_2018_P4_43_Q7", "label": "June 2018 · 9702/43 · Q7", "snip": "A parallel plate capacitor C is connected into the circuit shown.", "pdf": "questions/June_2018_P4_43_Q7.pdf"}, {"id": "March_2019_P4_42_Q6", "label": "March 2019 · 9702/42 · Q6", "snip": "Draw labelled circuit diagrams, one in each case, to show how the three capacitors may be connected to give a total capacitance of: (i) 1.6 μF  (ii) 10 μF.  (c) A capacit…", "pdf": "questions/March_2019_P4_42_Q6.pdf"}, {"id": "June_2019_P4_41_Q6", "label": "June 2019 · 9702/41 · Q6", "snip": "Three uncharged capacitors of capacitances C1, C2 and C3 are connected in series with a battery of electromotive force (e.m.", "pdf": "questions/June_2019_P4_41_Q6.pdf"}, {"id": "June_2019_P4_43_Q6", "label": "June 2019 · 9702/43 · Q6", "snip": "Three uncharged capacitors of capacitances C1, C2 and C3 are connected in series with a battery of electromotive force (e.m.", "pdf": "questions/June_2019_P4_43_Q6.pdf"}, {"id": "June_2021_P4_42_Q6", "label": "June 2021 · 9702/42 · Q6", "snip": "Two flat metal plates are held a small distance apart by means of insulating pads.", "pdf": "questions/June_2021_P4_42_Q6.pdf"}, {"id": "June_2021_P4_43_Q7", "label": "June 2021 · 9702/43 · Q7", "snip": "A capacitor of capacitance C is connected into the circuit shown.", "pdf": "questions/June_2021_P4_43_Q7.pdf"}, {"id": "November_2021_P4_41_Q6", "label": "November 2021 · 9702/41 · Q6", "snip": "A capacitor consists of two parallel metal plates, separated by air, at a variable distance x apart.", "pdf": "questions/November_2021_P4_41_Q6.pdf"}, {"id": "November_2021_P4_43_Q6", "label": "November 2021 · 9702/43 · Q6", "snip": "A capacitor consists of two parallel metal plates, separated by air, at a variable distance x apart.", "pdf": "questions/November_2021_P4_43_Q6.pdf"}, {"id": "March_2022_P4_42_Q5", "label": "March 2022 · 9702/42 · Q5", "snip": "The variation with potential difference V of the charge Q on one of the plates of a capacitor is shown.", "pdf": "questions/March_2022_P4_42_Q5.pdf"}, {"id": "June_2022_P4_42_Q5", "label": "June 2022 · 9702/42 · Q5", "snip": "Two capacitors, of capacitances C1 and C2, are connected in parallel to a power supply of electromotive force (e.m.f.) E.", "pdf": "questions/June_2022_P4_42_Q5.pdf"}];</script>
@@ -129,6 +135,7 @@ class P extends G{
 /* ---------- page builder ---------- */
 function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==='html')e.innerHTML=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v);}for(const c of k)if(c!=null)e.append(c);return e;}
 function SIM(cfg){
+  const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
   const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
   Object.assign(S,defaults);
@@ -168,7 +175,7 @@ function SIM(cfg){
   if(cfg.eqs){const ec=el('div',{class:'card'},el('h2',{},'Key equations'));cfg.eqs.forEach(e=>ec.append(el('div',{class:'eq',html:e})));side.append(ec);}
   if(cfg.tryThis){side.append(el('div',{class:'card'},el('h2',{},'Try this'),el('ul',{class:'try',html:cfg.tryThis.map(t=>`<li>${t}</li>`).join('')})));}
   // questions
-  const ql=el('div',{class:'qlist'});root.append(el('div',{class:'card'},el('h2',{},`Exam questions using this set-up (${Q.length})`),ql));
+  const ql=el('div',{class:'qlist'});root.append(el('div',{class:'card qcard'},el('h2',{},`Exam questions using this set-up (${Q.length})`),ql));
   Q.forEach(q=>{const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(q.id));const a=el('div',{class:'qa'},q.pdf?el('a',{href:q.pdf,target:'_blank'},'Question PDF'):null);if(pi>=0)a.append(el('button',{onclick:()=>{loadPreset(pi);window.scrollTo({top:0,behavior:'smooth'});}},'Load in model'));ql.append(el('div',{class:'q'},el('div',{class:'ql'},q.label),el('div',{class:'qs'},q.snip),a));});
   root.append(el('div',{class:'foot',html:'Model built for the CAIE 9702 question bank. Question PDFs from Cambridge International AS &amp; A Level Physics (9702) past papers, © Cambridge University Press &amp; Assessment, reproduced for educational use.'}));
   function loadPreset(i){const pr=cfg.presets[i];Object.assign(S,defaults,pr.set);sync();if(cfg._sel)cfg._sel.value=i;changed();restart();grid.classList.remove('flash');void grid.offsetWidth;grid.classList.add('flash');}
@@ -179,6 +186,7 @@ function SIM(cfg){
   let last=performance.now();
   function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S.running&&cfg.animate!==false){S.t+=dt*S.speed;cfg.step&&cfg.step(S,dt*S.speed);draw();if(cfg.liveNotes&&now-nt>300){nt=now;notes.innerHTML=cfg.notes(S);}}requestAnimationFrame(loop);}
   sync();changed();restart();requestAnimationFrame(loop);
+  const qp=URLP.get('q');if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0)loadPreset(pi);}
   window.S=S;window.__redraw=draw;
 }
 </script>

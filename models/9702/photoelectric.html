@@ -57,6 +57,12 @@ table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mu
 .foot{color:var(--dim);font-size:12px;margin-top:20px}
 .flash{animation:fl .8s}
 @keyframes fl{from{box-shadow:0 0 0 3px var(--acc)}to{box-shadow:0 0 0 0 transparent}}
+
+.embed .crumbs,.embed .foot,.embed .qcard{display:none}
+.embed .wrap{padding:14px 14px 30px}
+.embed h1{font-size:22px}
+.embed .obj{font-size:13px;margin-bottom:12px}
+@media(min-width:620px){.embed .grid{grid-template-columns:minmax(0,1fr) 290px}}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>window.QUESTIONS=[{"id": "June_2018_P4_42_Q10", "label": "June 2018 · 9702/42 · Q10", "snip": "Data for the work function energy Φ of two metals are shown.", "pdf": "questions/June_2018_P4_42_Q10.pdf"}, {"id": "June_2019_P4_41_Q11", "label": "June 2019 · 9702/41 · Q11", "snip": "The work function energies of some metals are shown.", "pdf": "questions/June_2019_P4_41_Q11.pdf"}, {"id": "June_2019_P4_43_Q11", "label": "June 2019 · 9702/43 · Q11", "snip": "The work function energies of some metals are shown.", "pdf": "questions/June_2019_P4_43_Q11.pdf"}, {"id": "November_2019_P4_41_Q11", "label": "November 2019 · 9702/41 · Q11", "snip": "Complete.", "pdf": "questions/November_2019_P4_41_Q11.pdf"}, {"id": "November_2019_P4_43_Q11", "label": "November 2019 · 9702/43 · Q11", "snip": "Complete.", "pdf": "questions/November_2019_P4_43_Q11.pdf"}, {"id": "March_2020_P4_42_Q10", "label": "March 2020 · 9702/42 · Q10", "snip": "The results.", "pdf": "questions/March_2020_P4_42_Q10.pdf"}, {"id": "March_2022_P4_42_Q8", "label": "March 2022 · 9702/42 · Q8", "snip": "The pattern.", "pdf": "questions/March_2022_P4_42_Q8.pdf"}, {"id": "June_2022_P4_42_Q8", "label": "June 2022 · 9702/42 · Q8", "snip": "On.", "pdf": "questions/June_2022_P4_42_Q8.pdf"}, {"id": "June_2022_P4_43_Q7", "label": "June 2022 · 9702/43 · Q7", "snip": "The variation with f of the maximum kinetic energy EMAX of the emitted electrons is shown.", "pdf": "questions/June_2022_P4_43_Q7.pdf"}, {"id": "Paper_4ː_PL_04_Q8", "label": "Specimen · 9702/04 · Q8", "snip": "(ii) The variation with of Emax for the metal surface is shown.", "pdf": "questions/Paper_4ː_PL_04_Q8.pdf"}];</script>
@@ -129,6 +135,7 @@ class P extends G{
 /* ---------- page builder ---------- */
 function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==='html')e.innerHTML=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v);}for(const c of k)if(c!=null)e.append(c);return e;}
 function SIM(cfg){
+  const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
   const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
   Object.assign(S,defaults);
@@ -168,7 +175,7 @@ function SIM(cfg){
   if(cfg.eqs){const ec=el('div',{class:'card'},el('h2',{},'Key equations'));cfg.eqs.forEach(e=>ec.append(el('div',{class:'eq',html:e})));side.append(ec);}
   if(cfg.tryThis){side.append(el('div',{class:'card'},el('h2',{},'Try this'),el('ul',{class:'try',html:cfg.tryThis.map(t=>`<li>${t}</li>`).join('')})));}
   // questions
-  const ql=el('div',{class:'qlist'});root.append(el('div',{class:'card'},el('h2',{},`Exam questions using this set-up (${Q.length})`),ql));
+  const ql=el('div',{class:'qlist'});root.append(el('div',{class:'card qcard'},el('h2',{},`Exam questions using this set-up (${Q.length})`),ql));
   Q.forEach(q=>{const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(q.id));const a=el('div',{class:'qa'},q.pdf?el('a',{href:q.pdf,target:'_blank'},'Question PDF'):null);if(pi>=0)a.append(el('button',{onclick:()=>{loadPreset(pi);window.scrollTo({top:0,behavior:'smooth'});}},'Load in model'));ql.append(el('div',{class:'q'},el('div',{class:'ql'},q.label),el('div',{class:'qs'},q.snip),a));});
   root.append(el('div',{class:'foot',html:'Model built for the CAIE 9702 question bank. Question PDFs from Cambridge International AS &amp; A Level Physics (9702) past papers, © Cambridge University Press &amp; Assessment, reproduced for educational use.'}));
   function loadPreset(i){const pr=cfg.presets[i];Object.assign(S,defaults,pr.set);sync();if(cfg._sel)cfg._sel.value=i;changed();restart();grid.classList.remove('flash');void grid.offsetWidth;grid.classList.add('flash');}
@@ -179,6 +186,7 @@ function SIM(cfg){
   let last=performance.now();
   function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S.running&&cfg.animate!==false){S.t+=dt*S.speed;cfg.step&&cfg.step(S,dt*S.speed);draw();if(cfg.liveNotes&&now-nt>300){nt=now;notes.innerHTML=cfg.notes(S);}}requestAnimationFrame(loop);}
   sync();changed();restart();requestAnimationFrame(loop);
+  const qp=URLP.get('q');if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0)loadPreset(pi);}
   window.S=S;window.__redraw=draw;
 }
 </script>
@@ -191,7 +199,6 @@ SIM({title:'The photoelectric effect and stopping potential',topic:'Quantum phys
   {label:'E_MAX against f graph (J22/43 Q7, M20/42 Q10)',q:['June_2022_P4_43_Q7','March_2020_P4_42_Q10'],set:{metal:'c',phi:2.2,f:9e14}},
   {label:'E_max against 1/λ; find h from the gradient (Specimen 04 Q8)',q:'Paper_4ː_PL_04_Q8',set:{metal:'c',phi:2.0,f:1e15}},
   {label:'Increase / decrease / no change table (N19/41 Q11)',q:['November_2019_P4_41_Q11','November_2019_P4_43_Q11'],set:{metal:'c',phi:2.5,f:9e14,I:40}},
-  {label:'Electron solid-energy-band question with photons (J18/41 Q11)',q:['June_2018_P4_41_Q11','June_2018_P4_43_Q11'],set:{metal:'c',phi:1.1,f:4e14}},
   {label:'De Broglie wavelength against speed (J22/42 Q8)',q:'June_2022_P4_42_Q8',set:{ve:6.2e7}},
   {label:'Electron diffraction pattern on a screen (M22/42 Q8)',q:'March_2022_P4_42_Q8',set:{ve:2e7}}],
  setup(S){S.ph=S.metal==='c'?S.phi:(+S.metal)/K.e;S.hf=K.h*S.f/K.e;S.Emax=Math.max(0,S.hf-S.ph);S.Vs=S.Emax;S.emit=S.hf>S.ph;S.f0=S.ph*K.e/K.h;
