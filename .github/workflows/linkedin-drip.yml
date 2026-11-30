@@ -1,0 +1,76 @@
+name: Drip old articles to LinkedIn
+
+# Weekdays only, five chances a day. Each run usually does nothing; now and
+# then it shares one random article (writing only, no tools) that isn't on
+# LinkedIn yet, never sooner than DRIP_MIN_DAYS after the last one. Works out
+# at roughly one a week. Run it by hand with "post now" ticked to share one
+# immediately.
+#
+# Ten days before the LinkedIn token runs out, this opens a GitHub issue to
+# remind you to run scripts/linkedin_auth.py.
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  schedule:
+    - cron: '41 5,8,11,14,17 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Post one now (ignore the random chance and minimum gap)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: linkedin
+  cancel-in-progress: false
+
+jobs:
+  drip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Remind me if the LinkedIn token is about to run out
+        if: vars.LINKEDIN_TOKEN_EXPIRES != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPIRES: ${{ vars.LINKEDIN_TOKEN_EXPIRES }}
+        run: |
+          days=$(( ( $(date -d "$EXPIRES" +%s) - $(date +%s) ) / 86400 ))
+          echo "LinkedIn token expires $EXPIRES ($days days)"
+          title="LinkedIn token runs out on $EXPIRES"
+          if [ "$days" -le 10 ] && [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[].number')" ]; then
+            gh issue create --title "$title" --body "The LinkedIn posting token expires in $days days. On your Mac, in the repo folder, run:
+
+          \`\`\`
+          python3 scripts/linkedin_auth.py
+          \`\`\`
+
+          then close this issue."
+          fi
+
+      - name: Maybe share one
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          SITE_URL: https://www.jrowing.com
+          DRIP_CHANCE: '0.10'
+          DRIP_MIN_DAYS: ${{ inputs.force && '0' || '4' }}
+          DRIP_FORCE: ${{ inputs.force && 'true' || 'false' }}
+        run: |
+          pip install --quiet pillow pyyaml
+          python3 scripts/linkedin_share.py drip
+
+      - name: Save record of what's been shared
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add _data/linkedin.json 2>/dev/null || exit 0
+          git diff --staged --quiet && exit 0
+          git commit -m "LinkedIn: record shared post"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

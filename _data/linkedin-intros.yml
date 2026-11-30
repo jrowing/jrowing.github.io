@@ -1,0 +1,250 @@
+# The text that goes above each article when it's shared on LinkedIn.
+# Keyed by file name in _writing/ (no extension). Edit freely.
+# Set an entry to `false` to keep that article off LinkedIn.
+# Articles not listed here use their front-matter description instead.
+# Plain text only: #hashtags and @mentions won't link.
+
+welcome-and-thanks-for-being-here: false
+
+90-ball-bingo: >-
+  Making a legal 90-ball bingo card turns out to be a fiddly little constraint
+  puzzle, and once I'd noticed that I couldn't leave it alone.
+
+a-photograph-of-a-nucleus-falling: >-
+  In 1894 C.T.R. Wilson spent a few weeks staring at clouds, and in the process
+  set physics up to photograph things far too small to see. One of my
+  favourite stories to tell a class.
+
+a-short-history-of-radioactivity: >-
+  Radioactivity didn't start out as half-lives and Geiger counters. It started
+  as a proper mystery, and it's a much better story told that way round.
+
+alternative-sources: >-
+  No school sources? Gas mantles, thoriated welding rods and uranium glass will
+  all make a Geiger counter chirp. Notes on what's out there, and on being
+  sensible with it.
+
+binary-star-simulation: >-
+  Two stars, one orbit, an awful lot of Doppler shift. A small model of what a
+  binary system actually looks like from here, for anyone tired of the
+  textbook diagram.
+
+bioacoustics: >-
+  I've been leaving microphones out on Praslin to catch bats, and watching
+  BirdNET-Pi fail, curiously, to work in the Seychelles. Notes on what
+  automated acoustic monitoring actually gets you.
+
+boyles-law-experiment: >-
+  Boyle's original experiment was a good deal stranger than the tidy syringe
+  practical we run now. Here's what he actually did, plus a model to poke at.
+
+chernobyl: >-
+  A week after the Chernobyl accident, Geiger counters a long way away started
+  to notice. The physics of what happened, for anyone teaching radioactivity.
+
+circular-motion-teaching-physics: >-
+  Circular motion: the topic where centrifugal force arrows start appearing on
+  every diagram. My notes on teaching it so they don't.
+
+confidence-in-the-garden: >-
+  My garden BirdNET-Pi gives every bird it hears a confidence score. What do
+  those numbers actually mean, and should you trust a 0.7 blackbird? Box plots
+  for 25 species inside.
+
+dartmoor-tors: >-
+  Every named tor on Dartmoor in a single year, for Blood Cancer United. There's
+  a rule involving Einstein. It makes sense when you read it.
+
+detecting-radioactivity: >-
+  Spark counters, ionisation chambers, Geiger counters and the odd neutrino:
+  all the ways I know to detect ionising radiation in a classroom.
+
+dice-rolling-simulation: >-
+  Roll a pile of dice, take out the sixes, repeat. Congratulations, you've
+  modelled radioactive decay. The classic practical, plus a simulation for
+  when half the dice have rolled under the radiator.
+
+diving: >-
+  Wrecks, reef walls and granite boulders: my notes on diving around Praslin
+  and Mahé. Not physics, unless you count the decompression.
+
+exploring-the-strong-force: >-
+  Strong force, nuclear force, residual strong force. Three names that get used
+  as if they were the same thing. They aren't.
+
+female-physicists: >-
+  Despite what AI image generators believe, physicists don't all look like a
+  bloke in a lab coat. A few of the women who ought to be on more classroom
+  walls.
+
+fifty-universities-personal-statements: >-
+  I read what fifty universities say they want from a personal statement for
+  Maths, Physics and Computer Science. Here's the actual answer, so students
+  can stop guessing.
+
+five-big-physics-stories-this-year: >-
+  If you follow physics news, this year was a blur of headlines. These are the
+  five stories I think were worth paying attention to.
+
+forces-and-newtons-laws-teaching: >-
+  Forces and Newton's laws: the topic everyone thinks they already understand,
+  which is exactly what makes it hard to teach. My notes and tips.
+
+from-radium-water-to-wellness: >-
+  It glowed, it was warm, and it seemed to break conservation of energy. So
+  naturally people drank it. Radium's journey from miracle to health tonic.
+
+how-to-write-mathematics: >-
+  A short guide for A-level Maths and Physics students on setting out work so
+  that someone else can follow it. Mostly so I can stop writing "show your
+  working" in the margin.
+
+measuring-the-world: >-
+  One of the first things I do with a new class is a deliberately simple
+  carousel of measurement stations. Rulers, scales, nothing clever. There's a
+  reason for that.
+
+moby-dick-character-network: >-
+  I graphed who shares a paragraph with whom in Moby-Dick. Ishmael does not
+  come out of it well.
+
+modelling-the-currents-around-praslin: >-
+  A tide gauge, a free bathymetry grid and a shallow-water solver, all to answer
+  the only question divers on Praslin really care about: which way is the
+  water going?
+
+nuclear-stability: >-
+  Why don't nuclei just fly apart? The strong force and nuclear stability, at
+  GCSE level.
+
+radiacode-102-review: >-
+  A month with a Radiacode 102 pocket detector: a radium-dialled Spitfire clock,
+  some suspicious-looking neighbourhood walks, and a background-mapping activity
+  you could run with students.
+
+reflections-as-we-enter-a-new-term: >-
+  Teachers get told to "be reflective" as if it's obviously good for you, like
+  vegetables. Some thoughts on what reflection is actually for.
+
+rubber-duck-physics: >-
+  The rubber duck is younger than you'd think, and its history is really a
+  story about materials. Some physics hiding in the bath.
+
+sankey-diagrams-exam-marks: >-
+  Finally, a use for Sankey diagrams: where the marks actually went on the 2023
+  A2 Component 2 physics paper, by topic and question style.
+
+seven-numbers-and-a-galaxy: >-
+  There's an equation I love teaching more than almost any other. It isn't on
+  the spec and it barely counts as an equation.
+
+sharkive: >-
+  The Sharkive: a citizen-science record of the sharks landed and sold at
+  markets and roadside stalls in Seychelles. Why it exists, how it works, and
+  where it could go.
+
+sherlock-holmes-graphing-literature: >-
+  Can you graph literature? I mapped the Sherlock Holmes canon as a network of
+  stories, characters, villains and settings, then turned The Speckled Band
+  into a sequence diagram. For science.
+
+shocking-gates-and-glowing-bulbs: >-
+  Ever touched a metal gate near overhead power lines and got a zap? Not a
+  fault, just physics. A good one for the classroom.
+
+skydiving-from-the-edge-of-space: >-
+  Felix Baumgartner fell 39 km. I modelled it in R with gravity, drag and an
+  atmosphere that thins as you go up. A-level mechanics with the brakes off.
+
+snap-crackle-pop: >-
+  Velocity, acceleration, yes, yes. But what's the rate of change of
+  acceleration? And the one after that? Snap, crackle and pop are real.
+
+spurious-correlations: >-
+  A-level entries plotted against Greggs shops, Eurovision points and Nicolas
+  Cage films. A correlation-is-not-causation explorer for anyone teaching
+  statistics to sceptical teenagers.
+
+story-why-is-radioactivity-green: >-
+  Radioactive stuff glows green. Everybody knows that. Except it doesn't. Where
+  the myth came from.
+
+teaching-physics-tips-astronomy: >-
+  My teaching notes on astronomy: the key ideas, and the stories that make the
+  universe feel less like a list of definitions.
+
+teaching-physics-tips-capacitors: >-
+  My teaching notes on capacitors: the key ideas, the equations, and how to make
+  storing charge feel less abstract.
+
+teaching-physics-tips-gravity: >-
+  My teaching notes on gravitational fields and potential, including the bit
+  where the gradient of a graph quietly does all the work.
+
+teaching-physics-tips-statics: >-
+  My teaching notes on statics, where "nothing is happening" turns out to be a
+  perfectly good physics question.
+
+teaching-physics-tips-work-energy: >-
+  My teaching notes on work and energy. Energy can't be created or destroyed,
+  which is great news right up until students try to work out where it went.
+
+teaching-radioactivity: >-
+  Teaching radioactivity, with or without the kit. Episode 1: why radioactivity
+  is basically magic.
+
+teaching-tips-for-basic-physics: >-
+  My notes on teaching basic physics: the big ideas worth getting right before
+  anything else gets piled on top.
+
+the-cracked-mirrors-of-genius: >-
+  From Schrödinger's diaries to Newton's gallows: some of history's greatest
+  physicists were properly awful people. Why I think we should stop teaching
+  them as heroes.
+
+the-homopolar-motor: >-
+  A battery, a magnet and a bit of wire. The homopolar motor is the cheapest
+  piece of electromagnetic magic I know.
+
+the-red-flags-of-the-world: >-
+  Why are so many of the world's flags red? A slightly off-topic wander into
+  colour.
+
+the-tyranny-of-981: >-
+  There's a number every physics teacher writes on the board hundreds of times
+  a year. I have some complaints about it.
+
+typesetting: >-
+  What typesetting is, why I do mine in LaTeX, and three things I've set: a
+  recipe book, a Shakespeare play, and a page with a drop cap. Unapologetically
+  nerdy.
+
+vibrations-and-waves: >-
+  My teaching notes on vibrations and waves, plus far too many demos involving
+  slinkies, tuning forks and an electric toothbrush.
+
+watching-diffusion-in-3d-the-thymolphthalein: >-
+  Thymolphthalein lets you watch diffusion happen in 3D. It's quietly
+  mesmerising, and it makes "random motion" something students can actually
+  see.
+
+wave-backgrounds: >-
+  Twelve small physics animations take turns as the background of my website's
+  front page. Here they all are, with a bit of the physics behind each.
+
+waves-you-can-touch: >-
+  There's a moment in every waves unit when you can feel the class starting to
+  drift. These are the demos I use to drag them back.
+
+what-a-level-physics-leaves-out: >-
+  A-level Physics covers a lot of ground, but there are gaps. These are the
+  topics I'd add to the course, and why.
+
+wheel-of-time-seasons: >-
+  Could any real orbit explain the seasons in The Wheel of Time? Five
+  semi-scientific theories, with the orbits plotted in R. This is what physics
+  teachers do in the holidays.
+
+when-glass-learns-to-conduct: >-
+  Glass is the textbook insulator. Heat it up, though, and it starts to conduct.
+  A lovely demo for showing that "insulator" depends on the conditions.

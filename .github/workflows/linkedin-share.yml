@@ -1,0 +1,68 @@
+name: Share new articles on LinkedIn
+
+# Runs when a push adds a new file to _writing/. Waits for the page to go
+# live, then posts it to LinkedIn and records it in _data/linkedin.json.
+# Put `linkedin: false` in a post's front matter to keep it off LinkedIn.
+# To share something by hand: Actions tab → this workflow → Run workflow, and
+# type its file name (e.g. the-tyranny-of-981.html).
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  push:
+    branches: [main]
+    paths: ['_writing/**']
+  workflow_dispatch:
+    inputs:
+      post:
+        description: 'File to share, e.g. the-tyranny-of-981.html'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin
+  cancel-in-progress: false
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out which files are new
+        id: posts
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            f="${{ github.event.inputs.post }}"
+            case "$f" in _writing/*) ;; *) f="_writing/$f" ;; esac
+            echo "files=$f" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            echo "files=" >> "$GITHUB_OUTPUT"
+          else
+            files=$(git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- '_writing/*' | tr '\n' ' ')
+            echo "files=$files" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post to LinkedIn
+        if: steps.posts.outputs.files != ''
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          SITE_URL: https://www.jrowing.com
+        run: |
+          pip install --quiet pillow pyyaml
+          python3 scripts/linkedin_share.py share ${{ steps.posts.outputs.files }}
+
+      - name: Save record of what's been shared
+        if: steps.posts.outputs.files != ''
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add _data/linkedin.json 2>/dev/null || exit 0
+          git diff --staged --quiet && exit 0
+          git commit -m "LinkedIn: record shared post"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
