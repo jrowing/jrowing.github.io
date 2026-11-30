@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progressive waves and the CRO · 9702 model bank</title>
+<style>:root{--bg:#17140f;--panel:#221e18;--panel2:#2b261f;--line:#3a332a;--ink:#f1e8db;--mute:#b3a693;--dim:#7f7464;--acc:#f0a640;--blue:#6db3f2;--green:#7ccf8a;--red:#ef6f5e;--purple:#c79bf2;--teal:#5fd0c4;--pink:#f28bb6;--font:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+a{color:var(--acc)}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+.crumbs{font-size:13px;color:var(--mute);margin-bottom:6px}
+.crumbs a{text-decoration:none}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:700;letter-spacing:-.01em}
+.obj{color:var(--mute);max-width:900px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.card h2{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.card h2 .sp{flex:1}
+canvas{display:block;width:100%;height:auto;border-radius:8px;background:#1c1914}
+.ctl{margin:0 0 12px}
+.ctl .lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.ctl .lab span{color:var(--mute)}
+.ctl .lab>span:last-child{white-space:nowrap;flex-shrink:0}
+.ctl input[type=number]{width:88px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:13px var(--mono);text-align:right}
+.ctl .unit{font:13px var(--mono);color:var(--mute);margin-left:4px}
+input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0}
+select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:14px var(--font)}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 8px;cursor:pointer}
+.tog input{accent-color:var(--acc);width:16px;height:16px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:600 13px var(--font);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:#221a0c;border-color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:3px 10px;font-size:12px}
+.tabs button.on{background:var(--acc);color:#221a0c;border-color:var(--acc)}
+table.ro{width:100%;border-collapse:collapse;font-size:14px}
+table.ro td{padding:5px 0;border-bottom:1px solid var(--line)}
+table.ro td:nth-child(2){text-align:right;font-family:var(--mono);color:var(--acc);white-space:nowrap}
+table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mute);font-size:12px;white-space:nowrap}
+.eq{font:15px/1.4 "Cambria Math","STIX Two Math","Times New Roman",serif;background:var(--panel2);border-radius:8px;padding:6px 10px;margin:0 0 6px;font-style:italic}
+.eq .n{font-style:normal;color:var(--mute);font:12px var(--font);margin-left:6px}
+.notes{font-size:14px;color:var(--ink)}
+.notes p{margin:0 0 8px}
+.notes b{color:var(--acc)}
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.q{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.q .ql{font:600 12px var(--mono);color:var(--acc)}
+.q .qs{color:var(--mute)}
+.q .qa{display:flex;gap:8px;margin-top:auto}
+.q .qa a,.q .qa button{font-size:12px;padding:3px 9px;border-radius:6px}
+.q .qa a{border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.q .qa a:hover{border-color:var(--acc)}
+.try li{margin-bottom:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.foot{color:var(--dim);font-size:12px;margin-top:20px}
+.flash{animation:fl .8s}
+@keyframes fl{from{box-shadow:0 0 0 3px var(--acc)}to{box-shadow:0 0 0 0 transparent}}
+</style></head>
+<body><div class="wrap" id="app"></div>
+<script>window.QUESTIONS=[{"id": "March_2018_P2_22_Q4", "label": "March 2018 · 9702/22 · Q4", "snip": "Fig. 4.1 shows the trace on the screen of the c.r.o. 1 cm 1 cm Fig. 4.1 In air, the sound wave has a speed of 330 m s–1 and a wavelength of 0.18 m.", "pdf": null}, {"id": "November_2018_P2_22_Q4", "label": "November 2018 · 9702/22 · Q4", "snip": "The variation of A2 with distance x along the wave is shown.", "pdf": null}, {"id": "November_2019_P2_22_Q5", "label": "November 2019 · 9702/22 · Q5", "snip": "The screen of the CRO is shown.", "pdf": null}, {"id": "June_2020_P2_22_Q4", "label": "June 2020 · 9702/22 · Q4", "snip": "Fig. 4.1 shows part of the string at one instant.", "pdf": null}, {"id": "June_2022_P2_23_Q5", "label": "June 2022 · 9702/23 · Q5", "snip": "The magnifying glass directs the light to an area A of radius r.", "pdf": null}];</script>
+<script>/* 9702 model bank — shared simulation kit */
+const K={e:1.602e-19,me:9.109e-31,mp:1.673e-27,u:1.661e-27,h:6.626e-34,c:2.998e8,G:6.674e-11,k:8.988e9,eps0:8.854e-12,mu0:4*Math.PI*1e-7,g:9.81,NA:6.022e23,kB:1.381e-23,R:8.31};
+const C={ink:'#f1e8db',mute:'#b3a693',dim:'#7f7464',line:'#3a332a',grid:'#2c2720',acc:'#f0a640',blue:'#6db3f2',green:'#7ccf8a',red:'#ef6f5e',purple:'#c79bf2',teal:'#5fd0c4',pink:'#f28bb6',bg:'#1c1914',panel:'#221e18'};
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+function fmt(x,s=3){
+  if(typeof x==='string')return x;
+  if(x===undefined||x===null||!isFinite(x))return '—';
+  if(x===0)return '0';
+  const a=Math.abs(x);
+  if(a>=1e-3&&a<1e5){let v=Number(x.toPrecision(s));let t=v.toString();
+    // keep trailing zeros to s sig figs
+    const d=Math.max(0,s-1-Math.floor(Math.log10(Math.abs(v)||1)));return v.toFixed(Math.min(d,8)).replace(/^-0(\.0+)?$/,'0');}
+  let ex=Math.floor(Math.log10(a));let m=x/Math.pow(10,ex);
+  if(Math.abs(Number(m.toFixed(s-1)))>=10){m/=10;ex++;}
+  return m.toFixed(s-1)+' × 10'+String(ex).split('').map(c=>SUP[c]).join('');
+}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const deg=Math.PI/180;
+
+/* ---------- drawing surface ---------- */
+class G{
+  constructor(cv,W,H){this.cv=cv;this.W=W;this.H=H;const d=window.devicePixelRatio||1;cv.width=W*d;cv.height=H*d;this.x=cv.getContext('2d');this.x.setTransform(d,0,0,d,0,0);this.x.lineCap='round';this.x.lineJoin='round';}
+  clear(c=C.bg){const x=this.x;x.fillStyle=c;x.fillRect(0,0,this.W,this.H);}
+  line(x1,y1,x2,y2,col=C.ink,w=2,dash){const x=this.x;x.save();x.strokeStyle=col;x.lineWidth=w;if(dash)x.setLineDash(dash);x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();x.restore();}
+  path(pts,col=C.ink,w=2,dash,close,fill){const x=this.x;if(pts.length<2)return;x.save();x.strokeStyle=col;x.lineWidth=w;if(dash)x.setLineDash(dash);x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))x.lineTo(p[0],p[1]);if(close)x.closePath();if(fill){x.fillStyle=fill;x.fill();}if(col)x.stroke();x.restore();}
+  arrow(x1,y1,x2,y2,col=C.acc,w=2.5,label,lo={}){const x=this.x,L=Math.hypot(x2-x1,y2-y1);if(L<1)return;const a=Math.atan2(y2-y1,x2-x1),h=Math.min(10,L*.45);x.save();x.strokeStyle=x.fillStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2-h*.7*Math.cos(a),y2-h*.7*Math.sin(a));x.stroke();x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-h*Math.cos(a-.4),y2-h*Math.sin(a-.4));x.lineTo(x2-h*Math.cos(a+.4),y2-h*Math.sin(a+.4));x.closePath();x.fill();x.restore();
+    if(label)this.text(label,x2+(lo.dx??8*Math.cos(a)),y2+(lo.dy??8*Math.sin(a)+4),{col,size:lo.size||13,align:lo.align||(Math.cos(a)<-.3?'right':'left'),bold:1});}
+  circle(cx,cy,r,fill,stroke,w=2){const x=this.x;x.beginPath();x.arc(cx,cy,Math.max(0,r),0,7);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=w;x.stroke();}}
+  rect(X,Y,w,h,fill,stroke,lw=2,r=0){const x=this.x;x.beginPath();if(r&&x.roundRect)x.roundRect(X,Y,w,h,r);else x.rect(X,Y,w,h);if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke();}}
+  text(s,X,Y,o={}){const x=this.x;x.save();x.fillStyle=o.col||C.ink;x.font=`${o.bold?600:400} ${o.size||13}px ${o.mono?'JetBrains Mono,Menlo,monospace':'Inter,Segoe UI,system-ui,sans-serif'}`;x.textAlign=o.align||'left';x.textBaseline=o.base||'alphabetic';if(o.rot){x.translate(X,Y);x.rotate(o.rot);x.fillText(s,0,0);}else x.fillText(s,X,Y);x.restore();}
+  spring(x1,y1,x2,y2,n=10,wd=10,col=C.mute,w=2){const L=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1),pts=[[x1,y1]];const e=Math.min(10,L*.1);const ux=Math.cos(a),uy=Math.sin(a),px=-uy,py=ux;pts.push([x1+ux*e,y1+uy*e]);for(let i=0;i<n*2;i++){const t=e+(L-2*e)*(i+.5)/(n*2),s=(i%2?-1:1)*wd;pts.push([x1+ux*t+px*s,y1+uy*t+py*s]);}pts.push([x2-ux*e,y2-uy*e]);pts.push([x2,y2]);this.path(pts,col,w);}
+  /* circuit symbols centred at (cx,cy); horizontal unless v=true */
+  _rot(cx,cy,v,f){const x=this.x;x.save();x.translate(cx,cy);if(v)x.rotate(Math.PI/2);f(x);x.restore();}
+  resistor(cx,cy,v,lab,col=C.ink,len=40){this._rot(cx,cy,v,x=>{x.fillStyle=C.bg;x.strokeStyle=col;x.lineWidth=2;x.fillRect(-len/2,-8,len,16);x.strokeRect(-len/2,-8,len,16);});if(lab)this.text(lab,cx+(v?14:0),cy+(v?4:-14),{align:v?'left':'center',col:C.mute,size:12});}
+  thermistor(cx,cy,v,lab){this.resistor(cx,cy,v,lab);this._rot(cx,cy,v,x=>{x.strokeStyle=C.ink;x.lineWidth=1.5;x.beginPath();x.moveTo(-24,12);x.lineTo(16,-12);x.lineTo(24,-12);x.stroke();});}
+  ldr(cx,cy,v,lab){this.resistor(cx,cy,v,lab);this._rot(cx,cy,v,x=>{x.strokeStyle=C.acc;x.lineWidth=1.5;for(const o of[-6,6]){x.beginPath();x.moveTo(o-14,-26);x.lineTo(o-4,-13);x.stroke();}});}
+  cell(cx,cy,v,lab,col=C.ink){this._rot(cx,cy,v,x=>{x.fillStyle=C.bg;x.fillRect(-6,-14,12,28);x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(-4,-14);x.lineTo(-4,14);x.stroke();x.lineWidth=4;x.beginPath();x.moveTo(4,-7);x.lineTo(4,7);x.stroke();});if(lab)this.text(lab,cx+(v?18:0),cy+(v?4:-20),{align:v?'left':'center',col:C.mute,size:12});}
+  meter(cx,cy,ch,val){this.circle(cx,cy,13,C.bg,C.ink,2);this.text(ch,cx,cy+5,{align:'center',bold:1,size:14});if(val!==undefined)this.text(val,cx,cy+30,{align:'center',col:C.acc,size:12,mono:1});}
+  lamp(cx,cy,r=12,glow=0){if(glow>0){const g=this.x.createRadialGradient(cx,cy,2,cx,cy,r*3.5);g.addColorStop(0,`rgba(255,210,120,${.9*glow})`);g.addColorStop(1,'rgba(255,210,120,0)');this.x.fillStyle=g;this.x.fillRect(cx-r*4,cy-r*4,r*8,r*8);}this.circle(cx,cy,r,C.bg,C.ink,2);const d=r*.7;this.line(cx-d,cy-d,cx+d,cy+d,C.ink,1.5);this.line(cx-d,cy+d,cx+d,cy-d,C.ink,1.5);}
+  cap(cx,cy,v,lab,col=C.ink){this._rot(cx,cy,v,x=>{x.fillStyle=C.bg;x.fillRect(-6,-16,12,32);x.strokeStyle=col;x.lineWidth=3;for(const o of[-5,5]){x.beginPath();x.moveTo(o,-14);x.lineTo(o,14);x.stroke();}});if(lab)this.text(lab,cx+(v?20:0),cy+(v?4:-22),{align:v?'left':'center',col:C.mute,size:12});}
+  diode(cx,cy,v,dir=1,col=C.ink){this._rot(cx,cy,v,x=>{x.scale(dir,1);x.fillStyle=C.bg;x.fillRect(-10,-10,20,20);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(-8,-9);x.lineTo(-8,9);x.lineTo(7,0);x.closePath();x.fill();x.beginPath();x.moveTo(8,-9);x.lineTo(8,9);x.stroke();});}
+  wire(pts,col=C.ink,w=2){this.path(pts,col,w);}
+  dot(cx,cy,col=C.ink,r=3){this.circle(cx,cy,r,col);}
+  dim(x1,y1,x2,y2,lab,off=0,col=C.mute){/* dimension line */const a=Math.atan2(y2-y1,x2-x1),px=-Math.sin(a)*off,py=Math.cos(a)*off;this.line(x1+px,y1+py,x2+px,y2+py,col,1);this.arrow((x1+x2)/2+px,(y1+y2)/2+py,x1+px,y1+py,col,1);this.arrow((x1+x2)/2+px,(y1+y2)/2+py,x2+px,y2+py,col,1);if(lab)this.text(lab,(x1+x2)/2+px*2.2+(off?0:0),(y1+y2)/2+py*2.2-4,{align:'center',col,size:12});}
+}
+
+/* ---------- graph surface ---------- */
+function niceStep(r,n=5){const raw=r/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<1.5?1:f<3?2:f<7?5:10)*p;}
+class P extends G{
+  constructor(cv,W,H){super(cv,W,H);this.m={l:62,r:18,t:16,b:44};}
+  axes(o){/* o:{x:[a,b],y:[a,b],xl,yl,xt,yt} */this.o=o;const m=this.m,x=this.x;this.clear();const [x0,x1]=o.x,[y0,y1]=o.y;this.X=v=>m.l+(v-x0)/(x1-x0)*(this.W-m.l-m.r);this.Y=v=>this.H-m.b-(v-y0)/(y1-y0)*(this.H-m.t-m.b);
+    const xs=o.xt||niceStep(x1-x0),ys=o.yt||niceStep(y1-y0);x.save();x.font='11px JetBrains Mono,Menlo,monospace';x.fillStyle=C.mute;
+    for(let v=Math.ceil(x0/xs-1e-9)*xs;v<=x1+1e-9*xs;v+=xs){const X=this.X(v);this.line(X,m.t,X,this.H-m.b,C.grid,1);x.textAlign='center';x.fillText(this.tick(v,xs),X,this.H-m.b+15);}
+    for(let v=Math.ceil(y0/ys-1e-9)*ys;v<=y1+1e-9*ys;v+=ys){const Y=this.Y(v);this.line(m.l,Y,this.W-m.r,Y,C.grid,1);x.textAlign='right';x.fillText(this.tick(v,ys),m.l-6,Y+4);}
+    x.restore();const zx=clamp(this.X(0),m.l,this.W-m.r),zy=clamp(this.Y(0),m.t,this.H-m.b);this.line(m.l,zy,this.W-m.r,zy,C.mute,1.5);this.line(zx,m.t,zx,this.H-m.b,C.mute,1.5);
+    if(o.xl)this.text(o.xl,(m.l+this.W-m.r)/2,this.H-8,{align:'center',col:C.ink,size:13});if(o.yl)this.text(o.yl,14,(m.t+this.H-m.b)/2,{align:'center',col:C.ink,size:13,rot:-Math.PI/2});}
+  tick(v,s){if(Math.abs(v)<s*1e-6)return '0';const d=Math.max(0,-Math.floor(Math.log10(s)+1e-9));return Math.abs(v)>=1e5||Math.abs(v)<1e-3?v.toExponential(1):v.toFixed(Math.min(d,6));}
+  clip(f){const x=this.x,m=this.m;x.save();x.beginPath();x.rect(m.l,m.t,this.W-m.l-m.r,this.H-m.t-m.b);x.clip();f();x.restore();}
+  fn(f,col=C.acc,w=2.5,a,b,dash,n=400){a=a??this.o.x[0];b=b??this.o.x[1];const pts=[];for(let i=0;i<=n;i++){const v=a+(b-a)*i/n,y=f(v);if(isFinite(y))pts.push([this.X(v),this.Y(y)]);else{this.clip(()=>this.path(pts.splice(0),col,w,dash));}}this.clip(()=>this.path(pts,col,w,dash));}
+  pts(arr,col=C.acc,w=2.5,dash){this.clip(()=>this.path(arr.map(p=>[this.X(p[0]),this.Y(p[1])]),col,w,dash));}
+  pt(x,y,col=C.acc,r=5,lab){const X=this.X(x),Y=this.Y(y);if(X<this.m.l-1||X>this.W-this.m.r+1)return;this.circle(X,Y,r,col,C.bg,1.5);if(lab)this.text(lab,X+8,Y-8,{col,size:12,bold:1});}
+  vl(x,col=C.dim,lab){const X=this.X(x);this.line(X,this.m.t,X,this.H-this.m.b,col,1,[4,4]);if(lab)this.text(lab,X+4,this.m.t+12,{col,size:11});}
+  hl(y,col=C.dim,lab){const Y=this.Y(y);this.line(this.m.l,Y,this.W-this.m.r,Y,col,1,[4,4]);if(lab)this.text(lab,this.W-this.m.r-4,Y-5,{col,size:11,align:'right'});}
+}
+
+/* ---------- page builder ---------- */
+function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n==='html')e.innerHTML=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v);}for(const c of k)if(c!=null)e.append(c);return e;}
+function SIM(cfg){
+  const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  Object.assign(S,defaults);
+  const root=document.getElementById('app');
+  root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
+  const grid=el('div',{class:'grid'}),main=el('div'),side=el('div');grid.append(main,side);root.append(grid);
+  // scene
+  const sw=cfg.scene?.w||680,sh=cfg.scene?.h||360;const scv=el('canvas');const sc=el('div',{class:'card'},el('h2',{},cfg.sceneTitle||'Set-up'),scv);main.append(sc);const g=new G(scv,sw,sh);
+  if(cfg.legend)sc.append(el('div',{class:'legend',html:cfg.legend.map(l=>`<span><i style="background:${l[1]}"></i>${l[0]}</span>`).join('')}));
+  // graphs
+  let p=null,gi=0;const graphs=cfg.graphs||[];graphs.forEach(gr=>gr.m=cfg);
+  if(graphs.length){const pcv=el('canvas');const tabs=el('div',{class:'tabs'});const h=el('h2',{},el('span',{},'Graph'),el('span',{class:'sp'}),tabs);
+    graphs.forEach((gr,i)=>tabs.append(el('button',{class:i?'':'on',onclick:e=>{gi=i;[...tabs.children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');draw();}},gr.name)));
+    if(graphs.length<2)tabs.style.display='none';main.append(el('div',{class:'card'},h,pcv));p=new P(pcv,cfg.graphW||680,cfg.graphH||300);}
+  // what's happening
+  const notes=el('div',{class:'notes'});main.append(el('div',{class:'card'},el('h2',{},"What's happening"),notes));
+  // controls
+  const ctl=el('div',{class:'card'},el('h2',{},'Controls'));side.append(ctl);
+  const btns=el('div',{class:'btns'});const pb=el('button',{class:'pri',onclick:()=>{S.running=!S.running;pb.textContent=S.running?'Pause':'Play';}},S.running?'Pause':'Play');
+  if(cfg.animate!==false){btns.append(pb,el('button',{onclick:()=>{restart();}},'Restart'));}
+  btns.append(el('button',{onclick:()=>{Object.assign(S,defaults);sync();changed();restart();}},'Reset'));ctl.append(btns);
+  if(cfg.presets?.length){const s=el('select',{onchange:e=>{if(e.target.value!=='')loadPreset(+e.target.value);}},el('option',{value:''},'Load a question set-up…'),...cfg.presets.map((pr,i)=>el('option',{value:i},pr.label)));ctl.append(el('div',{class:'ctl'},s));cfg._sel=s;}
+  const inputs={};
+  (cfg.params||[]).forEach(pp=>{
+    if(pp.options){const s=el('select',{onchange:e=>{S[pp.k]=isNaN(+e.target.value)?e.target.value:+e.target.value;changed();}},...pp.options.map(o=>el('option',{value:Array.isArray(o)?o[0]:o},Array.isArray(o)?o[1]:o)));inputs[pp.k]={set:v=>s.value=v};ctl.append(el('div',{class:'ctl'},el('div',{class:'lab'},el('span',{},pp.label)),s));return;}
+    const toPos=v=>pp.log?Math.log10(v):v,fromPos=x=>pp.log?Math.pow(10,x):x;
+    const r=el('input',{type:'range',min:toPos(pp.min),max:toPos(pp.max),step:pp.log?'any':pp.step||'any'});const n=el('input',{type:'number',step:pp.step||'any'});
+    const set=v=>{r.value=toPos(v);n.value=pp.log?Number(v.toPrecision(3)):+(+v).toFixed(6);};
+    r.oninput=()=>{let v=fromPos(+r.value);if(pp.log)v=Number(v.toPrecision(3));S[pp.k]=v;n.value=pp.log?v:+(+v).toFixed(6);changed();};
+    n.onchange=()=>{let v=+n.value;if(!isFinite(v))return;S[pp.k]=v;r.value=toPos(clamp(v,pp.min,pp.max));changed();};
+    inputs[pp.k]={set};ctl.append(el('div',{class:'ctl'},el('div',{class:'lab'},el('span',{},pp.label),el('span',{},n,el('span',{class:'unit'},pp.unit||''))),r));});
+  (cfg.toggles||[]).forEach(tt=>{const c=el('input',{type:'checkbox'});c.onchange=()=>{S[tt.k]=c.checked;changed();};inputs[tt.k]={set:v=>c.checked=!!v};ctl.append(el('label',{class:'tog'},c,tt.label));});
+  if(cfg.animate!==false&&cfg.speed!==false){const sp=el('select',{onchange:e=>S.speed=+e.target.value},...[[.25,'¼× speed'],[.5,'½× speed'],[1,'1× speed'],[2,'2× speed'],[4,'4× speed']].map(o=>el('option',{value:o[0]},o[1])));sp.value=1;ctl.append(el('div',{class:'ctl'},sp));}
+  function sync(){for(const k in inputs)inputs[k].set(S[k]);}
+  // readouts, equations
+  const ro=el('table',{class:'ro'});side.append(el('div',{class:'card'},el('h2',{},'Live calculations'),ro));
+  if(cfg.eqs){const ec=el('div',{class:'card'},el('h2',{},'Key equations'));cfg.eqs.forEach(e=>ec.append(el('div',{class:'eq',html:e})));side.append(ec);}
+  if(cfg.tryThis){side.append(el('div',{class:'card'},el('h2',{},'Try this'),el('ul',{class:'try',html:cfg.tryThis.map(t=>`<li>${t}</li>`).join('')})));}
+  // questions
+  const ql=el('div',{class:'qlist'});root.append(el('div',{class:'card'},el('h2',{},`Exam questions using this set-up (${Q.length})`),ql));
+  Q.forEach(q=>{const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(q.id));const a=el('div',{class:'qa'},q.pdf?el('a',{href:q.pdf,target:'_blank'},'Question PDF'):null);if(pi>=0)a.append(el('button',{onclick:()=>{loadPreset(pi);window.scrollTo({top:0,behavior:'smooth'});}},'Load in model'));ql.append(el('div',{class:'q'},el('div',{class:'ql'},q.label),el('div',{class:'qs'},q.snip),a));});
+  root.append(el('div',{class:'foot',html:'Model built for the CAIE 9702 question bank. Questions © Cambridge University Press &amp; Assessment; find them in the 9702 past papers listed.'}));
+  function loadPreset(i){const pr=cfg.presets[i];Object.assign(S,defaults,pr.set);sync();if(cfg._sel)cfg._sel.value=i;changed();restart();grid.classList.remove('flash');void grid.offsetWidth;grid.classList.add('flash');}
+  let nt=0;
+  function changed(){cfg.setup&&cfg.setup(S);notes.innerHTML=cfg.notes?cfg.notes(S):'';draw();}
+  function restart(){S.t=0;cfg.reset&&cfg.reset(S);draw();}
+  function draw(){cfg.draw(g,S);if(p&&graphs[gi])graphs[gi].draw(p,S);const r=cfg.readouts?cfg.readouts(S):[];ro.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${typeof x[1]==='number'?fmt(x[1],x[3]||3):x[1]}</td><td>${x[2]||''}</td></tr>`).join('');}
+  let last=performance.now();
+  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S.running&&cfg.animate!==false){S.t+=dt*S.speed;cfg.step&&cfg.step(S,dt*S.speed);draw();if(cfg.liveNotes&&now-nt>300){nt=now;notes.innerHTML=cfg.notes(S);}}requestAnimationFrame(loop);}
+  sync();changed();restart();requestAnimationFrame(loop);
+  window.S=S;window.__redraw=draw;
+}
+</script>
+<script>// Progressive waves, CRO traces, intensity
+SIM({title:'Progressive waves and the CRO',topic:'Waves',
+ intro:'A progressive wave transfers energy. Watch individual particles oscillate while the wave profile moves, compare the displacement–distance and displacement–time graphs, and read period and amplitude from an oscilloscope screen. Intensity is proportional to amplitude².',
+ params:[{k:'A',label:'Amplitude A',min:.1,max:5,step:.05,val:2,unit:'cm'},{k:'f',label:'Frequency f',min:.1,max:5,step:.01,val:.5,unit:'Hz'},{k:'v',label:'Wave speed v',min:.1,max:10,step:.05,val:1.2,unit:'m s⁻¹'},
+  {k:'type',label:'Type',options:[['t','Transverse'],['l','Longitudinal']],val:'t'},{k:'tb',label:'CRO time-base',min:.05,max:20,step:.05,val:.5,unit:'ms cm⁻¹'},{k:'yg',label:'CRO y-gain',min:.1,max:5,step:.1,val:1,unit:'cm per cm'},{k:'fs',label:'Sound frequency for CRO',min:50,max:5000,step:1,val:400,unit:'Hz'}],
+ toggles:[{k:'mark',label:'Track particles P, Q and R',val:true}],
+ presets:[
+  {label:'Points P, Q, R on a string (J20/22 Q4)',q:'June_2020_P2_22_Q4',set:{type:'t',A:1.5,f:.5,v:.96}},
+  {label:'Sound on a CRO screen, time-base 2.5 ms cm⁻¹ (N19/22 Q5)',q:'November_2019_P2_22_Q5',set:{fs:100,tb:2.5,yg:1}},
+  {label:'CRO trace of a sound wave (M18/22 Q4)',q:'March_2018_P2_22_Q4',set:{fs:500,tb:.5,yg:1}},
+  {label:'Intensity A² against distance (N18/22 Q4)',q:'November_2018_P2_22_Q4',set:{A:2,f:.5,v:1.2}},
+  {label:'Longitudinal wave: compressions and rarefactions',set:{type:'l',A:3,f:.6,v:1.5}}],
+ graphsT:0,
+ draw(g,S){g.clear();const W=g.W,H=g.H,lam=S.v/S.f,k=2*Math.PI/lam,w=2*Math.PI*S.f;const X0=40,X1=W-40,len=3;const sc=(X1-X0)/len,ay=14;
+  const y=(x,t)=>S.A*Math.sin(w*t-k*x);const cy=110;
+  if(S.type==='t'){const pts=[];for(let i=0;i<=300;i++){const x=len*i/300;pts.push([X0+x*sc,cy-y(x,S.t)*ay]);}g.line(X0,cy,X1,cy,C.dim,1,[4,4]);g.path(pts,C.acc,3);for(let i=0;i<=30;i++){const x=len*i/30;g.circle(X0+x*sc,cy-y(x,S.t)*ay,3,C.mute);}}
+  else{for(let i=0;i<=90;i++){const x0=len*i/90;const dx=y(x0,S.t)*.012;g.line(X0+(x0+dx)*sc,cy-40,X0+(x0+dx)*sc,cy+40,C.mute,1.5);}}
+  if(S.mark){[[.4,'P',C.blue],[.4+lam/4,'Q',C.green],[.4+lam/2,'R',C.red]].forEach(([x,n,c])=>{if(x>len)return;const yy=S.type==='t'?cy-y(x,S.t)*ay:cy;const xx=S.type==='t'?X0+x*sc:X0+(x+y(x,S.t)*.012)*sc;g.circle(xx,yy,7,c);g.text(n,xx,yy-14,{align:'center',col:c,bold:1});});}
+  g.arrow(X1-120,cy-60,X1-40,cy-60,C.dim,2,'direction of travel',{dx:-200,dy:-8,align:'left'});
+  g.dim(X0+.4*sc,cy+60,X0+(.4+lam)*sc,cy+60,`λ = ${fmt(lam,3)} m`,0,C.teal);
+  // CRO
+  const ox=W/2-150,oy=200,cw=300,ch=140,cs=30;g.rect(ox,oy,cw,ch,'#0f1a14',C.mute,2,6);for(let i=1;i<10;i++)g.line(ox+i*cs,oy,ox+i*cs,oy+ch,'#1f3a2b',1);for(let j=1;j<5;j++)g.line(ox,oy+j*cs-10,ox+cw,oy+j*cs-10,'#1f3a2b',1);
+  const T=1/S.fs,pts=[];for(let i=0;i<=2000;i++){const xc=10*i/2000;const tt=xc*S.tb/1000;pts.push([ox+xc*cs,oy+ch/2-Math.min(2.2,S.A/2/S.yg*1.6)*cs*Math.sin(2*Math.PI*S.fs*tt)]);}g.clip?0:0;g.path(pts,'#6df29a',2);g.text('CRO: 1 square = 1 cm',ox,oy+ch+16,{size:11,col:C.dim});},
+ graphs:[{name:'displacement – distance',draw(p,S){const lam=S.v/S.f;p.axes({x:[0,3],y:[-S.A*1.3,S.A*1.3],xl:'distance x / m',yl:'displacement / cm'});p.fn(x=>S.A*Math.sin(2*Math.PI*S.f*S.t-2*Math.PI*x/lam));}},
+  {name:'displacement – time (at P)',draw(p,S){const T=1/S.f;p.axes({x:[0,4*T],y:[-S.A*1.3,S.A*1.3],xl:'time t / s',yl:'displacement at P / cm'});const lam=S.v/S.f;p.fn(t=>S.A*Math.sin(2*Math.PI*S.f*t-2*Math.PI*.4/lam),C.blue);p.fn(t=>S.A*Math.sin(2*Math.PI*S.f*t-2*Math.PI*(.4+lam/4)/lam),C.green,1.5,0,4*T,[5,4]);p.vl(S.t%(4*T));}},
+  {name:'intensity ∝ A²',draw(p,S){p.axes({x:[0,5],y:[0,25],xl:'amplitude A / cm',yl:'intensity (arbitrary) ∝ A²'});p.fn(a=>a*a);p.pt(S.A,S.A*S.A);}}],
+ readouts(S){const lam=S.v/S.f,T=1/S.fs;return[['Wavelength λ = v/f',lam,'m'],['Period T = 1/f',1/S.f,'s'],['Phase difference P–Q',90,'°'],['Phase difference P–R',180,'°'],['CRO: period of sound',T*1000,'ms'],['CRO: cycles across 10 cm',10*S.tb/1000/T,''],['Wavelength of sound in air (330 m s⁻¹)',330/S.fs,'m']];},
+ eqs:['v = fλ','f = 1/T','phase difference = 2πx/λ','intensity ∝ amplitude²','T = (number of cm per cycle) × time-base'],
+ notes(S){return `<p>Each particle oscillates about a fixed position; only the <b>energy</b> (and the wave shape) moves along. ${S.type==='t'?'In a transverse wave particles move at right angles to the direction of travel.':'In a longitudinal wave particles move parallel to the direction of travel, forming compressions and rarefactions.'}</p><p>P and R are half a wavelength apart, so they are in <b>antiphase</b>; P and Q are a quarter wavelength apart (90°).</p>`;},
+ liveNotes:false
+});
+</script>
+</body></html>
