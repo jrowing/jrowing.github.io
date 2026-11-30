@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -197,9 +197,9 @@ SIM({title:'Charged particles in magnetic fields',topic:'Magnetic fields',
  params:[{k:'pt',label:'Particle',options:Object.keys(PB).map(k=>[k,PB[k][0]]),val:'e'},{k:'mu',label:'Ion mass (ion only)',min:1,max:250,step:1,val:20,unit:'u'},{k:'qn',label:'Charge number (ion only)',min:-3,max:3,step:1,val:1,unit:'e'},
   {k:'v',label:'Speed v',min:1e3,max:1e8,val:8e6,unit:'m s⁻¹',log:true},{k:'B',label:'Flux density B (into page +)',min:-500,max:500,step:.1,val:3.2,unit:'mT'},{k:'E',label:'Electric field E (velocity selector)',min:0,max:1e6,step:10,val:0,unit:'V m⁻¹'},{k:'W',label:'Width of field region',min:.005,max:1,step:.001,val:.1,unit:'m'}],
  presets:[
-  {label:'Electron in a field of 3.2 mT (J19/42 Q8)',q:'June_2019_P4_42_Q8',set:{pt:'e',v:8e6,B:3.2,E:0,W:.1}},
+  {label:'Electron at 3.4 × 10⁷ m s⁻¹ enters a 3.2 mT field (J19/42 Q8)',q:'June_2019_P4_42_Q8',set:{pt:'e',v:34000000.0,B:3.2,E:0,W:.1}},
   {label:'Ions at 3.4 × 10⁴ m s⁻¹ in 94 mT — show mass is 20 u (J18/42 Q8)',q:'June_2018_P4_42_Q8',set:{pt:'ion',mu:20,qn:1,v:3.4e4,B:94,E:0,W:.2}},
-  {label:'Electron passes undeviated through E and B (J20/42 Q9)',q:'June_2020_P4_42_Q9',set:{pt:'e',v:2e7,B:2,E:4e4,W:.06}},
+  {label:'Electron in 8.0 × 10⁻⁴ T, then undeviated through E and B (J20/42 Q9)',q:'June_2020_P4_42_Q9',set:{pt:'e',v:10000000.0,B:0.8,E:8000,W:.06}},
   {label:'Particle entering normal to a field B (N18/41 Q8)',q:['November_2018_P4_41_Q8','November_2018_P4_43_Q8'],set:{pt:'p',v:2e6,B:150,E:0,W:.1}},
   {label:'Accelerated electrons injected at S (J21/42 Q8)',q:'June_2021_P4_42_Q8',set:{pt:'e',v:1.3e7,B:1.5,E:0,W:.12}},
   {label:'α-particle in a magnetic field (M18/42 Q3)',set:{pt:'a',v:1.5e7,B:400,E:0,W:.5}}],

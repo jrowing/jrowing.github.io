@@ -65,7 +65,7 @@ table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mu
 @media(min-width:620px){.embed .grid{grid-template-columns:minmax(0,1fr) 290px}}
 </style></head>
 <body><div class="wrap" id="app"></div>
-<script>window.QUESTIONS=[{"id": "November_2018_P2_23_Q3", "label": "November 2018 · 9702/23 · Q3", "snip": "A toy rocket consists of a container of water and compressed air.", "pdf": "questions/November_2018_P2_23_Q3.pdf"}, {"id": "June_2019_P2_23_Q3", "label": "June 2019 · 9702/23 · Q3", "snip": "A cylindrical disc of mass 0.24 kg has a circular cross-sectional area A.", "pdf": "questions/June_2019_P2_23_Q3.pdf"}, {"id": "June_2021_P2_22_Q1", "label": "June 2021 · 9702/22 · Q1", "snip": "A floating solid cylinder is attached by a wire to the sea bed.", "pdf": "questions/June_2021_P2_22_Q1.pdf"}, {"id": "November_2021_P2_23_Q1", "label": "November 2021 · 9702/23 · Q1", "snip": "The cylinder has a length of 0.18 m.", "pdf": "questions/November_2021_P2_23_Q1.pdf"}, {"id": "March_2022_P2_22_Q1", "label": "March 2022 · 9702/22 · Q1", "snip": "A sphere of radius 2.1 mm falls with terminal (constant) velocity through a liquid.", "pdf": "questions/March_2022_P2_22_Q1.pdf"}, {"id": "June_2022_P2_22_Q2", "label": "June 2022 · 9702/22 · Q2", "snip": "A sphere is attached by a metal wire to the horizontal surface at the bottom of a river.", "pdf": "questions/June_2022_P2_22_Q2.pdf"}];</script>
+<script>window.QUESTIONS=[{"id": "June_2021_P2_22_Q1", "label": "June 2021 · 9702/22 · Q1", "snip": "A floating solid cylinder is attached by a wire to the sea bed.", "pdf": "questions/June_2021_P2_22_Q1.pdf"}, {"id": "November_2021_P2_23_Q1", "label": "November 2021 · 9702/23 · Q1", "snip": "The cylinder has a length of 0.18 m.", "pdf": "questions/November_2021_P2_23_Q1.pdf"}, {"id": "March_2022_P2_22_Q1", "label": "March 2022 · 9702/22 · Q1", "snip": "A sphere of radius 2.1 mm falls with terminal (constant) velocity through a liquid.", "pdf": "questions/March_2022_P2_22_Q1.pdf"}, {"id": "June_2022_P2_22_Q2", "label": "June 2022 · 9702/22 · Q2", "snip": "A sphere is attached by a metal wire to the horizontal surface at the bottom of a river.", "pdf": "questions/June_2022_P2_22_Q2.pdf"}];</script>
 <script>/* 9702 model bank — shared simulation kit */
 const K={e:1.602e-19,me:9.109e-31,mp:1.673e-27,u:1.661e-27,h:6.626e-34,c:2.998e8,G:6.674e-11,k:8.988e9,eps0:8.854e-12,mu0:4*Math.PI*1e-7,g:9.81,NA:6.022e23,kB:1.381e-23,R:8.31};
 const C={ink:'#f1e8db',mute:'#b3a693',dim:'#7f7464',line:'#3a332a',grid:'#2c2720',acc:'#f0a640',blue:'#6db3f2',green:'#7ccf8a',red:'#ef6f5e',purple:'#c79bf2',teal:'#5fd0c4',pink:'#f28bb6',bg:'#1c1914',panel:'#221e18'};
@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -200,10 +200,8 @@ SIM({title:'Pressure, upthrust and floating',topic:'Forces, density & pressure',
  presets:[
   {label:'Floating cylinder tied to the sea bed, weight 28 N (J21/22 Q1)',q:'June_2021_P2_22_Q1',set:{mode:'tether',rl:1030,ro:600,A:.012,L:.4,dep:.5}},
   {label:'Sphere held by a wire in a river (J22/22 Q2)',q:'June_2022_P2_22_Q2',set:{mode:'tether',rl:1000,ro:500,A:.03,L:.3,dep:1}},
-  {label:'Sphere of radius 2.1 mm at terminal velocity (M22/22 Q1)',q:'March_2022_P2_22_Q1',set:{mode:'fall',rl:1260,ro:7800,r:.0021,eta:.95}},
-  {label:'Cylinder of weight 24 N, density 850 kg m⁻³ (N21/23 Q1)',q:'November_2021_P2_23_Q1',set:{mode:'float',rl:1000,ro:850,A:.016,L:.18}},
-  {label:'Cylindrical disc, pressure on area A (J19/23 Q3)',q:'June_2019_P2_23_Q3',set:{mode:'hang',rl:1000,ro:2700,A:.0012,L:.074,dep:.2}},
-  {label:'Toy rocket: water and compressed air (N18/23 Q3)',q:'November_2018_P2_23_Q3',set:{mode:'hang',rl:1000,ro:1000,A:.003,L:.2,dep:0}}],
+  {label:'Sphere, weight 7.2 × 10⁻⁴ N, upthrust 4.8 × 10⁻⁴ N, at terminal velocity (M22/22 Q1)',q:'March_2022_P2_22_Q1',set:{mode:'fall',rl:1260,ro:1890,r:.0021,eta:.95}},
+  {label:'Cylinder of weight 24 N, density 850 kg m⁻³ (N21/23 Q1)',q:'November_2021_P2_23_Q1',set:{mode:'float',rl:1000,ro:850,A:.016,L:.18}}],
  setup(S){const V=S.A*S.L;S.V=V;S.Wt=S.ro*V*K.g;if(S.mode==='float'){S.sub=Math.min(1,S.ro/S.rl);S.dep=-S.L*(1-S.sub);}
   const top=Math.max(0,S.dep),bot=S.dep+S.L;const subLen=Math.max(0,Math.min(S.L,bot)-Math.max(S.dep,0));S.U=S.rl*K.g*S.A*subLen;S.ptop=S.p0+S.rl*K.g*top;S.pbot=S.p0+S.rl*K.g*Math.max(0,bot);
   S.T=S.mode==='tether'?S.U-S.Wt:S.mode==='hang'?S.Wt-S.U:0;

@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -197,8 +197,8 @@ SIM({title:'Circular motion: loops, humps and bends',topic:'Motion in a circle',
   {k:'m',label:'Mass m',min:.01,max:1500,step:.01,val:.23,unit:'kg'},{k:'r',label:'Radius r',min:.1,max:400,step:.01,val:.31,unit:'m'},{k:'v0',label:'Speed at bottom (loop) / top (hump) / on bend',min:0,max:60,step:.01,val:4.2,unit:'m s⁻¹'},{k:'mu',label:'Coefficient of friction μ (flat)',min:.05,max:1.2,step:.01,val:.8,unit:''}],
  presets:[
   {label:'Toy car of 230 g round a 62 cm loop (N21/42 Q1)',q:'November_2021_P4_42_Q1',set:{mode:'loop',m:.23,r:.31,v0:4.2}},
-  {label:'Roller-coaster car over an arc of radius 13 m (M18/22 Q2)',q:'March_2018_P2_22_Q2',set:{mode:'hump',m:500,r:13,v0:9}},
-  {label:'Two cars on circular paths X and Y (N21/41 Q1)',q:['November_2021_P4_41_Q1','November_2021_P4_43_Q1'],set:{mode:'flat',m:800,r:50.6,v0:20,mu:.9}}],
+  {label:'Carriage of 580 kg at 22 m s⁻¹ on an arc of radius 13 m (M18/22 Q2)',q:'March_2018_P2_22_Q2',set:{mode:'loop',m:580,r:13,v0:22}},
+  {label:'Cars on paths X (radius 318 m) and Y (N21/41 Q1)',q:['November_2021_P4_41_Q1','November_2021_P4_43_Q1'],set:{mode:'flat',m:800,r:318,v0:20,mu:.9}}],
  setup(S){S.ang=0;},
  state(S){const w=S.v0/S.r;if(S.mode==='flat')return{phi:(S.t*w)%(2*Math.PI),v:S.v0,N:S.m*K.g};
    if(S.mode==='hump'){const phi=Math.min(S.t*S.v0/S.r*0+S.t*.6,1.2)-.6;/* angle from top */const h=S.r*(1-Math.cos(phi));const v=Math.sqrt(S.v0*S.v0+2*K.g*h);const N=S.m*K.g*Math.cos(phi)-S.m*v*v/S.r;return{phi,v,N};}

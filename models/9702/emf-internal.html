@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -201,8 +201,8 @@ SIM({title:'e.m.f., internal resistance and terminal p.d.',topic:'D.C. circuits'
   {label:'Battery 8.0 V, r = 2.0 Ω with X and Y (J18/22 Q6)',q:'June_2018_P2_22_Q6',set:{E:8,r:2,R:6,R2:4}},
   {label:'Battery 5.6 V with two resistors (J19/22 Q5)',q:'June_2019_P2_22_Q5',set:{E:5.6,r:.5,R:2.5,R2:3.5}},
   {label:'Battery with r = 1.5 Ω and resistor network (J19/23 Q6)',q:'June_2019_P2_23_Q6',set:{E:12,r:1.5,R:5.2}},
-  {label:'Battery 7.8 V and a filament lamp (J20/22 Q6)',q:'June_2020_P2_22_Q6',set:{E:7.8,r:1.2,R:5}},
-  {label:'Cell 0.48 V with wire X (N21/22 Q6)',q:'November_2021_P2_22_Q6',set:{E:.48,r:.2,R:1}}],
+  {label:'Battery 7.8 V and filament lamp; 750 C in 1500 s (J20/22 Q6)',q:'June_2020_P2_22_Q6',set:{E:7.8,r:0.4,R:15.2}},
+  {label:'Cell 0.48 V, wire X of 0.40 Ω, current 0.80 A (N21/22 Q6)',q:'November_2021_P2_22_Q6',set:{E:.48,r:0.2,R:0.4}}],
  setup(S){const Rx=S.R+S.R2;S.I=S.E/(Rx+S.r);S.V=S.E-S.I*S.r;S.P=S.I*S.I*Rx;S.eff=Rx/(Rx+S.r);},
  draw(g,S){g.clear();const W=g.W,H=g.H,L=110,R=W-110,T=70,B=H-70;g.wire([[L,T],[R,T],[R,B],[L,B],[L,T]],C.mute);
   g.rect(L-50,(T+B)/2-60,100,120,null,C.dim,1.5,8);g.text('battery',L,(T+B)/2-68,{align:'center',size:11,col:C.dim});g.line(L,(T+B)/2-60,L,(T+B)/2+60,C.bg,4);g.cell(L,(T+B)/2-25,true,'E');g.resistor(L,(T+B)/2+30,true,'r');g.wire([[L,(T+B)/2-60],[L,(T+B)/2-40]],C.mute);g.wire([[L,(T+B)/2-10],[L,(T+B)/2+10]],C.mute);g.wire([[L,(T+B)/2+50],[L,(T+B)/2+60]],C.mute);

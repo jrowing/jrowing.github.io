@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -197,17 +197,17 @@ SIM({title:'Alternating current: r.m.s., rectification and transformers',topic:'
   {k:'C',label:'Smoothing capacitor (0 = none)',min:0,max:5000,step:1,val:0,unit:'μF'},{k:'R',label:'Load resistance R',min:10,max:100000,val:1200,unit:'Ω',log:true},{k:'Np',label:'Primary turns',min:10,max:30000,step:10,val:2700,unit:''},{k:'Ns',label:'Secondary turns',min:10,max:30000,step:10,val:450,unit:''}],
  toggles:[{k:'xf',label:'Include transformer (V₀ is then the primary peak)'},{k:'pow',label:'Show power in load instead of p.d.'}],
  presets:[
-  {label:'Bridge rectifier, sinusoidal e.m.f. (N19/41 Q10)',q:['November_2019_P4_41_Q10','November_2019_P4_43_Q10'],set:{rect:'full',V0:8.5,f:50,C:0,R:1200}},
-  {label:'Rectifier output to R, V–t graph (J19/41 Q10)',q:['June_2019_P4_41_Q10','June_2019_P4_43_Q10'],set:{rect:'full',V0:6,f:50,R:2000}},
+  {label:'Bridge rectifier, supply of 7.0 V r.m.s. (N19/41 Q10)',q:['November_2019_P4_41_Q10','November_2019_P4_43_Q10'],set:{rect:'full',V0:9.9,f:50,C:0,R:1200}},
+  {label:'Bridge rectifier, E = 15 cos(210t) (J19/41 Q10)',q:['June_2019_P4_41_Q10','June_2019_P4_43_Q10'],set:{rect:'full',V0:15,f:33.4,R:2000}},
   {label:'Four diodes and 1.2 kΩ load (J22/43 Q5)',q:'June_2022_P4_43_Q5',set:{rect:'full',V0:9,f:50,R:1200}},
-  {label:'Rectified p.d. with smoothing (Specimen 04 Q5)',q:'Paper_4ː_PL_04_Q5',set:{rect:'full',V0:8,f:250,R:1500,C:47}},
-  {label:'Single diode with resistor R (M21/42 Q10)',q:'March_2021_P4_42_Q10',set:{rect:'half',V0:6,R:1000,C:0}},
+  {label:'Single diode, rectified p.d. against time (Specimen 04 Q5)',q:'Paper_4ː_PL_04_Q5',set:{rect:'half',V0:8,f:250,R:1500,C:0}},
+  {label:'Supply V = 320 sin(100πt) with a single diode (M21/42 Q10)',q:'March_2021_P4_42_Q10',set:{rect:'half',V0:320,R:1000,C:0,f:50}},
   {label:'Complete the rectifier circuit; smoothing (M22/42 Q7)',q:'March_2022_P4_42_Q7',set:{rect:'full',V0:12,R:1000,C:220}},
   {label:'Ideal transformer 2700 : 450 turns (J19/42 Q10)',q:'June_2019_P4_42_Q10',set:{xf:true,V0:325,Np:2700,Ns:450,rect:'none',R:100}},
   {label:'Laminated iron-cored transformer (J20/42 Q10)',q:'June_2020_P4_42_Q10',set:{xf:true,V0:325,Np:1200,Ns:60,rect:'none',R:20}},
-  {label:'Transformer with 25 000 turns; power–time sketch (N21/42 Q10)',q:'November_2021_P4_42_Q10',set:{xf:true,V0:15000,Np:25000,Ns:500,rect:'none',R:50,pow:true}},
+  {label:'Transformer 25 000 : 625 turns, 640 Ω load (N21/42 Q10)',q:'November_2021_P4_42_Q10',set:{xf:true,V0:15000,Np:25000,Ns:625,rect:'none',R:640,pow:true}},
   {label:'Peak and r.m.s. values of I₁ and I₂ (J21/42 Q10)',q:'June_2021_P4_42_Q10',set:{rect:'none',V0:3,R:1}},
-  {label:'Two supplies with the same peak (M20/42 Q9)',q:'March_2020_P4_42_Q9',set:{rect:'half',V0:10,R:100}}],
+  {label:'Supply V = 9.0 sin 20t (M20/42 Q9)',q:'March_2020_P4_42_Q9',set:{rect:'none',V0:9,R:100,f:3.18}}],
  setup(S){S.Vp=S.xf?S.V0*S.Ns/S.Np:S.V0;S.Vd=S.Vp;const tau=S.R*S.C*1e-6;S.tau=tau;},
  v(S,t){const w=2*Math.PI*S.f;const s=S.Vd*Math.sin(w*t);let r=S.rect==='none'?s:S.rect==='half'?Math.max(0,s):Math.abs(s);if(S.C>0&&S.rect!=='none'){/* simulate smoothing: hold peak then decay exp until waveform catches up */const T=S.rect==='full'?1/(2*S.f):1/S.f;const ph=((t%T)+T)%T;const tpk=1/(4*S.f);const dec=ph>=tpk?S.Vd*Math.exp(-(ph-tpk)/S.tau):S.Vd*Math.exp(-(ph+T-tpk)/S.tau);return Math.max(r,dec);}return r;},
  draw(g,S){g.clear();const W=g.W,H=g.H,cy=H/2;let x=40;

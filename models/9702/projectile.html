@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -211,15 +211,15 @@ SIM({title:'Projectile motion',topic:'Kinematics',
  presets:[
   {label:'Ball rolls along a table and off the edge',set:{u:2.5,th:0,h:.9,m:.1,run:1.2,slide:true,mu:.4}},
   {label:'Ball projected at 1.1 m s⁻¹ off a table, lands 0.43 m away (M18/22 Q1)',q:'March_2018_P2_22_Q1',set:{u:1.1,th:0,h:.750,m:.05,run:.3,slide:false}},
-  {label:'Golf ball, 6.0 m s⁻¹ (N18/22 Q1)',q:'November_2018_P2_22_Q1',set:{u:6,th:30,h:0,m:.046}},
+  {label:'Golf ball at 6.0 m s⁻¹ with vertical component 4.8 m s⁻¹ (N18/22 Q1)',q:'November_2018_P2_22_Q1',set:{u:6,th:53.13,h:0,m:.046}},
   {label:'Parcel dropped at 5.4 m s⁻¹ (J20/21 Q2)',q:'June_2020_P2_21_Q2',set:{u:5.4,th:0,h:8,m:1}},
-  {label:'Ball kicked at 28° towards a wall (Specimen 02 Q2)',q:'Paper_2ː_PL_02_Q2',set:{u:14,th:28,h:0,wall:true,xw:8,m:.45}},
-  {label:'Archer, 65.0 m s⁻¹ at 4.30° (J22/23 Q2)',q:'June_2022_P2_23_Q2',set:{u:65,th:4.3,h:1.5,m:.03,xw:90,wall:true}},
-  {label:'Hose pipe, 6.6 m s⁻¹ horizontal (M22/22 Q2)',q:'March_2022_P2_22_Q2',set:{u:6.6,th:0,h:1.2,m:.1}},
+  {label:'Ball kicked at 28° towards a wall 24 m away (Specimen 02 Q2)',q:'Paper_2ː_PL_02_Q2',set:{u:18,th:28,h:0,wall:true,xw:24,m:.45}},
+  {label:'Archer at 1.66 m, 65.0 m s⁻¹ at 4.30°, target 70.0 m away (J22/23 Q2)',q:'June_2022_P2_23_Q2',set:{u:65,th:4.3,h:1.66,m:.03,xw:70,wall:true}},
+  {label:'Hose pipe: 6.6 m s⁻¹ horizontal, lands 3.5 m away (M22/22 Q2)',q:'March_2022_P2_22_Q2',set:{u:6.6,th:0,h:1.38,m:.1}},
   {label:'Ball of 0.040 kg, 4.5 J at launch (J19/23 Q2)',q:'June_2019_P2_23_Q2',set:{u:15,th:50,h:0,m:.04}},
   {label:'Child leaving a slide into a pool (J21/22 Q3)',q:'June_2021_P2_22_Q3',set:{u:7.8,th:-15,h:1.2,m:33.6}},
   {label:'Ball strikes wall at top of path (J20/22 Q2)',q:'June_2020_P2_22_Q2',set:{u:12,th:45,h:0,wall:true,xw:7.34,m:.2}},
-  {label:'Toy car jumps a gap (N18/21 Q1)',q:'November_2018_P2_21_Q1',set:{u:4,th:30,h:0,m:.3}}],
+  {label:'Toy car leaves ramp P at 5.5 m s⁻¹ (N18/21 Q1)',q:'November_2018_P2_21_Q1',set:{u:5.5,th:30,h:0,m:.3}}],
  setup(S){S.hitWall=false;S.P=traj(S);S.T=S.P[S.P.length-1][0];const xs=S.P.map(p=>p[1]),ys=S.P.map(p=>p[2]);S.xmin=Math.min(0,...xs);S.xmax=Math.max(...xs,S.wall?S.xw:0,1);S.ymax=Math.max(...ys,1);
    S.ux=S.u*Math.cos(S.th*deg);S.uy=S.u*Math.sin(S.th*deg);},
  reset(S){},

@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -193,16 +193,16 @@ function SIM(cfg){
 <script>// Photoelectric effect and wave–particle duality
 SIM({title:'The photoelectric effect and stopping potential',topic:'Quantum physics',
  intro:'Each photon gives all its energy <i>hf</i> to one electron. If <i>hf</i> exceeds the work function φ an electron can escape with up to <i>E</i><sub>max</sub> = <i>hf</i> − φ. Increasing the intensity gives more photons (more electrons) but not faster ones. A reverse p.d. equal to <i>V</i><sub>s</sub> = <i>E</i><sub>max</sub>/<i>e</i> stops even the fastest electrons. Electrons also behave as waves: λ = <i>h</i>/<i>p</i>.',
- params:[{k:'f',label:'Frequency f',min:2e14,max:2e15,step:1e12,val:9e14,unit:'Hz'},{k:'phi',label:'Work function φ',min:1,max:6,step:.01,val:2.5,unit:'eV'},{k:'I',label:'Light intensity',min:0,max:100,step:1,val:70,unit:'%'},{k:'V',label:'Reverse p.d.',min:-2,max:6,step:.01,val:0,unit:'V'},{k:'metal',label:'Metal',options:[['c','custom (use slider)'],['3.8e-19','sodium 3.8 × 10⁻¹⁹ J'],['5.8e-19','zinc 5.8 × 10⁻¹⁹ J'],['3.7e-19','potassium 2.3 eV']],val:'c'},{k:'ve',label:'Electron speed (de Broglie)',min:1e5,max:1e8,val:6.2e7,unit:'m s⁻¹',log:true}],
- presets:[{label:'Sodium and zinc work functions (J18/42 Q10)',q:'June_2018_P4_42_Q10',set:{metal:'3.8e-19',f:7e14}},
+ params:[{k:'f',label:'Frequency f',min:2e14,max:2e15,step:1e12,val:9e14,unit:'Hz'},{k:'phi',label:'Work function φ',min:1,max:6,step:.01,val:2.5,unit:'eV'},{k:'I',label:'Light intensity',min:0,max:100,step:1,val:70,unit:'%'},{k:'V',label:'Reverse p.d.',min:-2,max:6,step:.01,val:0,unit:'V'},{k:'metal',label:'Metal',options:[['c','custom (use slider)'],['3.8e-19','sodium 3.8 × 10⁻¹⁹ J'],['5.8e-19','zinc 5.8 × 10⁻¹⁹ J'],['3.7e-19','potassium 2.3 eV']],val:'c'},{k:'dbp',label:'Particle (de Broglie)',options:[['e','electron'],['p','proton'],['a','α-particle']],val:'e'},{k:'ve',label:'Particle speed (de Broglie)',min:1e5,max:1e8,val:6.2e7,unit:'m s⁻¹',log:true}],
+ presets:[{label:'Sodium and zinc with light of 420 nm (J18/42 Q10)',q:'June_2018_P4_42_Q10',set:{metal:'3.8e-19',f:714000000000000.0}},
   {label:'Evidence for the particulate nature of light (J19/41 Q11)',q:['June_2019_P4_41_Q11','June_2019_P4_43_Q11'],set:{metal:'c',phi:2.3,f:6e14}},
   {label:'E_MAX against f graph (J22/43 Q7, M20/42 Q10)',q:['June_2022_P4_43_Q7','March_2020_P4_42_Q10'],set:{metal:'c',phi:2.2,f:9e14}},
   {label:'E_max against 1/λ; find h from the gradient (Specimen 04 Q8)',q:'Paper_4ː_PL_04_Q8',set:{metal:'c',phi:2.0,f:1e15}},
-  {label:'Increase / decrease / no change table (N19/41 Q11)',q:['November_2019_P4_41_Q11','November_2019_P4_43_Q11'],set:{metal:'c',phi:2.5,f:9e14,I:40}},
-  {label:'De Broglie wavelength against speed (J22/42 Q8)',q:'June_2022_P4_42_Q8',set:{ve:6.2e7}},
+  {label:'Work function 5.5 × 10⁻¹⁹ J, radiation of 280 nm (N19/41 Q11)',q:['November_2019_P4_41_Q11','November_2019_P4_43_Q11'],set:{metal:'c',phi:3.43,f:1071000000000000.0,I:40}},
+  {label:'De Broglie wavelength of an α-particle at 6.2 × 10⁷ m s⁻¹ (J22/42 Q8)',q:'June_2022_P4_42_Q8',set:{ve:62000000.0,dbp:'a'}},
   {label:'Electron diffraction pattern on a screen (M22/42 Q8)',q:'March_2022_P4_42_Q8',set:{ve:2e7}}],
  setup(S){S.ph=S.metal==='c'?S.phi:(+S.metal)/K.e;S.hf=K.h*S.f/K.e;S.Emax=Math.max(0,S.hf-S.ph);S.Vs=S.Emax;S.emit=S.hf>S.ph;S.f0=S.ph*K.e/K.h;
-  const n=S.I/100;S.Ifrac=!S.emit?0:S.V<=0?1:S.V>=S.Vs?0:1-Math.pow(S.V/S.Vs,1);S.cur=n*S.Ifrac*1.0;S.lamE=K.h/(K.me*S.ve);},
+  const n=S.I/100;S.Ifrac=!S.emit?0:S.V<=0?1:S.V>=S.Vs?0:1-Math.pow(S.V/S.Vs,1);S.cur=n*S.Ifrac*1.0;S.mdb={e:K.me,p:K.mp,a:6.64e-27}[S.dbp];S.lamE=K.h/(S.mdb*S.ve);},
  draw(g,S){g.clear();const W=g.W,H=g.H;const cx=W*.35,cy=H/2-10;g.x.save();g.x.beginPath();g.x.ellipse(cx,cy,190,110,0,0,7);g.x.strokeStyle=C.mute;g.x.lineWidth=2;g.x.stroke();g.x.restore();g.text('vacuum photocell',cx,cy-118,{align:'center',size:11,col:C.dim});
   g.path([[cx-150,cy-60],[cx-120,cy],[cx-150,cy+60]],C.ink,5);g.text('photocathode',cx-150,cy+82,{align:'center',size:11,col:C.dim});g.rect(cx+120,cy-50,8,100,C.ink);g.text('anode',cx+124,cy+68,{align:'center',size:11,col:C.dim});
   const lam=K.c/S.f;const hue=lam>7e-7?0:lam<4e-7?275:270-(lam*1e9-400)*0.9;const col=lam<4e-7?'#b38cff':lam>7e-7?'#ff6a6a':`hsl(${hue},90%,60%)`;
@@ -213,8 +213,8 @@ SIM({title:'The photoelectric effect and stopping potential',topic:'Quantum phys
   const bx=W*.7,by=H-30,sc=Math.min(36,180/Math.max(S.hf,S.ph,1));g.rect(bx,by-S.hf*sc,40,S.hf*sc,col);g.text('hf',bx+20,by+16,{align:'center',size:12});g.rect(bx+60,by-S.ph*sc,40,S.ph*sc,C.purple);g.text('φ',bx+80,by+16,{align:'center',size:12});g.rect(bx+120,by-S.Emax*sc,40,S.Emax*sc,C.blue);g.text('E_max',bx+140,by+16,{align:'center',size:12});[S.hf,S.ph,S.Emax].forEach((v,i)=>g.text(fmt(v,3)+' eV',bx+20+i*60,by-v*sc-6,{align:'center',size:11,mono:1}));},
  graphs:[{name:'E_max – f',draw(p,S){p.axes({x:[0,2e15],y:[-S.ph*1.1,6],xl:'frequency f / Hz',yl:'E_max / eV'});p.fn(f=>K.h*f/K.e-S.ph,C.dim,1.5,0,2e15,[4,4]);p.fn(f=>Math.max(0,K.h*f/K.e-S.ph),C.acc);p.pt(S.f,S.Emax);p.vl(S.f0,C.purple,'threshold f₀');p.text('gradient = h (in eV s) · intercept = −φ',p.W/2,24,{align:'center',col:C.mute,size:12});}},
   {name:'current – p.d.',draw(p,S){p.axes({x:[-2,6],y:[0,1.15],xl:'reverse p.d. V / V',yl:'photocurrent (relative)'});p.fn(V=>!S.emit?0:(S.I/100)*(V<=0?1:V>=S.Vs?0:1-V/S.Vs),C.acc,2.5,-2,6,null,800);p.pt(S.V,S.cur);if(S.emit)p.vl(S.Vs,C.blue,'V_s');}},
-  {name:'de Broglie λ – v',draw(p,S){p.axes({x:[0,1e8],y:[0,K.h/(K.me*1e7)*1.2],xl:'electron speed v / m s⁻¹',yl:'wavelength λ / m'});p.fn(v=>K.h/(K.me*v),C.purple,2.5,1e6,1e8);p.pt(S.ve,S.lamE,C.purple);}}],
- readouts(S){return[['Photon energy hf',S.hf,'eV'],['Photon energy hf',S.hf*K.e,'J'],['Wavelength c/f',K.c/S.f,'m'],['Work function φ',S.ph,'eV'],['Threshold frequency f₀ = φ/h',S.f0,'Hz'],['Max KE of photoelectrons',S.Emax,'eV'],['Stopping potential V_s',S.Vs,'V'],['Max electron speed',Math.sqrt(2*S.Emax*K.e/K.me),'m s⁻¹'],['de Broglie λ of electron at chosen speed',S.lamE,'m']];},
+  {name:'de Broglie λ – v',draw(p,S){p.axes({x:[0,1e8],y:[0,K.h/(S.mdb*1e7)*1.2],xl:'speed v / m s⁻¹',yl:'de Broglie wavelength λ / m'});p.fn(v=>K.h/(S.mdb*v),C.purple,2.5,1e6,1e8);p.pt(S.ve,S.lamE,C.purple);}}],
+ readouts(S){return[['Photon energy hf',S.hf,'eV'],['Photon energy hf',S.hf*K.e,'J'],['Wavelength c/f',K.c/S.f,'m'],['Work function φ',S.ph,'eV'],['Threshold frequency f₀ = φ/h',S.f0,'Hz'],['Max KE of photoelectrons',S.Emax,'eV'],['Stopping potential V_s',S.Vs,'V'],['Max electron speed',Math.sqrt(2*S.Emax*K.e/K.me),'m s⁻¹'],['de Broglie λ of chosen particle',S.lamE,'m']];},
  eqs:['E = hf = hc/λ','hf = φ + ½mv<sub>max</sub>²','eV<sub>s</sub> = E<sub>max</sub>','λ = h/p = h/mv'],
  notes(S){return `<p>${S.emit?'Above the threshold frequency electrons are emitted <b>immediately</b>, however dim the light.':'Below the threshold frequency no electrons are emitted <b>however intense</b> the light — one photon cannot give enough energy.'} Intensity controls the <b>number</b> of photons and so the current, not the maximum energy.</p><p>As the reverse p.d. rises, slower electrons are turned back first; the current falls to zero at the stopping potential.</p>`;}
 });

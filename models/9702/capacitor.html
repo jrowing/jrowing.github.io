@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -199,7 +199,7 @@ SIM({title:'Capacitors: charging, discharging and energy',topic:'Capacitance',
   {label:'Switch at X charges C from 120 V, then Y (J18/41 Q7)',q:['June_2018_P4_41_Q7','June_2018_P4_43_Q7'],set:{E:120,C1:10,R:500000,C2:0,sw:'X'}},
   {label:'Two-way switch, sensitive ammeter (J21/43 Q7)',q:'June_2021_P4_43_Q7',set:{E:9,C1:47,R:100000,sw:'X'}},
   {label:'Energy from C to R between t₁ and t₂ (M19/42 Q6)',q:'March_2019_P4_42_Q6',set:{E:12,C1:200,R:30000,sw:'Y'}},
-  {label:'Q against V for a capacitor (M22/42 Q5)',q:'March_2022_P4_42_Q5',set:{E:9,C1:180,R:10000}},
+  {label:'Capacitor from Q–V graph, 8.0 V supply, R = 25 kΩ and S = 220 kΩ (M22/42 Q5)',q:'March_2022_P4_42_Q5',set:{E:8,C1:15,R:220000,C2:0}},
   {label:'C₁ and C₂ in parallel: show C = C₁ + C₂ (J22/42 Q5)',q:'June_2022_P4_42_Q5',set:{C1:100,C2:220,how:'par',E:12}},
   {label:'Three capacitors in series (J19/41 Q6)',q:['June_2019_P4_41_Q6','June_2019_P4_43_Q6'],set:{C1:3,C2:6,how:'ser',E:12}},
   {label:'Capacitors combined to make 9.0 μF (J18/42 Q6)',q:'June_2018_P4_42_Q6',set:{C1:6,C2:3,how:'par',E:9}},

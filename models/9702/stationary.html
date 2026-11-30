@@ -65,7 +65,7 @@ table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mu
 @media(min-width:620px){.embed .grid{grid-template-columns:minmax(0,1fr) 290px}}
 </style></head>
 <body><div class="wrap" id="app"></div>
-<script>window.QUESTIONS=[{"id": "June_2018_P2_22_Q4", "label": "June 2018 · 9702/22 · Q4", "snip": "A loudspeaker producing sound of constant frequency is placed near the open end of a pipe.", "pdf": "questions/June_2018_P2_22_Q4.pdf"}, {"id": "November_2018_P2_23_Q4", "label": "November 2018 · 9702/23 · Q4", "snip": "On.", "pdf": "questions/November_2018_P2_23_Q4.pdf"}, {"id": "June_2019_P2_23_Q5", "label": "June 2019 · 9702/23 · Q5", "snip": "A vertical tube of length 0.60 m is open at both ends.", "pdf": "questions/June_2019_P2_23_Q5.pdf"}, {"id": "March_2021_P2_22_Q4", "label": "March 2021 · 9702/22 · Q4", "snip": "A transmitter produces microwaves that travel in air towards a metal plate.", "pdf": "questions/March_2021_P2_22_Q4.pdf"}, {"id": "November_2021_P2_22_Q5", "label": "November 2021 · 9702/22 · Q5", "snip": "The axis of the tube is kept vertical as the tube is slowly raised out of the water.", "pdf": "questions/November_2021_P2_22_Q5.pdf"}];</script>
+<script>window.QUESTIONS=[{"id": "June_2018_P2_22_Q4", "label": "June 2018 · 9702/22 · Q4", "snip": "A loudspeaker producing sound of constant frequency is placed near the open end of a pipe.", "pdf": "questions/June_2018_P2_22_Q4.pdf"}, {"id": "November_2018_P2_22_Q4", "label": "November 2018 · 9702/22 · Q4", "snip": "The variation of A2 with distance x along the wave is shown.", "pdf": "questions/November_2018_P2_22_Q4.pdf"}, {"id": "November_2018_P2_23_Q4", "label": "November 2018 · 9702/23 · Q4", "snip": "On.", "pdf": "questions/November_2018_P2_23_Q4.pdf"}, {"id": "June_2019_P2_23_Q5", "label": "June 2019 · 9702/23 · Q5", "snip": "A vertical tube of length 0.60 m is open at both ends.", "pdf": "questions/June_2019_P2_23_Q5.pdf"}, {"id": "March_2021_P2_22_Q4", "label": "March 2021 · 9702/22 · Q4", "snip": "A transmitter produces microwaves that travel in air towards a metal plate.", "pdf": "questions/March_2021_P2_22_Q4.pdf"}, {"id": "November_2021_P2_22_Q5", "label": "November 2021 · 9702/22 · Q5", "snip": "The axis of the tube is kept vertical as the tube is slowly raised out of the water.", "pdf": "questions/November_2021_P2_22_Q5.pdf"}];</script>
 <script>/* 9702 model bank — shared simulation kit */
 const K={e:1.602e-19,me:9.109e-31,mp:1.673e-27,u:1.661e-27,h:6.626e-34,c:2.998e8,G:6.674e-11,k:8.988e9,eps0:8.854e-12,mu0:4*Math.PI*1e-7,g:9.81,NA:6.022e23,kB:1.381e-23,R:8.31};
 const C={ink:'#f1e8db',mute:'#b3a693',dim:'#7f7464',line:'#3a332a',grid:'#2c2720',acc:'#f0a640',blue:'#6db3f2',green:'#7ccf8a',red:'#ef6f5e',purple:'#c79bf2',teal:'#5fd0c4',pink:'#f28bb6',bg:'#1c1914',panel:'#221e18'};
@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -201,7 +201,8 @@ SIM({title:'Stationary waves: strings, tubes and microwaves',topic:'Superpositio
   {label:'Vertical tube 0.60 m open at both ends (J19/23 Q5)',q:'June_2019_P2_23_Q5',set:{sys:'open',L:.6,v:330,f:550}},
   {label:'Tube raised slowly out of water (N21/22 Q5)',q:'November_2021_P2_22_Q5',set:{sys:'closed',L:.2,v:340,f:425}},
   {label:'String between fixed points X and Y (N18/23 Q4)',q:'November_2018_P2_23_Q4',set:{sys:'string',L:1.2,v:48,f:60}},
-  {label:'Microwaves reflected from a metal plate (M21/22 Q4)',q:'March_2021_P2_22_Q4',set:{sys:'micro',L:.12,v:3e8,f:1e10}}],
+  {label:'Stationary sound wave: A² against distance (N18/22 Q4)',q:'November_2018_P2_22_Q4',set:{sys:'open',L:.6,v:340,f:850}},
+  {label:'Microwaves of wavelength 0.040 m reflected from a plate (M21/22 Q4)',q:'March_2021_P2_22_Q4',set:{sys:'micro',L:0.1,v:3e8,f:7500000000.0}}],
  setup(S){S.lam=S.v/S.f;const L=S.L,l=S.lam;let n;if(S.sys==='string'||S.sys==='open'){n=2*L/l;}else if(S.sys==='closed'){n=4*L/l;}else n=2*L/l;S.n=n;S.res=S.sys==='micro'?true:Math.abs(n-Math.round(n))<.04&&(S.sys!=='closed'||Math.round(n)%2===1);
   S.harm=S.sys==='closed'?[1,3,5,7].map(k=>k*S.v/(4*L)):[1,2,3,4].map(k=>k*S.v/(2*L));},
  draw(g,S){g.clear();const W=g.W,H=g.H,x0=70,x1=W-70,cy=H/2;const len=x1-x0,k=2*Math.PI/S.lam,w=2*Math.PI;const amp=S.res?70:22;

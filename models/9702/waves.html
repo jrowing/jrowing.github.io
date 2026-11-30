@@ -65,7 +65,7 @@ table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mu
 @media(min-width:620px){.embed .grid{grid-template-columns:minmax(0,1fr) 290px}}
 </style></head>
 <body><div class="wrap" id="app"></div>
-<script>window.QUESTIONS=[{"id": "March_2018_P2_22_Q4", "label": "March 2018 · 9702/22 · Q4", "snip": "Fig. 4.1 shows the trace on the screen of the c.r.o. 1 cm 1 cm Fig. 4.1 In air, the sound wave has a speed of 330 m s–1 and a wavelength of 0.18 m.", "pdf": "questions/March_2018_P2_22_Q4.pdf"}, {"id": "November_2018_P2_22_Q4", "label": "November 2018 · 9702/22 · Q4", "snip": "The variation of A2 with distance x along the wave is shown.", "pdf": "questions/November_2018_P2_22_Q4.pdf"}, {"id": "November_2019_P2_22_Q5", "label": "November 2019 · 9702/22 · Q5", "snip": "The screen of the CRO is shown.", "pdf": "questions/November_2019_P2_22_Q5.pdf"}, {"id": "June_2020_P2_22_Q4", "label": "June 2020 · 9702/22 · Q4", "snip": "Fig. 4.1 shows part of the string at one instant.", "pdf": "questions/June_2020_P2_22_Q4.pdf"}, {"id": "June_2022_P2_23_Q5", "label": "June 2022 · 9702/23 · Q5", "snip": "The magnifying glass directs the light to an area A of radius r.", "pdf": "questions/June_2022_P2_23_Q5.pdf"}];</script>
+<script>window.QUESTIONS=[{"id": "March_2018_P2_22_Q4", "label": "March 2018 · 9702/22 · Q4", "snip": "Fig. 4.1 shows the trace on the screen of the c.r.o. 1 cm 1 cm Fig. 4.1 In air, the sound wave has a speed of 330 m s–1 and a wavelength of 0.18 m.", "pdf": "questions/March_2018_P2_22_Q4.pdf"}, {"id": "November_2019_P2_22_Q5", "label": "November 2019 · 9702/22 · Q5", "snip": "The screen of the CRO is shown.", "pdf": "questions/November_2019_P2_22_Q5.pdf"}, {"id": "June_2020_P2_22_Q4", "label": "June 2020 · 9702/22 · Q4", "snip": "Fig. 4.1 shows part of the string at one instant.", "pdf": "questions/June_2020_P2_22_Q4.pdf"}, {"id": "June_2022_P2_23_Q5", "label": "June 2022 · 9702/23 · Q5", "snip": "The magnifying glass directs the light to an area A of radius r.", "pdf": "questions/June_2022_P2_23_Q5.pdf"}];</script>
 <script>/* 9702 model bank — shared simulation kit */
 const K={e:1.602e-19,me:9.109e-31,mp:1.673e-27,u:1.661e-27,h:6.626e-34,c:2.998e8,G:6.674e-11,k:8.988e9,eps0:8.854e-12,mu0:4*Math.PI*1e-7,g:9.81,NA:6.022e23,kB:1.381e-23,R:8.31};
 const C={ink:'#f1e8db',mute:'#b3a693',dim:'#7f7464',line:'#3a332a',grid:'#2c2720',acc:'#f0a640',blue:'#6db3f2',green:'#7ccf8a',red:'#ef6f5e',purple:'#c79bf2',teal:'#5fd0c4',pink:'#f28bb6',bg:'#1c1914',panel:'#221e18'};
@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -200,7 +200,6 @@ SIM({title:'Progressive waves and the CRO',topic:'Waves',
   {label:'Points P, Q, R on a string (J20/22 Q4)',q:'June_2020_P2_22_Q4',set:{type:'t',A:1.5,f:.5,v:.96}},
   {label:'Sound on a CRO screen, time-base 2.5 ms cm⁻¹ (N19/22 Q5)',q:'November_2019_P2_22_Q5',set:{fs:100,tb:2.5,yg:1}},
   {label:'CRO trace of a sound wave (M18/22 Q4)',q:'March_2018_P2_22_Q4',set:{fs:500,tb:.5,yg:1}},
-  {label:'Intensity A² against distance (N18/22 Q4)',q:'November_2018_P2_22_Q4',set:{A:2,f:.5,v:1.2}},
   {label:'Light focused by a magnifying glass: intensity (J22/23 Q5)',q:'June_2022_P2_23_Q5',set:{A:3,f:.5,v:1.2}},
   {label:'Longitudinal wave: compressions and rarefactions',set:{type:'l',A:3,f:.6,v:1.5}}],
  graphsT:0,

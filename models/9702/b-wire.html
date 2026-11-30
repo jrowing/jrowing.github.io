@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -197,12 +197,12 @@ SIM({title:'Force on a current-carrying conductor',topic:'Magnetic fields',
   {k:'B',label:'Flux density B',min:0,max:500,step:.5,val:60,unit:'mT'},{k:'I',label:'Current I',min:-10,max:10,step:.01,val:2.7,unit:'A'},{k:'L',label:'Length of wire in field',min:.01,max:.5,step:.001,val:.056,unit:'m'},{k:'th',label:'Angle θ between wire and field',min:0,max:90,step:1,val:90,unit:'°'},
   {k:'I2',label:'Current in second wire',min:-20,max:20,step:.1,val:6,unit:'A'},{k:'d',label:'Separation of wires',min:.005,max:.2,step:.001,val:.04,unit:'m'},{k:'arm',label:'Distance of rider from pivot',min:.01,max:.3,step:.001,val:.088,unit:'m'}],
  presets:[
-  {label:'Rigid copper wire between two magnets, 8.5 cm (J18/41 Q9)',q:['June_2018_P4_41_Q9','June_2018_P4_43_Q9'],set:{mode:'bal',B:50,I:3,L:.085}},
-  {label:'Wire PQLM between poles, 5.6 cm (J20/41 Q8)',q:['June_2020_P4_41_Q8','June_2020_P4_43_Q8'],set:{mode:'bal',B:80,I:4,L:.056}},
+  {label:'Wire at angle θ between poles 8.5 cm wide, 3.7 mT (J18/41 Q9)',q:['June_2018_P4_41_Q9','June_2018_P4_43_Q9'],set:{mode:'angle',B:3.7,I:3,L:0.085,th:50}},
+  {label:'Wire PQLM balanced on a pivot between magnet poles, 5.6 cm (J20/41 Q8)',q:['June_2020_P4_41_Q8','June_2020_P4_43_Q8'],set:{mode:'pivot',B:80,I:4,L:0.056,arm:0.08}},
   {label:'Wire on a balance pan in a horseshoe magnet (M19/42 Q8, M20/42 Q8)',q:['March_2019_P4_42_Q8','March_2020_P4_42_Q8'],set:{mode:'bal',B:40,I:5,L:.05}},
   {label:'Force F against angle θ (M18/42 Q3)',set:{mode:'angle',B:60,I:2,L:.1,th:40}},
   {label:'Stiff wire on a pivot, 45 mg rider at 8.8 cm (N18/42 Q8)',q:'November_2018_P4_42_Q8',set:{mode:'pivot',B:2.2,I:2.7,L:.075,arm:.088}},
-  {label:'Frame hung from a newton meter, field at 50° (N21/41 Q8)',q:['November_2021_P4_41_Q8','November_2021_P4_43_Q8'],set:{mode:'angle',B:80,I:3.5,L:.06,th:50}},
+  {label:'Frame 8.0 cm × 6.0 cm on a newton meter, 5.0 A, field at 50° (N21/41 Q8)',q:['November_2021_P4_41_Q8','November_2021_P4_43_Q8'],set:{mode:'angle',B:80,I:5,L:0.06,th:50}},
   {label:'Parallel wires P and Q, currents I and 2I (N21/42 Q8)',q:'November_2021_P4_42_Q8',set:{mode:'par',I:3,I2:6,d:.04,L:.5}},
   {label:'Parallel wires P and Q, field pattern (M21/42 Q8)',q:'March_2021_P4_42_Q8',set:{mode:'par',I:5,I2:5,d:.03,L:.5}},
   {label:'Loosely coiled spring carrying current (J21/42 Q9)',q:'June_2021_P4_42_Q9',set:{mode:'par',I:2,I2:2,d:.005,L:.1}},

@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -196,25 +196,25 @@ SIM({title:'Charged particles in a uniform electric field',topic:'Electric field
  intro:'Between parallel plates the field is uniform: <i>E</i> = <i>V</i>/<i>d</i>, so a charge feels a constant force <i>qE</i>. A particle entering at right angles follows a parabola (like a projectile); a small drop can be held still when <i>qE</i> balances its weight.',
  params:[{k:'pt',label:'Particle',options:Object.keys(PART).map(k=>[k,PART[k][0]]),val:'e'},{k:'q',label:'Charge (oil drop / dust)',min:-1e-15,max:1e-15,step:1e-19,val:-4.8e-19,unit:'C'},{k:'m',label:'Mass (oil drop / dust)',min:1e-16,max:1e-6,val:2.6e-15,unit:'kg',log:true},
   {k:'V',label:'p.d. between plates',min:0,max:5000,step:1,val:400,unit:'V'},{k:'d',label:'Plate separation d',min:.001,max:.2,step:.0005,val:.02,unit:'m'},{k:'Lp',label:'Plate length',min:.01,max:2,step:.005,val:.08,unit:'m'},
-  {k:'u',label:'Entry speed (along plates)',min:0,max:5e7,val:2e7,unit:'m s⁻¹'},{k:'orient',label:'Plates',options:[['h','Horizontal (field vertical)'],['v','Vertical (field horizontal), particle falls between them']],val:'h'}],
+  {k:'u',label:'Entry speed (along plates)',min:0,max:5e7,val:2e7,unit:'m s⁻¹'},{k:'orient',label:'Plates',options:[['h','Horizontal (field vertical)'],['v','Vertical (field horizontal), particle falls between them']],val:'h'},{k:'dir',label:'Particle enters',options:[['across','across the field (between the plates)'],['along','along the field (through a hole in the lower plate)']],val:'across'}],
  toggles:[{k:'grav',label:'Include weight mg'},{k:'eqp',label:'Show equipotentials',val:true}],
  presets:[
-  {label:'β⁻ particle enters a field at right angles (J18/21 Q7)',q:'June_2018_P2_21_Q7',set:{pt:'b',V:400,d:.02,Lp:.08,u:2e7,orient:'h',grav:false}},
-  {label:'Charged oil drop held between plates (J19/21 Q4)',q:'June_2019_P2_21_Q4',set:{pt:'drop',q:-4.8e-19,m:2.6e-15,V:800,d:.016,u:0,orient:'h',grav:true}},
-  {label:'Oil drop with 1340 V across the plates (N21/22 Q2)',q:'November_2021_P2_22_Q2',set:{pt:'drop',q:-3.2e-19,m:4.4e-15,V:1340,d:.016,u:0,orient:'h',grav:true}},
+  {label:'β⁻ particle with 460 eV enters a field at right angles (J18/21 Q7)',q:'June_2018_P2_21_Q7',set:{pt:'b',V:400,d:.02,Lp:.08,u:12700000.0,orient:'h',grav:false}},
+  {label:'Oil drop, radius 1.2 × 10⁻⁶ m, mass 6.8 × 10⁻¹⁵ kg (J19/21 Q4)',q:'June_2019_P2_21_Q4',set:{pt:'drop',q:-1.6e-19,m:6.8e-15,V:6900,d:0.016,u:0,orient:'h',grav:true}},
+  {label:'Oil drop of weight 4.6 × 10⁻¹⁴ N, plates 1.4 cm apart, 1340 V (N21/22 Q2)',q:'November_2021_P2_22_Q2',set:{pt:'drop',q:-4.8e-19,m:4.69e-15,V:1340,d:0.014,u:0,orient:'h',grav:true}},
   {label:'Sand particle between vertical plates, 900 V (J19/23 Q4)',q:'June_2019_P2_23_Q4',set:{pt:'drop',q:1.2e-13,m:1.1e-9,V:900,d:.12,Lp:2,u:0,orient:'v',grav:true}},
-  {label:'Bead falls through a horizontal field to B (N19/21 Q2)',q:'November_2019_P2_21_Q2',set:{pt:'drop',q:5e-12,m:4e-6,V:4000,d:.15,Lp:.6,u:0,orient:'v',grav:true}},
-  {label:'Plates 2.0 cm apart, +180 V (J20/21 Q6)',q:'June_2020_P2_21_Q6',set:{pt:'e',V:180,d:.02,u:1.2e7,Lp:.06}},
-  {label:'Plates 6.0 mm apart (J20/23 Q7)',q:'June_2020_P2_23_Q7',set:{pt:'e',V:300,d:.006,u:2e7,Lp:.03}},
+  {label:'Bead, weight 5.4 × 10⁻⁵ N, charge −3.7 × 10⁻⁹ C, falls A to B (N19/21 Q2)',q:'November_2019_P2_21_Q2',set:{pt:'drop',q:-3.7e-09,m:5.5e-06,V:4000,d:.15,Lp:.6,u:0,orient:'v',grav:true}},
+  {label:'Plates 2.0 cm apart at +180 V and −120 V (J20/21 Q6)',q:'June_2020_P2_21_Q6',set:{pt:'e',V:300,d:.02,u:1.2e7,Lp:.06}},
+  {label:'Plates 6.0 mm apart, −450 V, β⁻ particle (J20/23 Q7)',q:'June_2020_P2_23_Q7',set:{pt:'b',V:450,d:0.006,u:2e7,Lp:.03}},
   {label:'1.2 kV between horizontal plates (N19/23 Q3)',q:'November_2019_P2_23_Q3',set:{pt:'p',V:1200,d:.025,u:1e6,Lp:.1}},
   {label:'Ion of charge +3e, field 5.0 × 10⁴ V m⁻¹ (M19/22 Q4)',q:'March_2019_P2_22_Q4',set:{pt:'ion3',V:3600,d:.072,u:5e4,Lp:.1}},
-  {label:'α-particle enters a uniform field at A (N21/23 Q4)',q:'November_2021_P2_23_Q4',set:{pt:'a',V:5000,d:.04,u:4.1e6,Lp:.1}},
+  {label:'α-particle at 4.1 × 10⁶ m s⁻¹ brought to rest by a field along its path (N21/23 Q4)',q:'November_2021_P2_23_Q4',set:{pt:'a',V:300000.0,d:0.05,u:4100000.0,Lp:.1,dir:'along',orient:'h'}},
   {label:'Helium nucleus between plates 1.2 cm apart, −75 V (N18/41 Q6)',q:['November_2018_P4_41_Q6','November_2018_P4_43_Q6'],set:{pt:'he',V:75,d:.012,u:2e5,Lp:.03}},
   {label:'Potential between plates A and B (J19/42 Q6)',q:'June_2019_P4_42_Q6',set:{pt:'e',V:500,d:.05,u:0,Lp:.1}},
-  {label:'Charged sphere in an upward field (J22/43 Q2)',q:'June_2022_P4_43_Q2',set:{pt:'drop',q:2e-9,m:1e-3,V:2000,d:.2,u:0,grav:true}}],
+  {label:'Sphere of 1.6 × 10⁻¹⁰ kg, charge +0.27 nC, in an upward field (J22/43 Q2)',q:'June_2022_P4_43_Q2',set:{pt:'drop',q:2.7e-10,m:1.6e-10,V:1.162,d:0.2,u:0,grav:true}}],
  setup(S){const p=PART[S.pt];S.qq=S.pt==='drop'?S.q:p[1];S.mm=S.pt==='drop'?S.m:p[2];S.E=S.V/S.d;S.F=S.qq*S.E;S.a=S.F/S.mm;
   // integrate: x along plates, y across (towards + plate is +y for horizontal: top plate +)
-  const g=S.grav?K.g:0;const P=[];let x=0,y=S.d/2,vx=S.u,vy=0;const ax=S.orient==='v'?g:0;const ay=S.orient==='h'?(S.qq*S.E/S.mm*(-1))-g:(-S.qq*S.E/S.mm);
+  const g=S.grav?K.g:0;const P=[];const al=S.dir==='along';let x=al?S.Lp/2:0,y=al?1e-9:S.d/2,vx=al?0:S.u,vy=al?S.u:0;const ax=S.orient==='v'?g:0;const ay=S.orient==='h'?(S.qq*S.E/S.mm*(-1))-g:(-S.qq*S.E/S.mm);
   // field points from + plate (y=d) to − plate (y=0) i.e. −y. force on q: −qE ŷ
   const scale=Math.max(S.Lp/Math.max(S.u,1e-9),Math.sqrt(2*S.d/Math.max(Math.abs(ay),1e-12)),S.orient==='v'?Math.sqrt(2*S.Lp/Math.max(g,1e-9)):0);let dt=Math.min(scale,10)/2000,t=0;
   for(let i=0;i<4000;i++){P.push([t,x,y]);vx+=(S.orient==='v'?g:0)*dt;vy+=ay*dt;x+=vx*dt;y+=vy*dt;t+=dt;if(y<=0||y>=S.d||x>=S.Lp||x<0)break;}

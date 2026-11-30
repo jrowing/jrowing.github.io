@@ -137,7 +137,7 @@ function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Obje
 function SIM(cfg){
   const URLP=new URLSearchParams(location.search),EMBED=URLP.get('embed')==='1';if(EMBED)document.documentElement.classList.add('embed');
   const S={t:0,running:cfg.autoplay!==false,speed:1};const Q=window.QUESTIONS||[];
-  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);
+  const defaults={};(cfg.params||[]).forEach(p=>defaults[p.k]=p.val);(cfg.toggles||[]).forEach(p=>defaults[p.k]=!!p.val);Object.assign(defaults,cfg.extra||{});
   Object.assign(S,defaults);
   const root=document.getElementById('app');
   root.append(el('div',{class:'crumbs',html:`<a href="/resources/9702-model-bank.html">← 9702 model bank</a>`}),el('div',{class:'kicker'},`9702 · ${cfg.topic}`),el('h1',{},cfg.title),el('p',{class:'obj',html:cfg.intro||''}));
@@ -198,15 +198,15 @@ SIM({title:'Electromagnetic induction: flux linkage and Faraday’s law',topic:'
   {k:'T1',label:'Time for B to change',min:.01,max:5,step:.01,val:.2,unit:'s'},{k:'f',label:'Frequency (alternating / rotating)',min:.1,max:100,step:.1,val:2,unit:'Hz'},{k:'Rl',label:'Load resistance (0 = open circuit)',min:0,max:1000,step:1,val:0,unit:'Ω'},{k:'sq',label:'Coil shape',options:[['c','circular'],['s','square']],val:'c'}],
  presets:[
   {label:'Coil 3.6 cm diameter, 350 turns, B–t graph (J20/41 Q9)',q:['June_2020_P4_41_Q9','June_2020_P4_43_Q9'],set:{how:'tri',N:350,d:.036,B:4,T1:.2,sq:'c'}},
-  {label:'Coil in a field of 7.5 mT; average e.m.f. 3.6 mV (J18/42 Q9)',q:'June_2018_P4_42_Q9',set:{how:'ramp',N:150,d:.025,sq:'s',B:7.5,T1:.13}},
-  {label:'Square coil 12 cm, flux linkage at 0.60 s (J22/43 Q6)',q:'June_2022_P4_43_Q6',set:{how:'tri',N:200,d:.12,sq:'s',B:6,T1:.4}},
-  {label:'Small solenoid inside a larger one (M22/42 Q6)',q:'March_2022_P4_42_Q6',set:{how:'ramp',N:600,d:.045,sq:'c',B:5,T1:.5}},
+  {label:'Coil of 160 turns, diameter 2.4 cm, in 7.5 mT (J18/42 Q9)',q:'June_2018_P4_42_Q9',set:{how:'ramp',N:160,d:0.024,sq:'c',B:7.5,T1:.13}},
+  {label:'Square coil, 12 cm side, 8 turns (J22/43 Q6)',q:'June_2022_P4_43_Q6',set:{how:'tri',N:8,d:.12,sq:'s',B:6,T1:.4}},
+  {label:'Small solenoid inside a larger one (M22/42 Q6)',q:'March_2022_P4_42_Q6',set:{how:'ramp',N:300,d:.045,sq:'c',B:5,T1:.5}},
   {label:'Solenoid of 540 turns, 6.0 cm diameter (M21/42 Q9)',q:'March_2021_P4_42_Q9',set:{how:'ramp',N:540,d:.06,B:20,T1:.3}},
   {label:'Two coils on an iron bar, B–t graph (J22/42 Q7)',q:'June_2022_P4_42_Q7',set:{how:'tri',N:400,d:.02,B:80,T1:.02}},
   {label:'Small coil near a solenoid, switch closed (J19/41 Q8)',q:['June_2019_P4_41_Q8','June_2019_P4_43_Q8'],set:{how:'ramp',N:100,d:.02,B:10,T1:.05}},
-  {label:'Coil C on a solenoid: d.c. then a.c. (M18/42 Q10, Specimen 04 Q7)',q:['March_2018_P4_42_Q10','Paper_4ː_PL_04_Q7'],set:{how:'sin',N:200,d:.04,B:15,f:50}},
+  {label:'Coil C of 96 turns on a solenoid: d.c. then a.c. (M18/42 Q10, Specimen 04 Q7)',q:['March_2018_P4_42_Q10','Paper_4ː_PL_04_Q7'],set:{how:'sin',N:96,d:.04,B:15,f:50}},
   {label:'Solenoid with coil C, current changes t₁ to t₇ (N19/42 Q11)',q:'November_2019_P4_42_Q11',set:{how:'tri',N:63,d:.036,B:30,T1:.1}},
-  {label:'Hall probe and coil on a solenoid core (N18/41 Q9, N18/42 Q9)',q:['November_2018_P4_41_Q9','November_2018_P4_43_Q9','November_2018_P4_42_Q9'],set:{how:'tri',N:80,d:.03,B:60,T1:.2}},
+  {label:'Coil C of 120 turns on a soft-iron core with a Hall probe (N18/41 Q9, N18/42 Q9)',q:['November_2018_P4_41_Q9','November_2018_P4_43_Q9','November_2018_P4_42_Q9'],set:{how:'tri',N:120,d:.03,B:60,T1:.2}},
   {label:'Coil wound on a ferrous core with a battery (J18/41 Q10)',q:['June_2018_P4_41_Q10','June_2018_P4_43_Q10'],set:{how:'ramp',N:300,d:.02,B:40,T1:.05}},
   {label:'Rotating coil — sketch the e.m.f. (N21/41 Q9)',q:['November_2021_P4_41_Q9','November_2021_P4_43_Q9'],set:{how:'rot',N:120,d:.08,sq:'s',B:50,f:50}},
   {label:'Magnet on a spring oscillating in a coil (Specimen 04 Q3)',q:'Paper_4ː_PL_04_Q3',set:{how:'mag',N:300,d:.04,B:40,f:1.2,Rl:50}},
