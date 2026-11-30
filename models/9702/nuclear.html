@@ -64,10 +64,12 @@ table.ro td:nth-child(3){padding-left:6px;font-family:var(--mono);color:var(--mu
 .embed .obj{font-size:13px;margin-bottom:12px}
 @media(min-width:620px){.embed .grid{grid-template-columns:minmax(0,1fr) 290px}}
 .ctl .more,button.more{display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--acc);font-size:12px;cursor:pointer;text-decoration:underline}
+.single .qcard,.single .trycard{display:none}
 </style></head>
 <body><div class="wrap" id="app"></div>
 <script>window.QUESTIONS=[{"id": "June_2018_P2_23_Q7", "label": "June 2018 · 9702/23 · Q7", "snip": "A graph of nucleon number A against proton number Z is shown.", "pdf": "questions/June_2018_P2_23_Q7.pdf"}, {"id": "November_2018_P4_42_Q12", "label": "November 2018 · 9702/42 · Q12", "snip": "(ii) Data for the binding energy per nucleon EB of some nuclei are given.", "pdf": "questions/November_2018_P4_42_Q12.pdf"}, {"id": "June_2019_P4_41_Q12", "label": "June 2019 · 9702/41 · Q12", "snip": "Data for nuclear masses are given.", "pdf": "questions/June_2019_P4_41_Q12.pdf"}, {"id": "June_2019_P4_42_Q12", "label": "June 2019 · 9702/42 · Q12", "snip": "Some masses are shown.", "pdf": "questions/June_2019_P4_42_Q12.pdf"}, {"id": "June_2019_P4_43_Q12", "label": "June 2019 · 9702/43 · Q12", "snip": "Data for nuclear masses are given.", "pdf": "questions/June_2019_P4_43_Q12.pdf"}, {"id": "November_2019_P4_41_Q12", "label": "November 2019 · 9702/41 · Q12", "snip": "One possible nuclear reaction that takes place is 23 5 U + 1 n 9 5 Mo + 139 La + 21 n + 7 0e.", "pdf": "questions/November_2019_P4_41_Q12.pdf"}, {"id": "November_2019_P4_42_Q9", "label": "November 2019 · 9702/42 · Q9", "snip": "In an α-particle scattering experiment, α-particles are directed towards a thin film of gold.", "pdf": "questions/November_2019_P4_42_Q9.pdf"}, {"id": "November_2019_P4_43_Q12", "label": "November 2019 · 9702/43 · Q12", "snip": "One possible nuclear reaction that takes place is 23 5 U + 1 n 9 5 Mo + 139 La + 21 n + 7 0e.", "pdf": "questions/November_2019_P4_43_Q12.pdf"}, {"id": "November_2021_P2_22_Q7", "label": "November 2021 · 9702/22 · Q7", "snip": "A stationary nucleus P of mass 243 u decays by emitting an α-particle of mass 4 u to form a different nucleus Q.", "pdf": "questions/November_2021_P2_22_Q7.pdf"}, {"id": "June_2022_P4_43_Q8", "label": "June 2022 · 9702/43 · Q8", "snip": "(ii) On.", "pdf": "questions/June_2022_P4_43_Q8.pdf"}];</script>
 <script>window.SHOW={"0": ["Z", "A"], "1": ["Z", "A"], "2": ["Z", "A", "mass"], "3": ["Z", "A", "mass"], "4": ["Z", "A", "mass"], "5": ["Z", "A", "mass"], "6": ["Z", "A", "mass"], "7": ["Z", "A", "mass"]};</script>
+<script>window.QSPECS={"0": {"c": ["Z", "A"], "g": [], "r": ["Neutrons N = A − Z", "Daughter Z, A"], "e": [0, 2]}, "1": {"c": ["Z", "A"], "g": [], "r": ["Neutrons N = A − Z", "Daughter Z, A"], "e": [0, 1]}, "2": {"c": ["Z", "A", "mass"], "g": [], "r": ["Neutrons N = A − Z", "Daughter Z, A", "Mass of separate nucleons", "Mass defect", "Binding energy (931.5 MeV per u)", "Binding energy"], "e": [0, 2, 3]}, "3": {"c": ["Z", "A", "mass"], "g": [], "r": ["Neutrons N = A − Z", "Mass of separate nucleons", "Mass defect", "Binding energy (931.5 MeV per u)", "Binding energy", "Binding energy per nucleon"], "e": [2, 3]}, "4": {"c": ["Z", "A", "mass"], "g": ["binding energy per nucleon – A"], "r": ["Mass defect", "Binding energy", "Binding energy per nucleon"], "e": [2, 3]}, "5": {"c": ["Z", "A", "mass"], "g": ["binding energy per nucleon – A"], "r": ["Mass defect", "Binding energy", "Binding energy per nucleon"], "e": [2, 3]}, "6": {"c": ["Z", "A", "mass"], "g": ["binding energy per nucleon – A"], "r": ["Mass defect", "Binding energy", "Binding energy per nucleon"], "e": [2, 3]}, "7": {"c": ["Z", "A"], "g": ["α-scattering (closest approach)"], "r": ["Neutrons N = A − Z", "Nuclear radius ≈ 1.2 × 10⁻¹⁵ A^⅓"], "e": []}};</script>
 <script>/* 9702 model bank — shared simulation kit */
 const K={e:1.602e-19,me:9.109e-31,mp:1.673e-27,u:1.661e-27,h:6.626e-34,c:2.998e8,G:6.674e-11,k:8.988e9,eps0:8.854e-12,mu0:4*Math.PI*1e-7,g:9.81,NA:6.022e23,kB:1.381e-23,R:8.31};
 const C={ink:'#f1e8db',mute:'#b3a693',dim:'#7f7464',line:'#3a332a',grid:'#2c2720',acc:'#f0a640',blue:'#6db3f2',green:'#7ccf8a',red:'#ef6f5e',purple:'#c79bf2',teal:'#5fd0c4',pink:'#f28bb6',bg:'#1c1914',panel:'#221e18'};
@@ -148,17 +150,17 @@ function SIM(cfg){
   const sw=cfg.scene?.w||680,sh=cfg.scene?.h||360;const scv=el('canvas');const sc=el('div',{class:'card'},el('h2',{},cfg.sceneTitle||'Set-up'),scv);main.append(sc);const g=new G(scv,sw,sh);
   if(cfg.legend)sc.append(el('div',{class:'legend',html:cfg.legend.map(l=>`<span><i style="background:${l[1]}"></i>${l[0]}</span>`).join('')}));
   // graphs
-  let p=null,gi=0;const graphs=cfg.graphs||[];graphs.forEach(gr=>gr.m=cfg);
+  let p=null,gi=0,graphCard=null,tabsEl=null,roSet=null,resetTo=null;const graphs=cfg.graphs||[];graphs.forEach(gr=>gr.m=cfg);
   if(graphs.length){const pcv=el('canvas');const tabs=el('div',{class:'tabs'});const h=el('h2',{},el('span',{},'Graph'),el('span',{class:'sp'}),tabs);
     graphs.forEach((gr,i)=>tabs.append(el('button',{class:i?'':'on',onclick:e=>{gi=i;[...tabs.children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on');draw();}},gr.name)));
-    if(graphs.length<2)tabs.style.display='none';main.append(el('div',{class:'card'},h,pcv));p=new P(pcv,cfg.graphW||680,cfg.graphH||300);}
+    if(graphs.length<2)tabs.style.display='none';tabsEl=tabs;graphCard=el('div',{class:'card'},h,pcv);main.append(graphCard);p=new P(pcv,cfg.graphW||680,cfg.graphH||300);}
   // what's happening
   const notes=el('div',{class:'notes'});main.append(el('div',{class:'card'},el('h2',{},"What's happening"),notes));
   // controls
   const ctl=el('div',{class:'card'},el('h2',{},'Controls'));side.append(ctl);
   const btns=el('div',{class:'btns'});const pb=el('button',{class:'pri',onclick:()=>{S.running=!S.running;pb.textContent=S.running?'Pause':'Play';}},S.running?'Pause':'Play');
   if(cfg.animate!==false){btns.append(pb,el('button',{onclick:()=>{restart();}},'Restart'));}
-  btns.append(el('button',{onclick:()=>{Object.assign(S,defaults);sync();applyShow(null);if(cfg._sel)cfg._sel.value='';changed();restart();}},'Reset'));ctl.append(btns);
+  btns.append(el('button',{onclick:()=>{if(resetTo!==null){loadPreset(resetTo);return;}Object.assign(S,defaults);sync();applyShow(null);if(cfg._sel)cfg._sel.value='';changed();restart();}},'Reset'));ctl.append(btns);
   if(cfg.presets?.length){const s=el('select',{onchange:e=>{if(e.target.value!=='')loadPreset(+e.target.value);}},el('option',{value:''},'Load a question set-up…'),...cfg.presets.map((pr,i)=>el('option',{value:i},pr.label)));ctl.append(el('div',{class:'ctl'},s));cfg._sel=s;}
   const inputs={},rows={};const SHOWS=(window.SHOW||{});
   (cfg.params||[]).forEach(pp=>{
@@ -175,23 +177,35 @@ function SIM(cfg){
   if(cfg.animate!==false&&cfg.speed!==false){const sp=el('select',{onchange:e=>S.speed=+e.target.value},...[[.25,'¼× speed'],[.5,'½× speed'],[1,'1× speed'],[2,'2× speed'],[4,'4× speed']].map(o=>el('option',{value:o[0]},o[1])));sp.value=1;ctl.append(el('div',{class:'ctl'},sp));}
   function sync(){for(const k in inputs)inputs[k].set(S[k]);}
   // readouts, equations
-  const ro=el('table',{class:'ro'});side.append(el('div',{class:'card'},el('h2',{},'Live calculations'),ro));
-  if(cfg.eqs){const ec=el('div',{class:'card'},el('h2',{},'Key equations'));cfg.eqs.forEach(e=>ec.append(el('div',{class:'eq',html:e})));side.append(ec);}
-  if(cfg.tryThis){side.append(el('div',{class:'card'},el('h2',{},'Try this'),el('ul',{class:'try',html:cfg.tryThis.map(t=>`<li>${t}</li>`).join('')})));}
+  const ro=el('table',{class:'ro'});const roCard=el('div',{class:'card'},el('h2',{},'Live calculations'),ro);side.append(roCard);
+  let ec=null;if(cfg.eqs){ec=el('div',{class:'card'},el('h2',{},'Key equations'));cfg.eqs.forEach(e=>ec.append(el('div',{class:'eq',html:e})));side.append(ec);}
+  if(cfg.tryThis){side.append(el('div',{class:'card trycard'},el('h2',{},'Try this'),el('ul',{class:'try',html:cfg.tryThis.map(t=>`<li>${t}</li>`).join('')})));}
   // questions
   const ql=el('div',{class:'qlist'});root.append(el('div',{class:'card qcard'},el('h2',{},`Exam questions using this set-up (${Q.length})`),ql));
   Q.forEach(q=>{const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(q.id));const a=el('div',{class:'qa'},q.pdf?el('a',{href:q.pdf,target:'_blank'},'Question PDF'):null);if(pi>=0)a.append(el('button',{onclick:()=>{loadPreset(pi);window.scrollTo({top:0,behavior:'smooth'});}},'Load in model'));ql.append(el('div',{class:'q'},el('div',{class:'ql'},q.label),el('div',{class:'qs'},q.snip),a));});
   root.append(el('div',{class:'foot',html:'Model built for the CAIE 9702 question bank. Question PDFs from Cambridge International AS &amp; A Level Physics (9702) past papers, © Cambridge University Press &amp; Assessment, reproduced for educational use.'}));
   function loadPreset(i){const pr=cfg.presets[i];Object.assign(S,defaults,pr.set);sync();applyShow(pr.show||SHOWS[i]||null);if(cfg._sel)cfg._sel.value=i;changed();restart();grid.classList.remove('flash');void grid.offsetWidth;grid.classList.add('flash');}
+  function single(sp,qid,pi){
+    document.documentElement.classList.add('single');resetTo=pi;
+    const qq=Q.find(x=>x.id===qid);const pr=cfg.presets[pi];
+    root.querySelector('.kicker').textContent=(qq?qq.label+' · ':'')+cfg.title;
+    root.querySelector('h1').textContent=pr.label.replace(/\s*\([^()]*\)\s*$/,'');
+    if(qq&&qq.pdf&&!EMBED){root.querySelector('.obj').innerHTML=`<a href="${qq.pdf}" target="_blank">Open the question (PDF)</a>`;}else root.querySelector('.obj').style.display='none';
+    if(cfg._sel)cfg._sel.parentNode.remove();
+    roSet=new Set(sp.r);if(!sp.r.length)roCard.style.display='none';
+    if(ec){ec.querySelectorAll('.eq').forEach((d,i)=>{if(!sp.e.includes(i))d.remove();});if(!sp.e.length)ec.style.display='none';}
+    if(graphCard){if(!sp.g.length)graphCard.style.display='none';else{const bs=[...tabsEl.children];bs.forEach(b=>b.style.display='none');sp.g.forEach(n=>{const b=bs.find(b=>b.textContent===n);if(b){b.style.display='';tabsEl.append(b);}});tabsEl.style.display=sp.g.length>1?'':'none';gi=graphs.findIndex(x=>x.name===sp.g[0]);bs.forEach(b=>b.classList.toggle('on',b.textContent===sp.g[0]));}}
+    loadPreset(pi);applyShow(sp.c);more.remove();
+  }
   let nt=0;
   function changed(){cfg.setup&&cfg.setup(S);notes.innerHTML=cfg.notes?cfg.notes(S):'';draw();}
   function restart(){S.t=0;cfg.reset&&cfg.reset(S);draw();}
-  function draw(){cfg.draw(g,S);if(p&&graphs[gi])graphs[gi].draw(p,S);const r=cfg.readouts?cfg.readouts(S):[];ro.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${typeof x[1]==='number'?fmt(x[1],x[3]||3):x[1]}</td><td>${x[2]||''}</td></tr>`).join('');}
+  function draw(){cfg.draw(g,S);if(p&&graphs[gi])graphs[gi].draw(p,S);const r=cfg.readouts?cfg.readouts(S):[];ro.innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${typeof x[1]==='number'?fmt(x[1],x[3]||3):x[1]}</td><td>${x[2]||''}</td></tr>`).join('');;if(roSet)[...ro.rows].forEach(tr=>{if(!roSet.has(tr.cells[0].textContent.trim()))tr.remove();});}
   let last=performance.now();
-  function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(S.running&&cfg.animate!==false){S.t+=dt*S.speed;cfg.step&&cfg.step(S,dt*S.speed);draw();if(cfg.liveNotes&&now-nt>300){nt=now;notes.innerHTML=cfg.notes(S);}}requestAnimationFrame(loop);}
+  function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(S.running&&cfg.animate!==false){S.t+=dt*S.speed;cfg.step&&cfg.step(S,dt*S.speed);draw();if(cfg.liveNotes&&now-nt>300){nt=now;notes.innerHTML=cfg.notes(S);}}requestAnimationFrame(loop);}
   sync();changed();restart();requestAnimationFrame(loop);
-  const qp=URLP.get('q');if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0){loadPreset(pi);if(EMBED&&cfg._sel)cfg._sel.parentNode.style.display='none';}}
-  applyShow(null);if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0)applyShow(cfg.presets[pi].show||SHOWS[pi]||null);}
+  const qp=URLP.get('q');if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0){const sp=(window.QSPECS||{})[pi];if(sp){single(sp,qp,pi);}else{loadPreset(pi);if(EMBED&&cfg._sel)cfg._sel.parentNode.style.display='none';}}}
+  if(!document.documentElement.classList.contains('single')){applyShow(null);if(qp){const pi=(cfg.presets||[]).findIndex(pr=>pr.q&&[].concat(pr.q).includes(qp));if(pi>=0)applyShow(cfg.presets[pi].show||SHOWS[pi]||null);}}
   window.S=S;window.__sim={cfg,loadPreset,changed,restart,draw,sync,defaults,applyShow};window.__redraw=draw;
 }
 </script>
