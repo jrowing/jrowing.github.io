@@ -6,6 +6,7 @@ category: Book
 tags: [book, demonstrations, practicals, classroom, mechanics, electricity, waves, thermal, nuclear, quarto]
 external_url: /PhysicsTeachingSourcebook/
 date: 2026-12-06
+published: false
 ---
 
 <div class="inner-page">
