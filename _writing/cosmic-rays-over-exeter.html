@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Counting cosmic rays over Exeter"
-description: "Seven weeks of cosmic ray showers over Exeter Mathematics School, what the air pressure does to them, and why a third of them weren't showers at all."
+description: "What a school cosmic ray detector in Exeter says about air pressure, chance, solar storms and very big showers. A third of what it counts isn't showers at all."
 tags: [cosmic rays, data, interesting-graphs, particle physics, statistics, a-level]
 date: 2026-12-29
 math: true
@@ -27,7 +27,7 @@ math: true
 
 <p>At the top of the atmosphere, a proton that has been wandering about the galaxy for millions of years hits a molecule of air. The debris hits more air, and so on, and a few microseconds later a shower of particles arrives in Exeter. At <a href="https://data.hisparc.nl/show/stations/13601/">Exeter Mathematics School</a>, there is a detector that counts them. It is station 13601 of <a href="https://www.hisparc.nl/">HiSPARC</a>, a network of cosmic ray detectors, many of them in schools, and every event it has recorded is free to download.</p>
 
-<p>So I downloaded some: 1 January to 17 February 2025, about 1.17 million events. I wanted to ask one simple question. Does the weather change how many cosmic rays you count?</p>
+<p>So I downloaded some: 1 January to 17 February 2025, about 1.17 million events. I wanted to ask one simple question. Does the weather change how many cosmic rays you count? Then I got carried away and asked a few more.</p>
 
 <h2>More air, fewer showers</h2>
 
@@ -95,28 +95,69 @@ math: true
 
 <p>The chance pairs only respond about half as strongly, so they were watering down the answer. Take them out and Exeter goes from −0.48% to −0.58%. The scatter left over is 27 an hour, against the 26 you'd expect from counting statistics alone, so there isn't much room for anything else to be happening.</p>
 
+<h2>Can it see a solar storm?</h2>
+
+<p>On the evening of 10 May 2024 a series of eruptions from the Sun reached Earth and set off one of the strongest geomagnetic storms in decades. Storms like that also sweep cosmic rays away for a day or two, which is called a Forbush decrease, and this was a big one: <a href="https://arxiv.org/abs/2601.08154">the neutron monitor at Oulu in Finland fell by about 11%, and muon detectors by about 5%</a>. The Exeter station ran through the whole month without missing an hour.</p>
+
+<p>The showers come from very high-energy cosmic rays, which should barely notice. The chance pairs looked more promising. If they were all ordinary muons, a 5% drop would hit both detectors at once, and the pairs should fall by nearly 10%.</p>
+
+<figure class="cr-fig" id="cr-storm">
+  <h3>Daily count compared with normal</h3>
+  <div class="cr-btns" role="group" aria-label="Which storm"><button type="button" data-k="05" aria-pressed="true">May 2024</button><button type="button" data-k="03" aria-pressed="false">March 2024</button></div>
+  <div class="cr-plot"><svg role="img" aria-label="Daily counts of showers and chance pairs around the storm, showing no clear dip"></svg><div class="cr-tip"></div></div>
+  <figcaption>Each dot is 24 hours, after allowing for air pressure, temperature, time of day and slow drift. The shaded band is where about 95% of ordinary days fall.</figcaption>
+</figure>
+
+<p>Nothing. In the 24 hours after the storm hit, showers were down 1.0 ± 0.7% and chance pairs were up 0.1 ± 2.1%, neither of which you could tell from an ordinary day. After another storm on 24 March 2024, when <a href="https://doaj.org/article/4e7ec271e68745ee8fc150e7bf5ee5f7">Oulu dropped by 15%</a> but recovered very quickly, the pairs were down 3.0 ± 2.1%. It's tempting, but about one ordinary day in nine is that low, so I'm not claiming it.</p>
+
+<p>The showers behaved as they should. An air shower array called ALPAQUITA, high in the Bolivian Andes, watched the same May storm. Its single-detector counts fell by about 4%, but when it asked for two detectors to fire together it <a href="https://arxiv.org/abs/2601.08154">saw no significant drop</a>. Exeter also needs two at once.</p>
+
+<p>The chance pairs didn't do what I expected. A 10% drop would have been obvious, so they can't simply be pairs of muons. Some of the stray signals are probably natural radioactivity or the electronics, which don't care what the Sun is doing. If you wanted to catch a storm like this at school, you'd do better to count every particle in one detector and not wait for pairs.</p>
+
+<h2>How common are big showers?</h2>
+
+<p>For each event the station also estimates how many particles went through each detector, so you can ask how often you get a big hit compared with a small one.</p>
+
+<figure class="cr-fig" id="cr-spec">
+  <h3>Shower events by average particles per detector, May 2024</h3>
+  <div class="cr-plot"><svg role="img" aria-label="Log-log plot of the number of events against particles per detector, with a straight line of gradient about minus 2.1"></svg><div class="cr-tip"></div></div>
+  <figcaption>434,000 events with both detectors firing within 50 ns. The line is fitted between 3 and 8 particles. Hollow dots are where more than half the events hit the top of the detector's range, so their sizes are underestimated.</figcaption>
+</figure>
+
+<p>On log axes the middle of it is close to a straight line, which means a power law:</p>
+
+<p>\[ \frac{\mathrm{d}N}{\mathrm{d}n} \propto n^{-2.1} \]</p>
+
+<p>There's no typical size of shower. Hits of more than 6 particles are about 2.4 times rarer than hits of more than 3, and the same rule holds all along the straight part. Earthquakes do something similar.</p>
+
+<p>Both ends bend for boring reasons. On the left, small showers often miss one of the detectors and never get recorded. On the right, the signal is too big for the electronics to measure. This is also the gradient for particles landing on one spot, not for the energies of the cosmic rays themselves. Getting from one to the other needs a simulation, and <a href="https://arxiv.org/abs/2009.05308">somebody has done it with a pair of HiSPARC detectors and about a month of data</a>.</p>
+
 <h2>What I wouldn't swear to</h2>
 
 <ul>
 <li><strong>The pressure.</strong> The Exeter station has no weather data of its own, so I used hourly surface pressure for the nearest point in a weather reanalysis.</li>
-<li><strong>The errors.</strong> The ± values come from resampling whole days. They cover the randomness, not anything wrong with my method.</li>
-<li><strong>Temperature.</strong> A warm atmosphere is a taller one, which also changes the count. I've ignored it. Over seven weeks of winter you can get away with that; over a full year you couldn't.</li>
+<li><strong>The errors.</strong> For the pressure results the ± values come from resampling whole days. For the storms they're the spread of ordinary 24-hour periods in the same month. Neither covers anything wrong with my method.</li>
+<li><strong>Temperature.</strong> A warm atmosphere is a taller one, which also changes the count. I allowed for it in the storm graph but ignored it in the pressure one. Over seven weeks of winter you can get away with that; over a full year you couldn't.</li>
+<li><strong>The power law.</strong> The gradient moves between about −2.0 and −2.1 depending on where you draw the line, so I wouldn't trust another decimal place.</li>
 </ul>
 
 <h2>For the classroom</h2>
 
-<p>I like this one because nothing in it is beyond A-level. The <a href="/assets/exeter-cosmic-rays/hourly.csv" download>hourly data is here as a CSV</a>. Some things to ask:</p>
+<p>I like this one because nothing in it is beyond A-level. The <a href="/assets/exeter-cosmic-rays/hourly.csv" download>hourly data for the pressure graph is here as a CSV</a>. Some things to ask:</p>
 
 <ol>
 <li>Plot \(\ln N\) against \(P\) and find \(\beta\) from the gradient. Why is the logarithm better than a straight line through the raw counts?</li>
 <li>If a detector counts 679 showers in an hour, how much would you expect the next hour to differ by, even if nothing had changed?</li>
 <li>Two detectors each fire at random \(r\) times a second. The chance rate for pairs within a time \(\tau\) of each other is about \(2r^2\tau\). With 343 an hour and \(\tau\) = 1.5 µs, how often is each detector firing? (I get about 180 times a second.)</li>
 <li>How could you change the detector so that fewer chance pairs get through? What would you lose?</li>
+<li>If the muon rate in each detector falls by 5%, why does the rate of chance pairs fall by nearly 10%?</li>
+<li>One ordinary day in nine looks as low as the March storm. Would you publish it? What would you need to be convinced?</li>
+<li>Why does a power law come out straight on log-log axes, and what does the gradient mean?</li>
 </ol>
 
 <p>Sadly the station hasn't reported anything since the afternoon of 10 September 2025. If anyone at Exeter is reading this, could you go and check the plug?</p>
 
-<p class="footnote">Cosmic ray data: <a href="https://data.hisparc.nl/show/stations/13601/">HiSPARC</a>, station 13601, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; my CSV is shared under the same licence. Eighteen hours in or next to gaps in the record were left out. Pressure: <a href="https://open-meteo.com/">Open-Meteo</a> historical weather data (CC BY 4.0).</p>
+<p class="footnote">Cosmic ray data: <a href="https://data.hisparc.nl/show/stations/13601/">HiSPARC</a>, station 13601, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; my CSV is shared under the same licence. Eighteen hours in or next to gaps in the 2025 record were left out. The storm graph uses 1 to 30 March and 1 to 31 May 2024, and the shower sizes use May 2024, leaving out about a fifth of events with no usable particle estimate for at least one detector. Weather: <a href="https://open-meteo.com/">Open-Meteo</a> historical weather data (CC BY 4.0).</p>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="/assets/js/exeter-cosmic-rays.js"></script>

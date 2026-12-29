@@ -96,4 +96,61 @@
       c.buttons(v => { k = v; c.tip(null); draw(); }); c.onresize(draw);
     }
   }).catch(fail);
+
+  /* solar storms and shower sizes */
+  d3.json(base + 'storm.json').then(M => {
+    {
+      const c = box('cr-storm'); let k = '05';
+      const start = { '05': new Date('2024-05-10T18:00Z'), '03': new Date('2024-03-24T15:00Z') };
+      const draw = () => {
+        const [s, w] = c.start(470), l = 48, r = w - 10, R = M.storm[k].map(d => ({ t: new Date(d[1]), S: d[2], A: d[3] }));
+        const mid = d => new Date(+d.t + 432e5), x = d3.scaleUtc([R[0].t, new Date(+R.at(-1).t + 864e5)], [l, r]), pts = [];
+        [['S', 'Showers', 'var(--cr-shower)', 0, 40, 200], ['A', 'Chance pairs', 'var(--cr-chance)', 1, 250, 410]].forEach(([f, name, col, i, t, b]) => {
+          const y = d3.scaleLinear([-12, 8], [b, t]), sd = M.sd[k][i] * 2;
+          s.append('rect').attr('x', l).attr('width', r - l).attr('y', y(sd)).attr('height', y(-sd) - y(sd)).attr('fill', col).attr('fill-opacity', .13);
+          s.append('g').attr('class', 'cr-ax').attr('transform', `translate(${l})`).call(d3.axisLeft(y).tickValues([-10, -5, 0, 5]).tickFormat(v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%').tickSize(-(r - l)).tickPadding(8));
+          s.append('text').attr('x', 0).attr('y', t - 12).style('fill', 'var(--text-primary)').text(name);
+          s.append('line').attr('x1', x(start[k])).attr('x2', x(start[k])).attr('y1', t).attr('y2', b).attr('stroke', 'var(--text-primary)').attr('stroke-width', 1.5);
+          s.append('text').attr('x', x(start[k]) - 6).attr('y', b - 6).attr('text-anchor', 'end').style('fill', 'var(--text-primary)').text('Storm arrives');
+          const p = R.map(d => ({ x: x(mid(d)), y: y(d[f]), v: d[f], d, name })); pts.push(...p);
+          s.append('path').attr('fill', 'none').attr('stroke', col).attr('stroke-opacity', .5).attr('stroke-width', 1.5).attr('d', d3.line(q => q.x, q => q.y)(p));
+          s.append('g').attr('fill', col).selectAll('circle').data(p).join('circle').attr('cx', q => q.x).attr('cy', q => q.y).attr('r', 4);
+        });
+        s.append('g').attr('class', 'cr-ax').attr('transform', 'translate(0,410)').call(d3.axisBottom(x).ticks(w < 480 ? 4 : 7).tickFormat(d3.utcFormat('%-d %b')).tickSize(0).tickPadding(12));
+        s.selectAll('.cr-ax').attr('font-size', null).attr('font-family', null);
+        c.svg.onpointermove = c.svg.onpointerdown = e => {
+          const [mx, my] = d3.pointer(e, c.svg), p = d3.least(pts, q => (q.x - mx) ** 2 + (q.y - my) ** 2);
+          if ((p.x - mx) ** 2 + (p.y - my) ** 2 > 900) return c.tip(null);
+          c.tip(`${p.name}: ${p.v > 0 ? '+' : p.v < 0 ? '−' : ''}${Math.abs(p.v).toFixed(1)}%<br>24 hours from ${d3.utcFormat('%-d %b, %H:%M')(p.d.t)}`, p.x, p.y);
+        };
+        c.svg.onpointerleave = () => c.tip(null);
+      };
+      c.buttons(v => { k = v; c.tip(null); draw(); }); c.onresize(draw);
+    }
+    {
+      const c = box('cr-spec');
+      c.onresize(() => {
+        const [s, w] = c.start(420), l = 74, r = w - 12, t = 30, b = 370, P = M.spec;
+        const x = d3.scaleLog([.45, 110], [l, r]), y = d3.scaleLog([.3, 400000], [b, t]);
+        s.append('g').attr('class', 'cr-ax').attr('transform', `translate(${l})`).call(d3.axisLeft(y).tickValues([1, 10, 100, 1000, 10000, 100000]).tickFormat(d3.format(',')).tickSize(-(r - l)).tickPadding(8));
+        s.append('g').attr('class', 'cr-ax').attr('transform', `translate(0,${b})`).call(d3.axisBottom(x).tickValues([1, 3, 10, 30, 100]).tickFormat(d => d).tickSize(0).tickPadding(10));
+        s.selectAll('.cr-ax').attr('font-size', null).attr('font-family', null);
+        s.append('text').attr('x', 0).attr('y', 14).text('Events per unit range of n');
+        s.append('text').attr('x', r).attr('y', b + 42).attr('text-anchor', 'end').text('Average particles in each detector, n');
+        const f = n => 10 ** (M.line[0] * Math.log10(n) + M.line[1]) / n;
+        const ln = (a, z, dash) => s.append('line').attr('x1', x(a)).attr('y1', y(f(a))).attr('x2', x(z)).attr('y2', y(f(z))).attr('stroke', 'var(--cr-chance)').attr('stroke-width', dash ? 1.5 : 2.6).attr('stroke-dasharray', dash);
+        ln(1.3, 60, '5 4');
+        const p = P.map(d => ({ x: x(d[0]), y: y(d[1]), d }));
+        s.append('g').selectAll('circle').data(p).join('circle').attr('cx', q => q.x).attr('cy', q => q.y).attr('r', 4).attr('fill', q => q.d[3] > .5 ? 'var(--bg)' : 'var(--cr-shower)').attr('stroke', 'var(--cr-shower)').attr('stroke-width', 1.5);
+        ln(3.16, 7.94, null);
+        s.append('text').attr('x', x(7) + 12).attr('y', y(f(5)) - 4).style('fill', 'var(--text-primary)').text('Gradient about −2.1');
+        c.svg.onpointermove = c.svg.onpointerdown = e => {
+          const [mx, my] = d3.pointer(e, c.svg), q = d3.least(p, o => (o.x - mx) ** 2 + (o.y - my) ** 2);
+          if ((q.x - mx) ** 2 + (q.y - my) ** 2 > 900) return c.tip(null);
+          c.tip(`About ${d3.format('.2~r')(q.d[0])} particles<br>${q.d[2].toLocaleString('en-GB')} events, ${Math.round(q.d[3] * 100)}% off the top of the scale`, q.x, q.y);
+        };
+        c.svg.onpointerleave = () => c.tip(null);
+      });
+    }
+  }).catch(fail);
 })();
