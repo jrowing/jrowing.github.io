@@ -1,0 +1,123 @@
+---
+layout: post
+title: "Counting cosmic rays over Exeter"
+description: "Seven weeks of cosmic ray showers over Exeter Mathematics School, what the air pressure does to them, and why a third of them weren't showers at all."
+tags: [cosmic rays, data, interesting-graphs, particle physics, statistics, a-level]
+date: 2026-12-29
+math: true
+---
+
+{% raw %}
+<style>
+.cr-fig{--cr-shower:var(--sea,#176a73);--cr-chance:#b5532a;margin:2rem 0;font-family:var(--font-sans)}
+[data-theme=dark] .cr-fig{--cr-chance:#e08a5c}
+.post-content .cr-fig h3{font-size:16px;margin:0 0 .25rem}
+.cr-fig svg{display:block;width:100%;overflow:visible;font:13px var(--font-sans)}
+.cr-fig svg text{fill:var(--text-secondary)}
+.cr-fig .cr-ax line{stroke:var(--border-strong);stroke-opacity:.6}.cr-fig .cr-ax path{stroke:none}
+.cr-plot{position:relative}
+.cr-tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--text-primary);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:5px;opacity:0;white-space:nowrap;z-index:2}
+.cr-btns{display:flex;flex-wrap:wrap;gap:8px;margin:.75rem 0}
+.cr-btns button{font:inherit;font-size:14px;line-height:1.3;min-height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:6px;background:none;color:var(--text-primary);cursor:pointer}
+.cr-btns button[aria-pressed=true]{background:var(--text-primary);color:var(--bg)}
+.cr-btns button:focus-visible{outline:2px solid var(--cr-shower);outline-offset:2px}
+.post-content .cr-read{margin:0 0 .5rem;color:var(--text-primary);font-size:15px;line-height:1.5}
+.post-content .cr-wrap{overflow-x:auto}
+</style>
+
+<p>At the top of the atmosphere, a proton that has been wandering about the galaxy for millions of years hits a molecule of air. The debris hits more air, and so on, and a few microseconds later a shower of particles arrives in Exeter. At <a href="https://data.hisparc.nl/show/stations/13601/">Exeter Mathematics School</a>, there is a detector that counts them. It is station 13601 of <a href="https://www.hisparc.nl/">HiSPARC</a>, a network of cosmic ray detectors, many of them in schools, and every event it has recorded is free to download.</p>
+
+<p>So I downloaded some: 1 January to 17 February 2025, about 1.17 million events. I wanted to ask one simple question. Does the weather change how many cosmic rays you count?</p>
+
+<h2>More air, fewer showers</h2>
+
+<p>It does, and you barely need a line of best fit to see it.</p>
+
+<figure class="cr-fig" id="cr-press">
+  <h3>Events per hour against air pressure</h3>
+  <div class="cr-btns" role="group" aria-label="Which events to show">
+    <button type="button" data-k="events" aria-pressed="true">Everything</button>
+    <button type="button" data-k="showers" aria-pressed="false">Showers only</button>
+    <button type="button" data-k="chance" aria-pressed="false">Chance pairs</button>
+  </div>
+  <p class="cr-read" aria-live="polite"></p>
+  <div class="cr-plot"><svg role="img" aria-label="Scatter plot: the hourly count falls as air pressure rises"></svg><div class="cr-tip"></div></div>
+  <figcaption>Each dot is one hour, 1,134 of them. The other two buttons will make sense further down.</figcaption>
+</figure>
+
+<p>Air pressure is just the weight of the air above you, so a high-pressure day means more air for a shower to fight through and fewer particles making it to the ground. Absorption like this should be exponential, the same as gamma rays through lead:</p>
+
+<p>\[ N = N_0\, e^{\beta (P - P_0)} \]</p>
+
+<p>For everything the detector recorded, \(\beta\) comes out at \(-0.48 \pm 0.01\)% per hectopascal. The pressure went from 966 to 1036 hPa in those seven weeks, so between the deepest low and the highest high Exeter lost over a quarter of its count. A barometer made of exploding protons.</p>
+
+<h2>Are they random?</h2>
+
+<p>I also wanted to check the detector was behaving. If showers arrive at random, independently of each other, then the gaps between them should follow an exponential, just like the gaps between clicks on a Geiger counter.</p>
+
+<figure class="cr-fig" id="cr-gaps">
+  <h3>Gaps between events on 1 February 2025</h3>
+  <div class="cr-plot"><svg role="img" aria-label="Histogram of the gaps between events, falling exponentially"></svg><div class="cr-tip"></div></div>
+  <figcaption>Bars are the data. The line is what pure chance predicts from the average gap alone, with nothing fitted. Twelve gaps were longer than 30 seconds.</figcaption>
+</figure>
+
+<p>That's 23,470 events in a day. The mean gap is 3.68 s and the standard deviation is 3.74 s, and for a perfect exponential those two would be the same. Count the events in each minute instead and you get a mean of 16.3 and a variance of 16.3, which is about as Poisson as real life gets.</p>
+
+<p>The commonest gap is the shortest one. Students hate this. Random things come in clumps, and evenly spaced events would be the suspicious result.</p>
+
+<h2>A third of them weren't showers</h2>
+
+<p>The station has two detectors and only records an event when both fire at nearly the same time. The idea is that one stray particle is boring, but two together means a shower. The data file gives the arrival time in each detector, so you can take one from the other and see how "together" they really were.</p>
+
+<figure class="cr-fig" id="cr-delay">
+  <h3>Delay between the two detectors</h3>
+  <div class="cr-btns" role="group" aria-label="Range of delays">
+    <button type="button" data-k="wide" aria-pressed="true">Whole window</button>
+    <button type="button" data-k="near" aria-pressed="false">Zoom in on the peak</button>
+  </div>
+  <div class="cr-plot"><svg role="img" aria-label="Histogram of delays: a sharp peak at zero on a flat background"></svg><div class="cr-tip"></div></div>
+  <figcaption>1.17 million events. The vertical scale is logarithmic, or the flat part would vanish.</figcaption>
+</figure>
+
+<p>There are two things going on here. The spike in the middle is the showers. A shower front travels at practically the speed of light, 30 cm every nanosecond, so it crosses from one detector to the other in tens of nanoseconds at most.</p>
+
+<p>The flat part is nothing to do with showers. A stray particle hits one detector, a completely unrelated one hits the other within 1,500 ns, and the electronics shrugs and writes it down. Since the two have nothing to do with each other, every delay is equally likely, and the graph is flat. Add up the flat part, including the bit hiding under the spike, and it's <strong>34% of all the events</strong>.</p>
+
+<p>You can't say which individual events near zero were flukes, but you can work out how many there must have been and take them away. That leaves about 680 real showers an hour. Now go back to the first graph and try the other two buttons.</p>
+
+<div class="cr-wrap"><table class="data-table">
+<thead><tr><th style="text-align:left">Exeter, Jan to Feb 2025</th><th>Average per hour</th><th>Change per hPa</th></tr></thead>
+<tbody>
+<tr><td style="text-align:left">Everything</td><td>1,022</td><td>−0.48 ± 0.01%</td></tr>
+<tr><td style="text-align:left">Showers only</td><td>679</td><td>−0.58 ± 0.01%</td></tr>
+<tr><td style="text-align:left">Chance pairs</td><td>343</td><td>−0.28 ± 0.03%</td></tr>
+</tbody></table></div>
+
+<p>The chance pairs only respond about half as strongly, so they were watering down the answer. Take them out and Exeter goes from −0.48% to −0.58%. The scatter left over is 27 an hour, against the 26 you'd expect from counting statistics alone, so there isn't much room for anything else to be happening.</p>
+
+<h2>What I wouldn't swear to</h2>
+
+<ul>
+<li><strong>The pressure.</strong> The Exeter station has no weather data of its own, so I used hourly surface pressure for the nearest point in a weather reanalysis.</li>
+<li><strong>The errors.</strong> The ± values come from resampling whole days. They cover the randomness, not anything wrong with my method.</li>
+<li><strong>Temperature.</strong> A warm atmosphere is a taller one, which also changes the count. I've ignored it. Over seven weeks of winter you can get away with that; over a full year you couldn't.</li>
+</ul>
+
+<h2>For the classroom</h2>
+
+<p>I like this one because nothing in it is beyond A-level. The <a href="/assets/exeter-cosmic-rays/hourly.csv" download>hourly data is here as a CSV</a>. Some things to ask:</p>
+
+<ol>
+<li>Plot \(\ln N\) against \(P\) and find \(\beta\) from the gradient. Why is the logarithm better than a straight line through the raw counts?</li>
+<li>If a detector counts 679 showers in an hour, how much would you expect the next hour to differ by, even if nothing had changed?</li>
+<li>Two detectors each fire at random \(r\) times a second. The chance rate for pairs within a time \(\tau\) of each other is about \(2r^2\tau\). With 343 an hour and \(\tau\) = 1.5 µs, how often is each detector firing? (I get about 180 times a second.)</li>
+<li>How could you change the detector so that fewer chance pairs get through? What would you lose?</li>
+</ol>
+
+<p>Sadly the station hasn't reported anything since the afternoon of 10 September 2025. If anyone at Exeter is reading this, could you go and check the plug?</p>
+
+<p class="footnote">Cosmic ray data: <a href="https://data.hisparc.nl/show/stations/13601/">HiSPARC</a>, station 13601, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; my CSV is shared under the same licence. Eighteen hours in or next to gaps in the record were left out. Pressure: <a href="https://open-meteo.com/">Open-Meteo</a> historical weather data (CC BY 4.0).</p>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="/assets/js/exeter-cosmic-rays.js"></script>
+{% endraw %}
