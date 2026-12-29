@@ -1,0 +1,51 @@
+# Topic list for /ib-physics.html. To add a topic: copy its six files into assets/ib-physics/ and add a line here.
+# ib = subtopic codes in the IB DP Physics guide, first assessment 2025.
+stats:
+  topics: 31
+  notes: 124
+  slides: 62
+
+groups:
+  - name: "Tools"
+    topics:
+      - { slug: measurements, title: "Measurements and Uncertainties", ib: "Tools", pages: 6, pptx: true }
+      - { slug: physical-quantities, title: "Physical Quantities", ib: "Tools", pages: 6, pptx: true }
+  - name: "A. Space, time and motion"
+    topics:
+      - { slug: kinematics, title: "Kinematics", ib: "A.1", pages: 15, pptx: true }
+      - { slug: newton-laws, title: "Force and Motion", ib: "A.2", pages: 13, pptx: true }
+      - { slug: momentum, title: "Momentum", ib: "A.2", pages: 7, pptx: true }
+      - { slug: circular-motion, title: "Circular Motion", ib: "A.2", pages: 8, pptx: true }
+      - { slug: fluids, title: "Fluids", ib: "A.2", pages: 5, pptx: true }
+      - { slug: solids, title: "Solids", ib: "A.2, A.3", pages: 9, pptx: true }
+      - { slug: work-energy, title: "Work and Energy", ib: "A.3", pages: 9, pptx: true }
+      - { slug: equilibrium, title: "Mechanical Equilibrium", ib: "A.2, A.4 HL", pages: 7, pptx: true }
+      - { slug: rotational-dynamics, title: "Rotational Dynamics", ib: "A.4 HL", pages: 6, pptx: true }
+      - { slug: relativity, title: "Relativity", ib: "A.5 HL", pages: 8, pptx: true }
+  - name: "B. The particulate nature of matter"
+    topics:
+      - { slug: thermal-physics, title: "Thermal Physics", ib: "B.1, B.4 HL", pages: 10, pptx: true }
+      - { slug: thermal-radiation, title: "Thermal Radiation and the Greenhouse Effect", ib: "B.1, B.2", pages: 7, pptx: true }
+      - { slug: ideal-gases, title: "Ideal Gases", ib: "B.3", pages: 12, pptx: true }
+      - { slug: thermodynamics, title: "Thermodynamics", ib: "B.4 HL", pages: 6, pptx: true }
+      - { slug: electrical-quantities, title: "Electrical Quantities", ib: "B.5", pages: 9, pptx: true }
+      - { slug: current, title: "Current Electricity", ib: "B.5", pages: 9, pptx: true }
+  - name: "C. Wave behaviour"
+    topics:
+      - { slug: oscillation, title: "Oscillations", ib: "C.1, C.4", pages: 10, pptx: true }
+      - { slug: waves, title: "Waves", ib: "C.2, C.5", pages: 9, pptx: true }
+      - { slug: wave-phenomena, title: "Wave Phenomena", ib: "C.3", pages: 7, pptx: true }
+      - { slug: superposition, title: "Superposition", ib: "C.3, C.4", pages: 11, pptx: true }
+  - name: "D. Fields"
+    topics:
+      - { slug: gravitation, title: "Gravitational Fields", ib: "D.1", pages: 10, pptx: true }
+      - { slug: coulomb-law, title: "Electrostatics", ib: "D.2", pages: 13, pptx: true }
+      - { slug: electrostatics, title: "Electric Fields", ib: "D.2, D.3", pages: 5, pptx: true }
+      - { slug: magnetic-fields, title: "Magnetic Fields", ib: "D.2, D.3", pages: 15, pptx: true }
+      - { slug: electromagnetic-induction, title: "Electromagnetic Induction", ib: "D.4 HL", pages: 7, pptx: true }
+  - name: "E. Nuclear and quantum physics"
+    topics:
+      - { slug: particle-physics, title: "Particle Physics", ib: "E.1, E.3", pages: 9, pptx: true }
+      - { slug: quantum-physics, title: "Quantum Physics", ib: "E.1, E.2 HL", pages: 15, pptx: true }
+      - { slug: nuclear-physics, title: "Nuclear Physics", ib: "E.3, E.4", pages: 12, pptx: true }
+      - { slug: stars, title: "Fusion and Stars", ib: "E.5", pages: 6, pptx: true }

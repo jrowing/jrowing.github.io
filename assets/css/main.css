@@ -712,6 +712,13 @@ button.cta-secondary:focus-visible {
 
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 
+/* Tighten the nav on tablets so all the links fit */
+@media (min-width: 681px) and (max-width: 920px) {
+  .nav { padding: 0 1rem; }
+  .nav-links a { font-size: 12px; padding: 0 0.35rem; }
+  .coord { display: none; }
+}
+
 @media (max-width: 680px) {
   .nav-links { display: none; }
   .coord { display: none; }
