@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | default: "Joe Rowing" }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <style>
+    .site-link { position: absolute; top: 8px; left: 12px; z-index: 10; font: 12px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: inherit; opacity: .55; text-decoration: none; }
+    .site-link:hover, .site-link:focus-visible { opacity: 1; text-decoration: underline; }
+  </style>
+</head>
+<body>
+<a class="site-link" href="{{ '/' | relative_url }}">← jrowing.com</a>
+{{ content }}
+</body>
+</html>
