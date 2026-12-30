@@ -1,0 +1,56 @@
+---
+layout: default
+title: "Writing Maths and Physics Clearly"
+description: "A short guide for A-level and IB students on setting out Maths and Physics work so that a marker can follow it first time."
+category: Teaching
+tags: [a-level, ib, maths, physics, writing, communication, exam-technique, pdf, latex]
+date: 2026-12-30
+---
+
+<div class="inner-page">
+  <div class="page-header">
+    <a class="back-link" href="/resources.html">&larr; Resources</a>
+    <h1 class="post-heading">Writing Maths and Physics Clearly</h1>
+    <p class="post-lede">A short guide for A-level and IB students on setting out written work so that a marker can follow it first time.</p>
+  </div>
+
+<style>
+.wmpc-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 1.5rem 0 1.75rem; }
+.wmpc-btn { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; text-decoration: none; padding: 0.55rem 0.95rem; border-radius: var(--radius); border: 0.5px solid var(--border-strong); color: var(--text-primary); background: var(--bg-subtle); transition: background 0.15s, border-color 0.15s; }
+.wmpc-btn:hover { background: var(--bg-card); border-color: var(--accent); }
+.wmpc-btn--primary { background: var(--text-primary); color: var(--bg); border-color: var(--text-primary); }
+.wmpc-btn--primary:hover { background: var(--text-secondary); border-color: var(--text-secondary); }
+.wmpc-btn:focus-visible { outline: 2px solid var(--sea, var(--accent)); outline-offset: 2px; }
+.wmpc-origin { border-left: 2px solid var(--accent); padding: 0.1rem 0 0.1rem 1rem; margin: 1.5rem 0; color: var(--text-secondary); line-height: 1.7; }
+.wmpc-embed { width: 100%; height: 80vh; min-height: 600px; border: 0.5px solid var(--border); border-radius: var(--radius); display: block; background: var(--bg-subtle); }
+.wmpc-note { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-top: 1.5rem; }
+.wmpc-note a { color: var(--text-secondary); }
+</style>
+
+<p>Markers can only give credit for what they can read. A correct idea that is hidden, ambiguous or missing a step can lose marks, even when you understood it perfectly. This guide is ten pages long and covers both subjects together, because the habits are the same.</p>
+
+<ul>
+  <li>A 60-second test for any answer, and five habits: say what you are doing, define before you use, give the reason, make &ldquo;=&rdquo; mean equals, and keep one idea per line.</li>
+  <li>Finishing well: exact versus rounded answers, significant figures, units, graphs and uncertainty.</li>
+  <li>Practical work: tables, graph axes and scales, lines of best fit, gradients, uncertainty and conclusions.</li>
+  <li>What command words such as &ldquo;show that&rdquo;, &ldquo;hence&rdquo; and &ldquo;explain&rdquo; are asking for.</li>
+  <li>Three student answers to rewrite (an arithmetic series proof, a ball thrown upwards and a quadratic inequality), with sample rewrites and a final checklist.</li>
+</ul>
+
+<div class="wmpc-origin">
+  This is a project I started at Exeter Maths School, and it has been a long time in the making. It began as a short guide to setting out mathematics clearly, and over the years it has been rewritten for school students and extended to cover Physics too.
+</div>
+
+<div class="wmpc-actions">
+  <a class="wmpc-btn wmpc-btn--primary" href="{{ '/assets/pdf/writing-maths-and-physics-clearly.pdf' | relative_url }}" download>Download PDF</a>
+  <a class="wmpc-btn" href="{{ '/assets/pdf/writing-maths-and-physics-clearly.pdf' | relative_url }}" target="_blank" rel="noopener">Open in new tab &nearr;</a>
+  <a class="wmpc-btn" href="{{ '/assets/pdf/writing-maths-and-physics-clearly-source.zip' | relative_url }}" download>LaTeX source (.zip)</a>
+</div>
+
+<iframe class="wmpc-embed" src="{{ '/assets/pdf/writing-maths-and-physics-clearly.pdf' | relative_url }}" title="Writing Maths and Physics Clearly: a guide for A-level and IB students" loading="lazy"></iframe>
+
+<p class="wmpc-note">
+  Inspired by Kevin Houston&rsquo;s <a href="http://www.kevinhouston.net/pdf/htwm.pdf" target="_blank" rel="noopener">How to Write Mathematics</a>, which is well worth reading if you go on to study Maths at university. The student answers are drawn in TikZ. The source zip contains both <code>.tex</code> files, which compile with <code>pdflatex</code>.
+</p>
+
+</div>
