@@ -1,0 +1,163 @@
+---
+layout: blank
+title: "The Sun across the spectrum"
+description: "Slide from extreme ultraviolet to infrared and watch the Sun change, using NASA's latest high-resolution images."
+category: Sim
+tags: [sun, astronomy, electromagnetic spectrum, ultraviolet, infrared, h-alpha, sunspots, corona, SDO]
+date: 2027-01-02
+---
+{% raw %}
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#view{position:relative;min-height:0;touch-action:none;cursor:grab}
+#view.drag{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#info{position:absolute;left:20px;top:42px;max-width:min(330px,calc(100% - 90px));pointer-events:none;background:#000a;border-radius:10px;padding:10px 12px;margin:-8px 0 0 -10px}
+h1{font-size:34px;line-height:1.05;margin:0 0 2px;font-weight:650}
+#band{font-size:17px;margin:0 0 8px}
+#desc{margin:0 0 8px;color:#ddd;font-size:15px}
+#facts{margin:0;font-size:14px;color:#bbb}
+#note{margin:8px 0 0;font-size:14px;color:#ffd27d}
+#zoom{position:absolute;right:14px;top:14px;display:grid;gap:6px}
+button,select,input[type=date]{font:inherit;font-size:15px;color:#fff;background:#1c1c1e;border:1px solid #48484c;border-radius:8px;min-height:44px;padding:0 13px;color-scheme:dark}
+#zoom button{width:44px;padding:0;font-size:20px}
+button:hover{background:#2e2e32}button[aria-pressed=true]{background:#fff;color:#000}
+:focus-visible{outline:3px solid #6cb4ff;outline-offset:2px}
+#status{position:absolute;right:14px;bottom:10px;font-size:13px;color:#ccc;text-align:right;text-shadow:0 0 5px #000;pointer-events:none}
+#panel{background:#0c0c0e;border-top:1px solid #2a2a2d;padding:10px 20px 12px}
+#strip{display:block;position:static;width:100%;height:50px}
+#ticks{position:relative;height:30px;margin:0 11px}
+#ticks button{position:absolute;transform:translateX(-50%);min-height:30px;padding:0 4px;border:0;background:none;font-size:13px;color:#aaa;white-space:nowrap}
+#ticks button.on{color:#fff;font-weight:700}
+#s{display:block;width:100%;margin:0;height:30px;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+#s::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--t)}
+#s::-moz-range-track{height:8px;border-radius:4px;background:var(--t)}
+#s::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 2px #fff}
+#s::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 2px #fff}
+#s:focus-visible{outline:0}#s:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px #6cb4ff}#s:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px #6cb4ff}
+#row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#credit{font-size:13px;color:#999;margin-left:auto}#credit a{color:#bbb}
+@media(max-width:700px){h1{font-size:27px}#desc{font-size:14px}#panel{padding:8px 12px}#ticks button:not(.on){font-size:0}#ticks button:not(.on)::after{content:"·";font-size:22px}#credit{margin:0}}
+</style>
+<div id="app">
+<div id="view"><canvas id="c"></canvas>
+ <div id="info"><h1 id="name"></h1><p id="band"></p><p id="desc"></p><p id="facts"></p><p id="note"></p></div>
+ <div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="fit" aria-label="Show whole Sun">⤢</button></div>
+ <div id="status" role="status"></div>
+</div>
+<div id="panel">
+ <canvas id="strip" aria-hidden="true"></canvas>
+ <input id="s" type="range" min="0" max="12" step="0.01" value="2" aria-label="Wavelength">
+ <div id="ticks"></div>
+ <div id="row">
+  <select id="when" aria-label="Which Sun"><option value="live">Latest images</option><option value="2024-05-10">10 May 2024: great aurora storm</option><option value="2014-10-24">24 Oct 2014: giant sunspot</option><option value="2019-12-10">10 Dec 2019: solar minimum</option><option value="pick">Choose a date…</option></select>
+  <input id="date" type="date" min="2010-12-07" hidden aria-label="Date">
+  <button id="grey" aria-pressed="false">Greyscale</button><button id="earth" aria-pressed="true">Earth to scale</button>
+  <span id="credit">NASA/SDO AIA &amp; HMI · <a href="https://helioviewer.org">Helioviewer</a> · GONG/NSO/AURA/NSF · IR: <a href="https://noirlab.edu/public/images/IRSun-SOLIS-KPNO-3x-CC/">KPNO/NSO/AURA/NSF</a>, CC BY 4.0</span>
+ </div>
+</div>
+</div>
+<script>
+{
+// nm, SDO file code, Helioviewer source id, region, name, description, temperature
+const L=[
+[9.4,'0094',8,'Extreme UV','Flaring corona','Iron stripped of 17 electrons. Mostly dark, except where flares and active regions are extremely hot.','6 million K'],
+[13.1,'0131',9,'Extreme UV','Flares','Shows the hottest flare plasma, along with much cooler transition-region gas.','0.4 and 10 million K'],
+[17.1,'0171',10,'Extreme UV','Quiet corona and loops','Magnetic loops arching over active regions, traced by glowing iron plasma.','0.6 million K'],
+[19.3,'0193',11,'Extreme UV','Corona and coronal holes','Dark patches are coronal holes, where fast solar wind streams out.','1.2 million K'],
+[21.1,'0211',12,'Extreme UV','Active-region corona','Hotter, magnetically active parts of the corona.','2 million K'],
+[30.4,'0304',13,'Extreme UV','Upper chromosphere','Ionised helium. Look at the edge for prominences.','50,000 K'],
+[33.5,'0335',14,'Extreme UV','Hot active regions','Iron plasma in the cores of active regions.','2.5 million K'],
+[160,'1600',15,'Far UV','Upper photosphere','Bright network marks where magnetic field is concentrated.','about 5,000 K, plus 100,000 K gas'],
+[170,'1700',16,'Far UV','Temperature minimum','Just above the visible surface, the coolest layer of the Sun.','about 4,500 K'],
+[450,'4500',17,'Visible','Photosphere (blue light)','The surface you would see. Sunspots are dark because they are cooler.','about 5,800 K'],
+[617.3,'HMIIC',18,'Visible','Photosphere (orange-red)','Sharpest view of sunspots. The edge looks darker because we see higher, cooler gas there.','about 5,800 K'],
+[656.3,null,94,'Visible','Chromosphere in H-alpha','Red light from hydrogen (n = 3 to 2). Dark threads are filaments: prominences seen from above.','about 10,000 K'],
+[1083,null,null,'Infrared','Chromosphere in helium','Helium absorbs infrared here. Dark areas lie under bright corona; pale areas are often coronal holes.','about 10,000 K']
+];
+const $=i=>document.getElementById(i),N=L.length,cv=$('c'),x=cv.getContext('2d'),sl=$('s');
+const SUN=959.63; // solar radius in arcsec at 1 au
+let mode='live',gen=0,pos=2,cam={x:0,y:0,z:1},lo=[],hi=[],state=[],W=1,H=1,dpr=1,raf=0,timer=0;
+const au=t=>{const d=(t-Date.UTC(new Date(t).getUTCFullYear(),0,1))/864e5+1;return 1-.01672*Math.cos(2*Math.PI*(d-4)/365.25)};
+const IR='https://storage.noirlab.edu/media/archives/images/';
+const hv=(id,px,t)=>`https://api.helioviewer.org/v2/takeScreenshot/?date=${t}&imageScale=${.6*4096/px}&layers=[${id},1,100]&events=&eventLabels=false&x0=0&y0=0&width=${px}&height=${px}&display=true&watermark=false`;
+const stamp=()=>mode=='live'?new Date(Date.now()-36e5).toISOString().slice(0,14)+'00:00Z':mode+'T18:00:00Z';
+// Each source gives url plus disk centre and radius as fractions of image width, so all layers register.
+function src(i,full){
+ const [,code,id]=L[i];
+ if(i==12)return{u:IR+(full?'large':'screen')+'/IRSun-SOLIS-KPNO-3x-CC.jpg',cx:1343.8/2700,cy:1349.8/2700,r:1293.7/2700};
+ if(mode=='live'&&code&&i!=9)return{u:`https://sdo.gsfc.nasa.gov/assets/img/latest/latest_${full?4096:1024}_${code}.jpg?h=${Math.floor(Date.now()/9e5)}`,cx:.5,cy:.5,r:SUN/au(Date.now())/(code=='HMIIC'?.5053:.6)/4096};
+ if(id==94&&mode!='live'&&mode<'2015-12-23')return null;
+ return{u:hv(id,full?(id==94||i==9&&mode=='live'?2048:4096):1024,stamp()),cx:.5,cy:.5,r:SUN/.6/4096};
+}
+function load(i,full){
+ const s=src(i,full),g=gen,store=full?hi:lo;
+ if(!s){state[i]='none';return}
+ if(store[i])return;
+ const im=new Image(),o=store[i]={...s,im,ok:false};
+ im.onload=()=>im.decode().catch(()=>{}).then(()=>{if(g!=gen)return;o.ok=true;draw();label()});
+ im.onerror=()=>{if(g!=gen||store[i]!=o)return;o.bad=true;if(!full)state[i]='bad';label()};
+ im.src=s.u;
+}
+function start(){gen++;lo=[];hi=[];state=[];for(let i=0;i<N;i++)load(i,false);sharpen(250);label();draw()}
+// Full 4096 px frames need about 64 MB each once decoded, so keep only those near the slider.
+function sharpen(ms=350){clearTimeout(timer);timer=setTimeout(()=>{
+ const a=Math.round(pos),other=pos>a?a+1:a-1;
+ const want=[a];if(Math.abs(pos-a)>.02)want.push(other);
+ if(mode=='live')want.push(a-1,a+1);
+ for(let i=0;i<N;i++)if(hi[i]&&Math.abs(i-pos)>2){hi[i].im.src='';delete hi[i]}
+ want.forEach(i=>i>=0&&i<N&&load(i,true));label()},ms)}
+const best=i=>hi[i]?.ok?hi[i]:lo[i]?.ok?lo[i]:null;
+const unit=()=>Math.min(W,H)/2/1.14*cam.z; // screen px per solar radius
+function paint(i,al){const o=best(i);if(!o||al<=0)return;const w=o.im.naturalWidth,k=unit()/(o.r*w);
+ x.globalAlpha=al;x.imageSmoothingQuality='high';
+ x.drawImage(o.im,W/2-cam.x*unit()-o.cx*w*k,H/2-cam.y*unit()-o.cy*w*k,w*k,o.im.naturalHeight*k)}
+function draw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;
+ x.setTransform(dpr,0,0,dpr,0,0);x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);
+ const i=Math.floor(pos),f=pos-i;paint(i,1);if(f)paint(i+1,f);x.globalAlpha=1;
+ if($('earth').getAttribute('aria-pressed')=='true'){const r=Math.max(1,unit()*6371/695700),X=24+r,Y=H-22-r;
+  x.fillStyle='#5db0ff';x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.fillStyle='#fff';x.font='13px system-ui,sans-serif';x.shadowColor='#000';x.shadowBlur=5;x.fillText('Earth',X+r+7,Y+4);x.shadowBlur=0}
+})}
+const C={'Extreme UV':'#7a4dff','Far UV':'#b04dff','Visible':'#3fbf5f','Infrared':'#c0262d'};
+function strip(){const s=$('strip'),w=s.clientWidth,h=50,g=s.getContext('2d');s.width=w*dpr;s.height=h*dpr;g.scale(dpr,dpr);
+ const X=n=>11+(w-22)*Math.log(n/7)/Math.log(1400/7);
+ [[7,121,'Extreme UV',C['Extreme UV']],[121,200,'Far UV',C['Far UV']],[200,380,'Near UV','#5a3a80'],[380,750,'Visible'],[750,1400,'Infrared',C.Infrared]].forEach(([a,b,t,c])=>{
+  if(c)g.fillStyle=c;else{g.fillStyle=g.createLinearGradient(X(380),0,X(750),0);['#60a','#22f','#0cc','#0c0','#fd0','#f70','#e00','#900'].forEach((q,i)=>g.fillStyle.addColorStop(i/7,q))}
+  g.fillRect(X(a),18,X(b)-X(a)-1,10);g.fillStyle='#bbb';g.font='13px system-ui,sans-serif';g.textAlign='center';if(g.measureText(t).width<X(b)-X(a)-4)g.fillText(t,(X(a)+X(b))/2,12)});
+ g.fillStyle='#aaa';[10,30,100,300,1000].forEach(n=>g.fillText(n+' nm',X(n),42));
+ const i=Math.min(N-2,Math.floor(pos)),f=pos-i,n=Math.exp(Math.log(L[i][0])*(1-f)+Math.log(L[i+1][0])*f);
+ g.fillStyle='#fff';g.strokeStyle='#000';g.lineWidth=2;g.beginPath();g.rect(X(n)-2.5,14,5,18);g.stroke();g.fill()}
+function label(){const a=Math.round(pos),d=L[a],mix=Math.abs(pos-a)>.02,b=pos>a?a+1:a-1;
+ $('name').textContent=d[0]+' nm';$('band').textContent=d[3]+' · '+d[4];$('desc').textContent=d[5];
+ $('facts').textContent=`Gas temperature: ${d[6]} · Photon energy: ${(1239.84/d[0]).toPrecision(3)} eV`+(mix?` · Blending with ${L[b][0]} nm`:'');
+ $('note').textContent=state[a]=='none'?'No H-alpha images are available before 23 December 2015.':state[a]=='bad'?'This image did not load. Check your connection, or try another date.':a==12?'This frame is from a different day (date not published), so its features will not line up with the other layers.':a==9&&(mode=='live'||mode>'2015')?'This camera channel is often overexposed or streaked by stray light in recent years. Use 617.3 nm for sunspots.':'';
+ const h=hi[a],p=lo[a];$('status').textContent=h?.ok?`${h.im.naturalWidth} × ${h.im.naturalHeight} px`:h?.bad?'Full resolution unavailable, showing preview':h?(mode=='live'?'Loading full resolution…':'Preparing full resolution, up to a minute…'):p&&!p.ok&&!p.bad?'Loading…':'';
+ [...$('ticks').children].forEach((t,i)=>t.classList.toggle('on',i==a));sl.setAttribute('aria-valuetext',d[0]+' nanometres, '+d[3]);strip()}
+function go(p){pos=Math.max(0,Math.min(N-1,p));sl.value=pos;label();draw();sharpen()}
+L.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.style.left=i/(N-1)*100+'%';b.setAttribute('aria-label',d[0]+' nm');b.tabIndex=-1;b.onclick=()=>go(i);$('ticks').append(b)});
+sl.style.setProperty('--t','linear-gradient(90deg,'+L.map((d,i)=>`${C[d[3]]} ${i/(N-1)*100}%`).join()+')');
+sl.oninput=()=>{const v=+sl.value,r=Math.round(v);go(Math.abs(v-r)<.08?r:v)};
+addEventListener('keydown',e=>{if(/SELECT|DATE/i.test(e.target.tagName+e.target.type))return;const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();go(k>0?Math.floor(pos)+1:Math.ceil(pos)-1)}});
+function zoom(f,mx=W/2,my=H/2){const u=unit(),px=cam.x+(mx-W/2)/u,py=cam.y+(my-H/2)/u;cam.z=Math.max(.8,Math.min(24,cam.z*f));const v=unit();cam.x=px-(mx-W/2)/v;cam.y=py-(my-H/2)/v;clamp();draw()}
+const clamp=()=>{cam.x=Math.max(-1.2,Math.min(1.2,cam.x));cam.y=Math.max(-1.2,Math.min(1.2,cam.y))};
+const V=$('view'),P=new Map();
+V.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+V.onpointerdown=e=>{if(e.target.closest('button'))return;V.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);V.classList.add('drag')};
+V.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+ if(P.size==2){const q=[...P].find(([k])=>k!=e.pointerId)[1],r=cv.getBoundingClientRect(),D=p=>Math.hypot(p[0]-q[0],p[1]-q[1]);zoom(D(n)/Math.max(1,D(o)),(n[0]+q[0])/2-r.left,(n[1]+q[1])/2-r.top)}
+ else{cam.x-=(n[0]-o[0])/unit();cam.y-=(n[1]-o[1])/unit();clamp();draw()}P.set(e.pointerId,n)};
+V.onpointerup=V.onpointercancel=e=>{P.delete(e.pointerId);if(!P.size)V.classList.remove('drag')};
+V.ondblclick=e=>{if(e.target.closest('button'))return;const r=cv.getBoundingClientRect();zoom(2,e.clientX-r.left,e.clientY-r.top)};
+$('in').onclick=()=>zoom(1.6);$('out').onclick=()=>zoom(1/1.6);$('fit').onclick=()=>{cam={x:0,y:0,z:1};draw()};
+const tog=(id,f)=>$(id).onclick=()=>{const b=$(id),v=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',v);f(v)};
+tog('grey',v=>cv.style.filter=v?'grayscale(1)':'');tog('earth',draw);
+$('date').max=new Date(Date.now()-864e5).toISOString().slice(0,10);
+$('when').onchange=e=>{const v=e.target.value;$('date').hidden=v!='pick';if(v!='pick'){mode=v;start()}else if($('date').value){mode=$('date').value;start()}};
+$('date').onchange=e=>{if(e.target.value&&e.target.checkValidity()){mode=e.target.value;start()}};
+const ro=new ResizeObserver(()=>{dpr=devicePixelRatio||1;W=V.clientWidth;H=V.clientHeight;cv.width=W*dpr;cv.height=H*dpr;draw();strip()});ro.observe(V);
+start();
+}
+</script>
+{% endraw %}
