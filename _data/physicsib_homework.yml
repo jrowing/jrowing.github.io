@@ -1,0 +1,52 @@
+# Homework list for /ib-physics.html (from IB_Physics/homework-ib).
+# Files: assets/ib-physics/homework/SL/<file>-SL-homework.pdf and -SL-homework-markscheme.pdf; the same under HL/.
+# hl_only: true means there is no SL version. Each has Section A reinforcement, B exam-style, C extension.
+groups:
+  - name: "Tools"
+    homeworks:
+      - { file: tools-measurement, title: "Measurement and Uncertainties", ib: "Tools 3" }
+  - name: "A. Space, time and motion"
+    homeworks:
+      - { file: a1-1-motion, title: "Describing Motion", ib: "A.1" }
+      - { file: a1-2-projectiles, title: "Projectile Motion", ib: "A.1" }
+      - { file: a2-1-forces, title: "Newton's Laws and Forces", ib: "A.2" }
+      - { file: a2-2-momentum, title: "Momentum and Impulse", ib: "A.2" }
+      - { file: a2-3-circular, title: "Circular Motion", ib: "A.2" }
+      - { file: a3-energy, title: "Work, Energy and Power", ib: "A.3" }
+      - { file: a4-1-torque, title: "Torque and Angular Motion", ib: "A.4 HL", hl_only: true }
+      - { file: a4-2-rotation, title: "Rotational Dynamics", ib: "A.4 HL", hl_only: true }
+      - { file: a5-1-lorentz, title: "Reference Frames and Lorentz Transformations", ib: "A.5 HL", hl_only: true }
+      - { file: a5-2-spacetime, title: "Time Dilation, Length Contraction and Spacetime", ib: "A.5 HL", hl_only: true }
+  - name: "B. The particulate nature of matter"
+    homeworks:
+      - { file: b1-1-thermal-energy, title: "Temperature, Specific Heat and Latent Heat", ib: "B.1" }
+      - { file: b1-2-heat-transfer, title: "Conduction, Convection and Radiation", ib: "B.1" }
+      - { file: b2-greenhouse, title: "The Greenhouse Effect", ib: "B.2" }
+      - { file: b3-gas-laws, title: "The Gas Laws", ib: "B.3" }
+      - { file: b4-thermodynamics, title: "Thermodynamics", ib: "B.4 HL", hl_only: true }
+      - { file: b5-1-current, title: "Current, Resistance and Power", ib: "B.5" }
+      - { file: b5-2-circuits, title: "Electric Circuits", ib: "B.5" }
+  - name: "C. Wave behaviour"
+    homeworks:
+      - { file: c1-shm, title: "Simple Harmonic Motion", ib: "C.1" }
+      - { file: c2-wave-model, title: "The Wave Model", ib: "C.2" }
+      - { file: c3-1-refraction, title: "Reflection and Refraction", ib: "C.3" }
+      - { file: c3-2-interference, title: "Diffraction and Interference", ib: "C.3" }
+      - { file: c4-standing-waves, title: "Standing Waves and Resonance", ib: "C.4" }
+      - { file: c5-doppler, title: "The Doppler Effect", ib: "C.5" }
+  - name: "D. Fields"
+    homeworks:
+      - { file: d1-1-gravitation, title: "Gravitational Force, Field and Orbits", ib: "D.1" }
+      - { file: d1-2-potential, title: "Gravitational Potential and Energy", ib: "D.1 HL", hl_only: true }
+      - { file: d2-1-electric, title: "Electric Fields", ib: "D.2" }
+      - { file: d2-2-magnetic, title: "Magnetic Fields", ib: "D.2" }
+      - { file: d3-motion-fields, title: "Charged Particles in Fields", ib: "D.3" }
+      - { file: d4-induction, title: "Electromagnetic Induction", ib: "D.4 HL", hl_only: true }
+  - name: "E. Nuclear and quantum physics"
+    homeworks:
+      - { file: e1-atom, title: "Structure of the Atom", ib: "E.1" }
+      - { file: e2-quantum, title: "Quantum Physics", ib: "E.2 HL", hl_only: true }
+      - { file: e3-1-nucleus, title: "Nuclear Decay and Binding Energy", ib: "E.3" }
+      - { file: e3-2-decay-rates, title: "Half-life and Activity", ib: "E.3" }
+      - { file: e4-fission, title: "Nuclear Fission", ib: "E.4" }
+      - { file: e5-stars, title: "Fusion and Stars", ib: "E.5" }

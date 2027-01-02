@@ -1,7 +1,7 @@
 ---
 layout: default
-title: IB Physics — Guided Notes & Slides — Joe Rowing
-description: Guided notes, teacher keys and slides for IB Diploma Physics (first assessment 2025), 31 topics. Work in progress.
+title: IB Physics — Guided Notes, Slides & Homework — Joe Rowing
+description: Guided notes, teacher keys, slides and homework for IB Diploma Physics (first assessment 2025), in SL and HL versions. Work in progress.
 ---
 
 <style>
@@ -41,6 +41,16 @@ description: Guided notes, teacher keys and slides for IB Diploma Physics (first
 .nine-related a:hover { background: var(--bg-subtle); }
 .nine-related small { color: var(--text-muted); font-size: 12px; }
 .nine-empty { font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); padding: 1rem 0; }
+.nine-level { display: inline-flex; border: 0.5px solid var(--border); border-radius: 999px; overflow: hidden; margin: 0 0 1rem; }
+.nine-level button { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; padding: 0.4rem 1.1rem; border: none; background: var(--bg); color: var(--text-muted); cursor: pointer; }
+.nine-level button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.nine-levelnote { font-size: 13px; color: var(--text-muted); margin: -0.4rem 0 1.25rem; max-width: 44rem; }
+.ib-root.level-sl .v-hl, .ib-root.level-hl .v-sl { display: none !important; }
+.nine-hlonly-note { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); display: none; }
+.ib-root.level-sl .is-hlonly .nine-links { display: none; }
+.ib-root.level-sl .is-hlonly .nine-hlonly-note { display: block; }
+.ib-root.level-sl .is-hlonly .nine-topic { opacity: 0.55; }
+.nine-row--hw { grid-template-columns: 1.5fr 1fr 1fr; }
 @media (max-width: 700px) {
   .nine-row { grid-template-columns: 1fr; }
   .nine-row--head { display: none; }
@@ -49,25 +59,27 @@ description: Guided notes, teacher keys and slides for IB Diploma Physics (first
 </style>
 
 {% assign base = '/assets/ib-physics/' | relative_url %}
+{% assign hwbase = '/assets/ib-physics/homework/' | relative_url %}
 
-<div class="inner-page">
+<div class="inner-page ib-root level-hl" id="ib-root">
   <div class="page-header">
     <h1 class="page-title">IB <em>Physics</em></h1>
-    <p class="page-desc">Guided notes, teacher keys and slides &middot; IB Diploma Programme, SL and HL</p>
+    <p class="page-desc">Guided notes, teacher keys, slides and homework &middot; IB Diploma Programme, SL and HL</p>
   </div>
 
   <div class="nine-wip" role="note">
     <strong>Work in progress</strong>
-    <p>I adapted these from my <a href="{{ '/9702.html' | relative_url }}">9702 set</a> and they are still being checked and filled in. Expect the odd mistake, check the SL/HL labels against the IB guide, and read things through before you put them in front of a class. A few small bits are still missing: Millikan&rsquo;s oil drop (D.2), primary and secondary cells (B.5), and nuclear radius and deviations from Rutherford scattering (E.1 HL).</p>
+    <p>I adapted these from my <a href="{{ '/9702.html' | relative_url }}">9702 set</a> and they are still being checked and filled in. Expect the odd mistake, check the SL/HL labels against the IB guide, and read things through before you put them in front of a class. New (January 2027): separate SL and HL versions of every set of notes, and 36 homeworks with mark schemes.</p>
   </div>
 
-  <p class="nine-lede">Teaching materials for IB Diploma Physics, mapped to the guide for first assessment 2025. Every topic comes as fill-in-the-gaps guided notes, a worked teacher key, and a slide deck to teach it with.</p>
+  <p class="nine-lede">Teaching materials for IB Diploma Physics, mapped to the guide for first assessment 2025. Every topic comes as fill-in-the-gaps guided notes, a worked teacher key, and a slide deck to teach it with, and every IB subtopic has at least one homework with a mark scheme. Notes and homeworks come in SL and HL versions.</p>
 
   <div class="nine-stats">
     <div class="nine-stat"><span class="nine-stat-num">{{ site.data.physicsib.stats.topics }}</span><span class="nine-stat-label">topics</span></div>
     <div class="nine-stat"><span class="nine-stat-num">{{ site.data.physicsib.stats.notes }}</span><span class="nine-stat-label">guided-notes PDFs</span></div>
     <div class="nine-stat"><span class="nine-stat-num">{{ site.data.physicsib.stats.slides }}</span><span class="nine-stat-label">slide decks</span></div>
-    <div class="nine-stat"><span class="nine-stat-num">A4</span><span class="nine-stat-label">notes format</span></div>
+    <div class="nine-stat"><span class="nine-stat-num">{{ site.data.physicsib.stats.homeworks }}</span><span class="nine-stat-label">homeworks</span></div>
+    <div class="nine-stat"><span class="nine-stat-num">SL&thinsp;/&thinsp;HL</span><span class="nine-stat-label">versions</span></div>
   </div>
 
   <p class="nine-label">What's in each topic</p>
@@ -86,7 +98,15 @@ description: Guided notes, teacher keys and slides for IB Diploma Physics (first
     </div>
     <div class="nine-card">
       <h3>Slides</h3>
-      <p>A deck for each topic that follows the notes page by page. Download the PDF to present as it is, or the editable PowerPoint to adapt for your own class.</p>
+      <p>A deck for each topic that follows the notes page by page. Download the PDF to present as it is, or the editable PowerPoint to adapt for your own class. The decks include the HL material.</p>
+    </div>
+    <div class="nine-card">
+      <h3>SL and HL versions</h3>
+      <p>The SL notes leave out HL-only sections, examples and questions, so SL students get a shorter set with nothing they will not be examined on. The HL notes have everything. Both leave out material that is not in the IB guide.</p>
+    </div>
+    <div class="nine-card">
+      <h3>Homework</h3>
+      <p>About an hour each, in three parts: <strong>A</strong> reinforcement and recall, <strong>B</strong> IB-style exam questions, <strong>C</strong> an extension problem at olympiad level. Each comes with a mark scheme.</p>
     </div>
   </div>
 
@@ -97,6 +117,11 @@ description: Guided notes, teacher keys and slides for IB Diploma Physics (first
 
   <p class="nine-label">All topics</p>
   <div class="nine-how"><p>Codes are the IB subtopics each set covers. HL marks a subtopic that is higher level only. Some topics cover more than one subtopic, so they are listed under the main one.</p></div>
+  <div class="nine-level" role="group" aria-label="Level">
+    <button type="button" data-level="sl" aria-pressed="false">SL</button>
+    <button type="button" data-level="hl" aria-pressed="true">HL</button>
+  </div>
+  <p class="nine-levelnote">Choose SL or HL: the notes and homework links below switch to that version. HL-only topics have no SL version.</p>
   <input class="nine-search" id="nine-search" type="search" placeholder="Filter by topic or code, e.g. waves or B.5&hellip;" autocomplete="off">
 
   <div id="nine-groups">
@@ -106,15 +131,18 @@ description: Guided notes, teacher keys and slides for IB Diploma Physics (first
       <div class="nine-table">
         <div class="nine-row nine-row--head"><span>Topic</span><span>Student notes</span><span>Teacher key</span><span>Slides</span></div>
         {% for t in group.topics %}
-        <div class="nine-row" data-topic="{{ t.title | downcase }} {{ t.slug }} {{ t.ib | downcase }}">
-          <span class="nine-topic">{{ t.title }}<small>{{ t.ib }} &middot; {{ t.pages }} pages</small></span>
+        <div class="nine-row{% if t.hl_only %} is-hlonly{% endif %}" data-topic="{{ t.title | downcase }} {{ t.slug }} {{ t.ib | downcase }}">
+          <span class="nine-topic">{{ t.title }}<small>{{ t.ib }} &middot; {% if t.sl_pages %}<span class="v-sl">{{ t.sl_pages }}</span>{% endif %}<span class="v-hl">{{ t.hl_pages }}</span> pages</small></span>
           <span class="nine-links" data-label="Student notes">
-            <a href="{{ base }}{{ t.slug }}-notes-student-print.pdf" download>Print</a>
-            <a href="{{ base }}{{ t.slug }}-notes-student-tablet.pdf" download>Tablet</a>
+            {% unless t.hl_only %}<a class="v-sl" href="{{ base }}SL/{{ t.slug }}-notes-SL-student-print.pdf" download>Print</a><a class="v-sl" href="{{ base }}SL/{{ t.slug }}-notes-SL-student-tablet.pdf" download>Tablet</a>{% endunless %}
+            <a class="v-hl" href="{{ base }}HL/{{ t.slug }}-notes-HL-student-print.pdf" download>Print</a>
+            <a class="v-hl" href="{{ base }}HL/{{ t.slug }}-notes-HL-student-tablet.pdf" download>Tablet</a>
           </span>
+          <span class="nine-hlonly-note">HL only</span>
           <span class="nine-links" data-label="Teacher key">
-            <a href="{{ base }}{{ t.slug }}-notes-teacher-print.pdf" download>Print</a>
-            <a href="{{ base }}{{ t.slug }}-notes-teacher-tablet.pdf" download>Tablet</a>
+            {% unless t.hl_only %}<a class="v-sl" href="{{ base }}SL/{{ t.slug }}-notes-SL-teacher-print.pdf" download>Print</a><a class="v-sl" href="{{ base }}SL/{{ t.slug }}-notes-SL-teacher-tablet.pdf" download>Tablet</a>{% endunless %}
+            <a class="v-hl" href="{{ base }}HL/{{ t.slug }}-notes-HL-teacher-print.pdf" download>Print</a>
+            <a class="v-hl" href="{{ base }}HL/{{ t.slug }}-notes-HL-teacher-tablet.pdf" download>Tablet</a>
           </span>
           <span class="nine-links" data-label="Slides">
             <a href="{{ base }}{{ t.slug }}-slides.pdf" download>PDF</a>
@@ -128,6 +156,33 @@ description: Guided notes, teacher keys and slides for IB Diploma Physics (first
   </div>
   <p class="nine-empty" id="nine-empty" style="display:none;">No topics match that search.</p>
 
+  <p class="nine-label">Homework</p>
+  <div class="nine-how"><p>One or more homeworks for every IB subtopic, scaled to teaching time. Each is about an hour: Section A reinforcement and recall, Section B IB-style exam questions (multiple choice and structured), Section C an extension problem at olympiad level. The SL/HL switch above picks the version; HL-only homeworks have no SL version, and where HL questions are left out of an SL sheet they are replaced with SL questions.</p></div>
+  <div id="hw-groups">
+  {% for group in site.data.physicsib_homework.groups %}
+    <section class="nine-group">
+      <h2 class="nine-group-name">{{ group.name }}</h2>
+      <div class="nine-table">
+        <div class="nine-row nine-row--hw nine-row--head"><span>Homework</span><span>Student sheet</span><span>Mark scheme</span></div>
+        {% for h in group.homeworks %}
+        <div class="nine-row nine-row--hw{% if h.hl_only %} is-hlonly{% endif %}" data-topic="{{ h.title | downcase }} {{ h.file }} {{ h.ib | downcase }} homework">
+          <span class="nine-topic">{{ h.title }}<small>{{ h.ib }}</small></span>
+          <span class="nine-links" data-label="Student sheet">
+            {% unless h.hl_only %}<a class="v-sl" href="{{ hwbase }}SL/{{ h.file }}-SL-homework.pdf" download>PDF</a>{% endunless %}
+            <a class="v-hl" href="{{ hwbase }}HL/{{ h.file }}-HL-homework.pdf" download>PDF</a>
+          </span>
+          <span class="nine-hlonly-note">HL only</span>
+          <span class="nine-links" data-label="Mark scheme">
+            {% unless h.hl_only %}<a class="v-sl" href="{{ hwbase }}SL/{{ h.file }}-SL-homework-markscheme.pdf" download>PDF</a>{% endunless %}
+            <a class="v-hl" href="{{ hwbase }}HL/{{ h.file }}-HL-homework-markscheme.pdf" download>PDF</a>
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+  </div>
+
   <p class="nine-label">Related</p>
   <div class="nine-related">
     <a href="{{ '/9702.html' | relative_url }}">9702 Physics <small>the Cambridge A Level set these came from</small></a>
@@ -140,8 +195,17 @@ description: Guided notes, teacher keys and slides for IB Diploma Physics (first
 <script>
 (function(){
   var inp = document.getElementById('nine-search');
-  var rows = document.querySelectorAll('#nine-groups .nine-row[data-topic]');
-  var groups = document.querySelectorAll('#nine-groups .nine-group');
+  var rows = document.querySelectorAll('#nine-groups .nine-row[data-topic], #hw-groups .nine-row[data-topic]');
+  var groups = document.querySelectorAll('#nine-groups .nine-group, #hw-groups .nine-group');
+  var root = document.getElementById('ib-root');
+  var btns = document.querySelectorAll('.nine-level button');
+  function setLevel(l){
+    root.classList.remove('level-sl','level-hl'); root.classList.add('level-'+l);
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.level===l ? 'true' : 'false'); });
+    try { localStorage.setItem('ibLevel', l); } catch(e) {}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setLevel(b.dataset.level); }); });
+  try { var saved = localStorage.getItem('ibLevel'); if (saved === 'sl' || saved === 'hl') setLevel(saved); } catch(e) {}
   var empty = document.getElementById('nine-empty');
   if (!inp) return;
   inp.addEventListener('input', function(){
